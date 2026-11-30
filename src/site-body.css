@@ -453,3 +453,26 @@ body{overflow-x:clip}
 .screen--alt{background:var(--bg-2)}
 .hero h1{font-size:clamp(2.2rem,4.3vw,3.9rem)}
 @media (max-width:360px){.svc li.glow{padding:13px 12px;margin-bottom:6px}}
+
+/* Шапка на узком десктопе и планшете: пять пунктов меню должны помещаться в одну строку */
+@media (min-width:961px) and (max-width:1240px){
+  .site-header__in{gap:14px}
+  .brand small{display:none}
+  .brand b{white-space:nowrap}
+  .nav{gap:2px}
+  .nav a{padding:8px 9px;font-size:.93rem;white-space:nowrap}
+  .head-cta{padding-left:16px;padding-right:16px;font-size:.93rem;white-space:nowrap}
+}
+@media (min-width:961px) and (max-width:1080px){
+  .head-cta svg{display:none}
+  .nav a{font-size:.88rem;padding:8px 7px}
+}
+
+/* Нумерованный список этапов на странице услуги */
+.flow-list{counter-reset:fl;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.flow-list li{counter-increment:fl;position:relative;padding:16px 18px 16px 58px;border-radius:var(--r-sm);
+  background:linear-gradient(180deg,rgba(11,97,164,.22),rgba(3,62,107,.18));border:1px solid rgba(102,163,210,.16)}
+.flow-list li::before{content:counter(fl);position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;font:700 .85rem/1 var(--font-head);color:#021a30;background:linear-gradient(135deg,#7fb4dd,#3f92d2)}
+.flow-list strong{color:var(--ink)}
+@media (max-width:600px){.flow-list li{padding:14px 14px 14px 50px}.flow-list li::before{left:14px;top:14px}}
