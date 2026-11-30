@@ -23,7 +23,8 @@ ICON = {
 }
 
 NAV = [("Работы", "/portfolio.html", "portfolio"), ("Услуги и цены", "/#uslugi", "uslugi"),
-       ("Контент-завод", "/kontent-zavod.html", "zavod"), ("Блог", "/blog.html", "blog")]
+       ("Контент-завод", "/kontent-zavod.html", "zavod"),
+       ("Внедрение ИИ", "/vnedrenie-ii-v-biznes.html", "vnedrenie"), ("Блог", "/blog.html", "blog")]
 CTA = "Обсудить ролик"
 
 PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": "Олег Вальд", "jobTitle": "AI-креатор",
@@ -129,6 +130,7 @@ def footer_inner():
      <li><a href="/kontent-zavod.html">Контент-завод</a></li>
      <li><a href="/video-dlya-marketplejsov.html">Для маркетплейсов</a></li>
      <li><a href="/ugc-video.html">ИИ UGC-видео</a></li>
+     <li><a href="/vnedrenie-ii-v-biznes.html">Внедрение ИИ и боты</a></li>
      <li><a href="/lokalizaciya-video.html">Локализация</a></li>
      <li><a href="/dipfejk.html">Дипфейк</a></li>
     </ul>
@@ -372,7 +374,7 @@ def build_portfolio():
 # ================= БЛОГ =================
 def build_blog():
     title = "Блог об ИИ-видео и нейросетях для бизнеса | Олег Вальд"
-    desc = "Статьи AI-креатора об ИИ-видео для бизнеса: как заказать рекламу на нейросетях, сколько стоят ИИ-аватары и дипфейки, разборы и кейсы."
+    desc = "Статьи об ИИ-видео для бизнеса: как заказать рекламу на нейросетях, сколько стоят ИИ-аватары, видео для маркетплейсов, перевод роликов и внедрение ИИ."
     schema = [breadcrumb_schema([("Блог", "/blog.html")]),
               {"@type": "Blog", "name": "Блог об ИИ-видео и нейросетях", "url": SITE + "/blog.html", "author": {"@id": SITE + "/#person"},
                "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": SITE + p["url"]} for p in POSTS]},
@@ -459,11 +461,19 @@ def build_404():
 if __name__ == "__main__":
     (OUT / "assets/js").mkdir(parents=True, exist_ok=True)
     (OUT / "assets/js/site.js").write_text(SCRIPT_JS, encoding="utf-8")
-    import seo_new, seo_new2, services
+    import seo_new, seo_new2, seo_new3, services
     POSTS[0:0] = seo_new.POSTS_NEW
     POSTS[0:0] = seo_new2.POSTS_NEW2
+    POSTS[0:0] = seo_new3.POSTS_NEW3
     services.PAGES.append(seo_new.UGC_PAGE)
+    services.PAGES.append(seo_new3.VNEDR_PAGE)
     for p in services.PAGES:
+        if p["slug"] == "ii-avatar.html":
+            p["articles"] = ["/kak-sozdat-ii-avatara.html"] + p["articles"]
+        if p["slug"] == "lokalizaciya-video.html":
+            p["articles"] = ["/ii-perevod-video.html"] + p["articles"]
+        if p["slug"] == "ii-reklama.html":
+            p["articles"] = ["/scenarij-dlya-video-nejrosetyu.html"] + p["articles"]
         if p["slug"] == "ii-reklama.html":
             p["articles"] = ["/kak-sdelat-reklamnyj-rolik-s-pomoshchyu-nejroseti.html", "/luchshie-nejroseti-dlya-sozdaniya-video.html"] + p["articles"]
         if p["slug"] == "video-dlya-marketplejsov.html":
@@ -474,9 +484,10 @@ if __name__ == "__main__":
     articles.build_new(globals())
     seo_new.build(globals())
     seo_new2.build(globals())
+    seo_new3.build(globals())
     services.build(globals())
     import re as _re, datetime as _dt
-    _today = "2026-11-25"
+    _today = "2026-11-30"
     _skip = {"404.html"}
     _pages = sorted(f.name for f in OUT.glob("*.html") if f.name not in _skip and not f.name.startswith("yandex_"))
     _prio = {"index.html": "1.0"}
