@@ -327,7 +327,7 @@ POSTS = [
 
 
 def post_cards(n=None):
-    return "\n".join(f'''   <a class="post" href="{p["url"]}"><div class="post__img"><img src="{p["img"]}" loading="lazy" alt="" width="800" height="450"></div><div class="post__body"><span class="post__date">{p["date"]}</span><h3>{p["title"]}</h3><p>{p["text"]}</p></div></a>''' for p in POSTS[:n])
+    return "\n".join(f'''   <a class="post" href="{p["url"]}"><div class="post__img"><img src="{p["img"]}" {('loading="eager" fetchpriority="high"' if i < 2 else 'loading="lazy"')} alt="{esc_attr(p["title"])}" title="{esc_attr(p["title"])}" width="1200" height="670"></div><div class="post__body"><span class="post__date">{p["date"]}</span><h3>{p["title"]}</h3><p>{p["text"]}</p></div></a>''' for i, p in enumerate(POSTS[:n]))
 
 
 def crumbs(items):
@@ -416,26 +416,61 @@ def build_blog():
 
 
 def author_box():
-    return f'''<div class="author"><img src="/assets/img/oleg-wald.webp" width="72" height="72" alt="Олег Вальд" loading="lazy"><p><b>Олег Вальд</b> — AI-креатор. С 2023 года делает рекламные ролики, ИИ-аватары и видео на нейросетях для бизнеса, 50+ проектов. <a href="/portfolio.html">Портфолио</a> · <a href="{TG}" target="_blank" rel="noopener">Telegram</a></p></div>'''
+    return f'''<div class="author"><img src="/assets/img/oleg-wald.webp" width="72" height="72" alt="Олег Вальд" loading="lazy"><p><b>Олег Вальд</b> — AI-креатор. С 2023 года делает рекламные ролики, ИИ-аватары и видео на нейросетях для бизнеса, более 100 проектов. <a href="/portfolio.html">Портфолио</a> · <a href="{TG}" target="_blank" rel="noopener">Telegram</a></p></div>'''
+
+
+def esc_attr(s):
+    return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+
+
+def _img_size(rel):
+    from PIL import Image
+    with Image.open(OUT / rel.lstrip("/")) as im:
+        return im.size
+
+
+def add_figures(path, body):
+    """Вставляет иллюстрации из figures.FIGS в конец нужных разделов статьи."""
+    from figures import FIGS
+    import re as _r
+    imgs = []
+    for f in FIGS.get(path, []):
+        src = f"/assets/img/ill/{f['slug']}.webp"
+        w, h = _img_size(src)
+        fig = (f'\n <figure class="figure"><a href="{src}" target="_blank" rel="noopener"><img src="{src}" width="{w}" height="{h}" loading="lazy" decoding="async" '
+               f'alt="{esc_attr(f["alt"])}" title="{esc_attr(f["alt"])}"></a><figcaption>{f["cap"]}</figcaption></figure>\n')
+        m = _r.search(r'<h2[^>]*>\s*' + _r.escape(f["after"]), body)
+        assert m, (path, f["after"])
+        nxt = _r.search(r'\n\s*<h2', body[m.end():])
+        pos = m.end() + nxt.start() if nxt else len(body)
+        body = body[:pos].rstrip() + fig + body[pos:]
+        imgs.append({"@type": "ImageObject", "url": SITE + src, "width": w, "height": h, "caption": f["alt"]})
+    return body, imgs
 
 
 def article(path, title, desc, h1, date_iso, date_ru, mod_iso, cover, cover_alt, body, faq=None, read="", crumb=""):
+    body, fig_imgs = add_figures(path, body)
+    cw, ch = _img_size(cover)
+    images = [{"@type": "ImageObject", "url": SITE + cover, "width": cw, "height": ch, "caption": cover_alt}] + fig_imgs
+    if fig_imgs and mod_iso < "2026-12-08":
+        mod_iso = "2026-12-08"
     schema = [breadcrumb_schema([("Блог", "/blog.html"), (crumb or h1, path)]),
-              {"@type": "BlogPosting", "headline": h1, "description": desc, "image": SITE + cover,
+              {"@type": "BlogPosting", "headline": h1, "description": desc, "image": images,
                "datePublished": date_iso, "dateModified": mod_iso, "inLanguage": "ru-RU",
                "author": {"@id": SITE + "/#person"}, "publisher": {"@id": SITE + "/#person"},
                "mainEntityOfPage": {"@type": "WebPage", "@id": SITE + path}},
               PERSON]
     if faq:
         schema.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
-    extra = f'\n<meta property="article:published_time" content="{date_iso}">\n<meta property="article:modified_time" content="{mod_iso}">\n<meta property="article:author" content="Олег Вальд">'
+    extra = f'\n<meta property="og:image:width" content="{cw}">\n<meta property="og:image:height" content="{ch}">\n<meta property="og:image:alt" content="{esc_attr(cover_alt)}">'
+    extra += f'\n<meta property="article:published_time" content="{date_iso}">\n<meta property="article:modified_time" content="{mod_iso}">\n<meta property="article:author" content="Олег Вальд">'
     h = head(title, desc, path, og_type="article", image=cover, schema=schema, extra=extra) + header("blog")
     mod_note = f' · обновлено {ru_date(mod_iso)}' if mod_iso != date_iso else ''
     h += f'''<article class="article">
  {crumbs([("Блог", "/blog.html"), (crumb or h1, None)])}
  <h1>{h1}</h1>
  <p class="meta"><span>Олег Вальд, AI-креатор</span><span>{date_ru}{mod_note}</span>{('<span>' + read + '</span>') if read else ''}</p>
- <img class="cover" src="{cover}" alt="{cover_alt}" width="1200" height="670">
+ <img class="cover" src="{cover}" alt="{esc_attr(cover_alt)}" title="{esc_attr(cover_alt)}" width="{cw}" height="{ch}" fetchpriority="high">
 {body}
 {author_box()}
  <div class="cta" style="margin-bottom:0">
@@ -476,15 +511,18 @@ def build_404():
 if __name__ == "__main__":
     (OUT / "assets/js").mkdir(parents=True, exist_ok=True)
     (OUT / "assets/js/site.js").write_text(SCRIPT_JS, encoding="utf-8")
-    import seo_new, seo_new2, seo_new3, services
+    import seo_new, seo_new2, seo_new3, seo_new4, services
     POSTS[0:0] = seo_new.POSTS_NEW
     POSTS[0:0] = seo_new2.POSTS_NEW2
     POSTS[0:0] = seo_new3.POSTS_NEW3
+    POSTS[0:0] = seo_new4.POSTS_NEW4
     services.PAGES.append(seo_new.UGC_PAGE)
     services.PAGES.append(seo_new3.VNEDR_PAGE)
     for p in services.PAGES:
         if p["slug"] == "ii-avatar.html":
             p["articles"] = ["/kak-sozdat-ii-avatara.html"] + p["articles"]
+        if p["slug"] == "kontent-zavod.html":
+            p["articles"] = ["/kontent-plan-dlya-socsetej-ii-video.html"] + p["articles"]
         if p["slug"] == "lokalizaciya-video.html":
             p["articles"] = ["/ii-perevod-video.html"] + p["articles"]
         if p["slug"] == "ii-reklama.html":
@@ -500,17 +538,24 @@ if __name__ == "__main__":
     seo_new.build(globals())
     seo_new2.build(globals())
     seo_new3.build(globals())
+    seo_new4.build(globals())
     services.build(globals())
     import re as _re, datetime as _dt
-    _today = "2026-11-30"
+    _today = "2026-12-08"
     _skip = {"404.html"}
     _pages = sorted(f.name for f in OUT.glob("*.html") if f.name not in _skip and not f.name.startswith("yandex_"))
     _prio = {"index.html": "1.0"}
     _urls = []
     for n in ["index.html"] + [x for x in _pages if x != "index.html"]:
         loc = SITE + "/" + ("" if n == "index.html" else n)
-        _urls.append(f"  <url><loc>{loc}</loc><lastmod>{_today}</lastmod></url>")
-    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(_urls) + "\n</urlset>\n", encoding="utf-8")
+        _html = (OUT / n).read_text(encoding="utf-8")
+        _imgs = []
+        for _src in _re.findall(r'<img[^>]+src="(/(?:assets/img/(?:ill/|cover-)|ii-avatary|ai-reklama)[^"]+)"', _html):
+            if _src not in _imgs:
+                _imgs.append(_src)
+        _ix = "".join(f"<image:image><image:loc>{SITE}{_s}</image:loc></image:image>" for _s in _imgs)
+        _urls.append(f"  <url><loc>{loc}</loc><lastmod>{_today}</lastmod>{_ix}</url>")
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(_urls) + "\n</urlset>\n", encoding="utf-8")
     INDEXNOW_KEY = "7d3f9a1c5b2e48a6b0c4d8e1f2a37b59"
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     print("sitemap urls:", len(_urls))
