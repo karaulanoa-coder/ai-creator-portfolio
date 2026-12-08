@@ -306,9 +306,9 @@ p{margin:0 0 1em}
 .article a{color:var(--accent-ink)}
 .meta{color:var(--muted);font-size:.93rem;display:flex;flex-wrap:wrap;gap:6px 14px}
 .cover{border-radius:var(--r);margin:0 0 32px;width:100%;height:auto}
-.figure{margin:10px 0 30px}
-.figure img{border-radius:var(--r-sm);width:100%;height:auto}
-.figure figcaption{display:none}
+.figure{margin:28px 0 34px}
+.figure img{border-radius:var(--r-sm);width:100%;height:auto;display:block}
+.figure figcaption{margin-top:10px;font-size:.9rem;line-height:1.45;color:var(--muted)}
 .table-wrap{overflow-x:auto;margin:18px 0 24px}
 .compare{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
 .compare th,.compare td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
