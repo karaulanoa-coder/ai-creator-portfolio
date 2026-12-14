@@ -24,7 +24,8 @@ ICON = {
 
 NAV = [("Работы", "/portfolio.html", "portfolio"), ("Услуги и цены", "/#uslugi", "uslugi"),
        ("Контент-завод", "/kontent-zavod.html", "zavod"),
-       ("Внедрение ИИ", "/vnedrenie-ii-v-biznes.html", "vnedrenie"), ("Блог", "/blog.html", "blog")]
+       ("Внедрение ИИ", "/vnedrenie-ii-v-biznes.html", "vnedrenie"), ("Блог", "/blog.html", "blog"),
+       ("Новости", "/news.html", "news")]
 CTA = "Обсудить ролик"
 
 PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": "Олег Вальд", "jobTitle": "AI-креатор",
@@ -141,6 +142,7 @@ def footer_inner():
      <li><a href="/portfolio.html">Портфолио</a></li>
      <li><a href="/#uslugi">Цены</a></li>
      <li><a href="/blog.html">Блог</a></li>
+     <li><a href="/news.html">Новости ИИ</a></li>
     </ul>
    </div>
   </div>
@@ -540,10 +542,13 @@ if __name__ == "__main__":
     seo_new3.build(globals())
     seo_new4.build(globals())
     services.build(globals())
+    import news as _news
+    NEWS_SITEMAP = _news.build_news(globals())
     import re as _re, datetime as _dt
     _today = "2026-12-08"
     _skip = {"404.html"}
-    _pages = sorted(f.name for f in OUT.glob("*.html") if f.name not in _skip and not f.name.startswith("yandex_"))
+    _pages = sorted(f.name for f in OUT.glob("*.html") if f.name not in _skip and not f.name.startswith("yandex_")
+                    and not _re.fullmatch(r"news(-page-\d+)?\.html", f.name))
     _prio = {"index.html": "1.0"}
     _urls = []
     for n in ["index.html"] + [x for x in _pages if x != "index.html"]:
@@ -555,6 +560,11 @@ if __name__ == "__main__":
                 _imgs.append(_src)
         _ix = "".join(f"<image:image><image:loc>{SITE}{_s}</image:loc></image:image>" for _s in _imgs)
         _urls.append(f"  <url><loc>{loc}</loc><lastmod>{_today}</lastmod>{_ix}</url>")
+    from xml.sax.saxutils import escape as _xe
+    for _e in NEWS_SITEMAP:
+        _ix = "".join(f"<image:image><image:loc>{_i['loc']}</image:loc><image:title>{_xe(_i['title'])}</image:title>"
+                      f"<image:caption>{_xe(_i['caption'])}</image:caption></image:image>" for _i in _e["images"])
+        _urls.append(f"  <url><loc>{_e['loc']}</loc><lastmod>{_e['lastmod']}</lastmod>{_ix}</url>")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(_urls) + "\n</urlset>\n", encoding="utf-8")
     INDEXNOW_KEY = "7d3f9a1c5b2e48a6b0c4d8e1f2a37b59"
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")

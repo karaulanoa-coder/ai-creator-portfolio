@@ -3,7 +3,7 @@ import re
 
 
 def si_icon(name, color):
-    svg = open(f"/home/claude/ai-creator-portfolio/assets/icons/{name}.svg").read()
+    svg = open(__import__("pathlib").Path(__file__).resolve().parent.parent / "assets/icons" / f"{name}.svg", encoding="utf-8").read()
     path = re.search(r'<path d="([^"]+)"', svg).group(1)
     return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#{color}" d="{path}"/></svg>'
 

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Новости ИИ и нейросетей — wald-ai.ru</title>
+  <link>https://wald-ai.ru/news.html</link>
+  <description>Новости нейросетей и ИИ простым языком: что вышло и что это меняет для бизнеса.</description>
+  <language>ru</language>
+  <lastBuildDate>Mon, 14 Dec 2026 10:00:00 +0300</lastBuildDate>
+  <atom:link href="https://wald-ai.ru/news-rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+   <title>Полный метр почти в одиночку: как режиссёр сняла 77-минутный фильм в нейросети</title>
+   <link>https://wald-ai.ru/news/film-boss-v-nejroseti-seedance.html</link>
+   <guid isPermaLink="true">https://wald-ai.ru/news/film-boss-v-nejroseti-seedance.html</guid>
+   <pubDate>Mon, 14 Dec 2026 10:00:00 +0300</pubDate>
+   <author>Олег Вальд</author>
+   <category>ИИ-видео</category>
+   <category>Seedance</category>
+   <category>ElevenLabs</category>
+   <category>нейросети в кино</category>
+   <description>Дженни Карсон собрала криминальный фильм «Boss» в Seedance 2.0 и ElevenLabs и собирается выпустить его в американских кинотеатрах в январе.</description>
+   <content:encoded><![CDATA[<p>Ещё недавно полнометражный фильм означал съёмочную группу, локации и серьёзный бюджет. Режиссёр Дженни Карсон (она же Дженни Краковски) почти в одиночку собрала 77-минутный криминальный фильм «Boss», действие которого происходит в Ливерпуле. Выход в кинотеатрах США запланирован на январь.</p><h2>Сначала звук, потом картинка</h2><p>Нейросети до сих пор плохо передают живую интонацию, поэтому Карсон начала с голоса. Все реплики она надиктовала сама, а ElevenLabs раздал их персонажам разными голосами. Потом стартовые кадры сцен вместе с готовым звуком уходили в Seedance 2.0 от ByteDance. Модель выдаёт куски не длиннее 15 секунд, и фильм собирался из них, как из мозаики.</p><h2>Где всё ломается</h2><p>Карсон поставила себе срок в 30 дней и не успевала. Чтобы ускориться, она перешла на сервис массовой генерации: работа пошла быстрее, но контроль упал. Сцены стали слишком торопливыми, а лица героев менялись от кадра к кадру. Референс-листы для персонажей, реквизита и локаций помогали, но дрейф не убирали полностью. В итоге она не правила каждый огрех, а выбирала дубли, где лица держатся лучше всего.</p><p>Похожую картину описывают и другие авторы ИИ-кино. Ник Клеверов, режиссёр анимационного фильма Critterz, оценивает долю работы, которую в его проекте закрыл ИИ, в 80–85 %. Остальное — человеческий вкус и терпение.</p><h2>Что это значит на практике</h2><p>Полнометражный ИИ-фильм в прокате пока остаётся экспериментом, и как к нему отнесутся зрители, неизвестно. В коротких форматах проблема дрейфа решается гораздо проще: на 15–60 секундах удержать одно лицо и один стиль реально. Поэтому <a href="/ii-reklama.html">рекламные ролики на нейросетях</a> и <a href="/video-dlya-marketplejsov.html">видео для маркетплейсов</a> уже делают без съёмочной группы.</p>]]></content:encoded>
+   <enclosure url="https://wald-ai.ru/assets/img/news/film-boss-v-nejroseti-seedance.webp" type="image/webp" length="92036"/>
+   <media:content url="https://wald-ai.ru/assets/img/news/film-boss-v-nejroseti-seedance.webp" medium="image" type="image/webp" width="1200" height="675"/>
+  </item>
+</channel>
+</rss>

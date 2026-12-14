@@ -33,19 +33,26 @@ def download_and_optimize_cover(image_url: str, slug: str) -> str:
         return f"/assets/img/news/{slug}.webp"
     direct_url = to_direct_image_url(image_url)
     if not direct_url:
-        return "/assets/img/og.webp"
+        return None
     try:
         req = urllib.request.Request(direct_url, headers={"User-Agent": "wald-ai-news-sync/1.0"})
         with urllib.request.urlopen(req, timeout=30) as resp:
             raw = resp.read()
         with Image.open(io.BytesIO(raw)) as im:
             im = im.convert("RGB")
-            im.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+            # центр-кроп до 16:9 и ровно 1200×675 (требование Discover/Дзена к превью)
+            w, h = im.size
+            if w / h > 16 / 9:
+                nw = round(h * 16 / 9); im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+            else:
+                nh = round(w * 9 / 16); im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+            im = im.resize((1200, 675), Image.Resampling.LANCZOS)
             im.save(target, "WEBP", quality=82, method=6)
         return f"/assets/img/news/{slug}.webp"
     except Exception as e:
-        print(f"[sync_news] Не удалось скачать обложку для {slug}: {e}")
-        return "/assets/img/og.webp"
+        print(f"[sync_news] Не удалось скачать обложку для {slug}: {e}. "
+              "Проверьте доступ «Все, у кого есть ссылка». Новость будет взята при следующем запуске.")
+        return None
 
 
 def main() -> None:
@@ -63,14 +70,22 @@ def main() -> None:
     for row in reader:
         slug = (row.get("slug") or "").strip().lower()
         status = (row.get("status") or "ready").strip().lower()
-        if not slug or status not in {"ready", "published", ""}:
+        if not slug or status not in {"ready", "published"}:
             continue
-        date_iso = (row.get("date") or "2026-12-14").strip()[:10]
+        if not re.fullmatch(r"[a-z0-9-]+", slug):
+            print(f"[sync_news] Пропуск: недопустимый slug {slug!r}")
+            continue
+        if not (row.get("h1") or "").strip() or len((row.get("body_html") or "").strip()) < 300:
+            print(f"[sync_news] Пропуск {slug}: нет заголовка или текста")
+            continue
+        date_iso = (row.get("date") or "").strip()[:10] or __import__("datetime").date.today().isoformat()
         # Пропускаем, если файл с таким slug уже есть в репозитории
         if any(NEWS_DIR.glob(f"*-{slug}.json")) or (NEWS_DIR / f"{slug}.json").exists():
             continue
 
         image_path = download_and_optimize_cover(row.get("image_url", ""), slug)
+        if not image_path:
+            continue
         tags = [t.strip() for t in (row.get("tags") or "").split(",") if t.strip()]
         payload = {
             "date": date_iso,
