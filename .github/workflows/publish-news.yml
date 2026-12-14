@@ -1,0 +1,44 @@
+name: Publish AI News
+
+on:
+  schedule:
+    - cron: '45 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Sync news from Google Sheet
+        env:
+          NEWS_SHEET_CSV_URL: ${{ secrets.NEWS_SHEET_CSV_URL }}
+        run: python3 src/sync_news.py
+
+      - name: Rebuild site
+        run: python3 src/build.py .
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/img/news src/news news news.html news-page-*.html news-rss.xml sitemap.xml 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Новых новостей нет."
+          else
+            git commit -m "chore(news): auto-publish AI news"
+            git push
+          fi
