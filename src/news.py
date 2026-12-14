@@ -198,8 +198,7 @@ def build_news(g: dict) -> list:
             + f'<div class="page-hero"><div class="wrap">{crumbs([("Новости", None)])}\n'
             + ' <h1>Новости ИИ и нейросетей</h1>\n'
             + ' <p class="section__lead" style="margin:0">Главное из мира нейросетей каждый день: '
-              'коротко, простым языком и со ссылкой на источник. '
-              f'<a href="/news-rss.xml">RSS-лента</a></p>\n</div></div>\n'
+              'коротко, простым языком и со ссылкой на источник.</p>\n</div></div>\n'
             + '<section class="section">\n <div class="wrap">\n  <div class="posts">\n'
             + "\n".join(cards) + "\n  </div>" + pager + "\n </div>\n</section>\n"
             + FOOTER
