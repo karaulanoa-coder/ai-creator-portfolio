@@ -65,6 +65,10 @@ def main() -> None:
     with urllib.request.urlopen(req, timeout=30) as resp:
         text = resp.read().decode("utf-8-sig")
 
+    # slug снятых после проверки новостей: таблица не должна вернуть их на сайт
+    skip_file = NEWS_DIR / "_removed.txt"
+    skip = {l.strip() for l in skip_file.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if skip_file.exists() else set()
+
     reader = csv.DictReader(io.StringIO(text))
     added = 0
     for row in reader:
@@ -80,6 +84,8 @@ def main() -> None:
             continue
         date_iso = (row.get("date") or "").strip()[:10] or __import__("datetime").date.today().isoformat()
         # Пропускаем, если файл с таким slug уже есть в репозитории
+        if slug in skip:
+            continue
         if any(NEWS_DIR.glob(f"*-{slug}.json")) or (NEWS_DIR / f"{slug}.json").exists():
             continue
 
