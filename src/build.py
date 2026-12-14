@@ -547,7 +547,7 @@ if __name__ == "__main__":
     import re as _re, datetime as _dt
     _today = "2026-12-08"
     _skip = {"404.html"}
-    _pages = sorted(f.name for f in OUT.glob("*.html") if f.name not in _skip and not f.name.startswith("yandex_")
+    _pages = sorted(f.name for f in OUT.glob("*.html") if f.name not in _skip and not f.name.startswith(("yandex_", "zen_", "google"))
                     and not _re.fullmatch(r"news(-page-\d+)?\.html", f.name))
     _prio = {"index.html": "1.0"}
     _urls = []
