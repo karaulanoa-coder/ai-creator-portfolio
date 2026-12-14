@@ -51,6 +51,23 @@ def _iso(date_iso: str) -> str:
     return f"{date_iso[:10]}T10:00:00+03:00"
 
 
+def _abs_links(html: str, site: str) -> str:
+    return re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{site}/', html)
+
+
+def _jpeg_copy(out: Path, img: str) -> str:
+    """Дзен не принимает WebP: рядом с обложкой кладём JPEG-копию."""
+    if not img.endswith(".webp"):
+        return img
+    jpg = img[:-5] + ".jpg"
+    target = out / jpg.lstrip("/")
+    if not target.exists():
+        from PIL import Image
+        with Image.open(out / img.lstrip("/")) as im:
+            im.convert("RGB").save(target, "JPEG", quality=86, progressive=True)
+    return jpg
+
+
 def build_news(g: dict) -> list:
     OUT: Path = g["OUT"]
     SITE, head, header, FOOTER = g["SITE"], g["head"], g["header"], g["FOOTER"]
@@ -227,7 +244,7 @@ def build_news(g: dict) -> list:
             f"   <author>Олег Вальд</author>\n"
             + "".join(f"   <category>{xml_escape(c)}</category>\n" for c in cats)
             + f"   <description>{xml_escape(it.get('excerpt') or it.get('description', ''))}</description>\n"
-            f"   <content:encoded><![CDATA[{it['body_html'].replace(']]>', ']]&gt;')}]]></content:encoded>\n"
+            f"   <content:encoded><![CDATA[{_abs_links(it['body_html'], SITE).replace(']]>', ']]&gt;')}]]></content:encoded>\n"
             f'   <enclosure url="{SITE}{img}" type="{mime}" length="{size}"/>\n'
             f'   <media:content url="{SITE}{img}" medium="image" type="{mime}" width="{w}" height="{h}"/>\n'
             "  </item>"
@@ -248,4 +265,45 @@ def build_news(g: dict) -> list:
         + "\n</channel>\n</rss>\n"
     )
     (OUT / "news-rss.xml").write_text(xml, encoding="utf-8")
+
+    # 4. Лента для Дзена /dzen-rss.xml (формат dzen.ru/help/ru/website/rss-modify.html):
+    # JPEG-обложки, полный текст с figure, категории format-article/index/comment-all.
+    # При первом подключении Дзен требует ≥10 материалов, дальше — свежие за 2–3 дня.
+    dz = []
+    for it in items[:10]:
+        link = f'{SITE}/news/{it["slug"]}.html'
+        dt = datetime.strptime(it["date"][:10], "%Y-%m-%d").replace(hour=10, tzinfo=MSK)
+        jpg = _jpeg_copy(OUT, it["image"])
+        cap = it.get("image_caption") or it.get("image_alt") or ""
+        src = ""
+        if it.get("source_url"):
+            src = (f'<p>Источник: <a href="{xml_escape(it["source_url"])}">'
+                   f'{xml_escape(it.get("source_name") or "первоисточник")}</a></p>')
+        body = (f'<figure><img src="{SITE}{jpg}"><figcaption>{xml_escape(cap)}</figcaption></figure>'
+                + _abs_links(it["body_html"], SITE) + src
+                + f'<p>Оригинал новости: <a href="{link}">wald-ai.ru</a></p>')
+        dz.append(
+            "  <item>\n"
+            f"   <title>{xml_escape(it['h1'])}</title>\n"
+            f"   <link>{link}</link>\n"
+            f"   <guid>{link}</guid>\n"
+            f"   <pubDate>{format_datetime(dt)}</pubDate>\n"
+            '   <media:rating scheme="urn:simple">nonadult</media:rating>\n'
+            "   <category>format-article</category>\n"
+            "   <category>index</category>\n"
+            "   <category>comment-all</category>\n"
+            f"   <description>{xml_escape(it.get('excerpt') or it.get('description', ''))}</description>\n"
+            f'   <enclosure url="{SITE}{jpg}" type="image/jpeg"/>\n'
+            f"   <content:encoded><![CDATA[{body.replace(']]>', ']]&gt;')}]]></content:encoded>\n"
+            "  </item>"
+        )
+    (OUT / "dzen-rss.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" '
+        'xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "<channel>\n"
+        "  <title>Новости ИИ — Олег Вальд</title>\n"
+        f"  <link>{SITE}/news.html</link>\n"
+        "  <language>ru</language>\n"
+        + "\n".join(dz) + "\n</channel>\n</rss>\n", encoding="utf-8")
     return sitemap
