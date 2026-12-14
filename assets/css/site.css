@@ -490,3 +490,11 @@ body{overflow-x:clip}
   display:grid;place-items:center;font:700 .85rem/1 var(--font-head);color:#021a30;background:linear-gradient(135deg,#7fb4dd,#3f92d2)}
 .flow-list strong{color:var(--ink)}
 @media (max-width:600px){.flow-list li{padding:14px 14px 14px 50px}.flow-list li::before{left:14px;top:14px}}
+/* Новости */
+.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:40px 0 0}
+.pager a,.pager span{min-width:44px;height:44px;padding:0 10px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:500;transition:background .15s var(--ease)}
+.pager a:hover{background:var(--bg-2)}
+.pager span{background:var(--ink);border-color:var(--ink);color:#fff}
+.news-source,.news-tags{color:var(--muted);font-size:.95rem;margin:12px 0}
+.figure--cover{margin:20px 0 28px}
+.figure--cover .cover{margin:0}
