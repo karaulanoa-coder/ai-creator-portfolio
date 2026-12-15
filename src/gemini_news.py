@@ -52,8 +52,10 @@ def http_json(url: str, payload=None, key: str = "", timeout: int = 240) -> dict
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
-            body = e.read().decode(errors="replace")[:500]
+            body = e.read().decode(errors="replace")[:1500]
             last = RuntimeError(f"HTTP {e.code}: {body}")
+            if e.code == 429 and "limit: 0" in body:
+                raise last  # квоты нет совсем — повторять бессмысленно
             if e.code not in (429, 500, 502, 503, 504):
                 raise last
         except (urllib.error.URLError, TimeoutError) as e:
@@ -85,7 +87,7 @@ def pick_models(key: str) -> tuple:
         text = [os.environ["GEMINI_TEXT_MODEL"]] + text
     if os.environ.get("GEMINI_IMAGE_MODEL"):
         image = [os.environ["GEMINI_IMAGE_MODEL"]] + image
-    return text[:4], image[:4]
+    return text[:10], image[:6]
 
 
 def is_access_error(e: Exception) -> bool:
@@ -294,7 +296,7 @@ def main() -> None:
         except RuntimeError as e:
             if not is_access_error(e):
                 raise
-            log(f"{text_model} недоступна ({str(e)[:120]}), пробую следующую")
+            log(f"{text_model} недоступна: " + re.sub(r"\s+", " ", str(e))[:400])
     if d is None:
         raise RuntimeError("ни одна текстовая модель не ответила")
     slug = d["slug"]
@@ -308,7 +310,7 @@ def main() -> None:
                 ok = True
                 break
             except Exception as e:
-                log(f"картинка {name} через {image_model} не получилась: {str(e)[:200]}")
+                log(f"картинка {name} через {image_model} не получилась: " + re.sub(r"\s+", " ", str(e))[:400])
                 if not is_access_error(e):
                     break
         if not ok and name == slug:
