@@ -30,6 +30,7 @@ MSK = timezone(timedelta(hours=3))
 # Порядок: новее версия выше, при равной версии pro выше flash. Если модель упирается в лимиты,
 # берём следующую. Явно можно задать переменными GEMINI_TEXT_MODEL и GEMINI_IMAGE_MODEL.
 TEXT_RE = re.compile(r"^gemini-(\d+(?:\.\d+)?)-(pro|flash)(-preview)?(-[\d-]+)?$")
+LITE_RE = re.compile(r"^gemini-(\d+(?:\.\d+)?)-(flash)-lite(-preview)?(-[\d-]+)?$")  # на бесплатном уровне часто доступны только они
 IMAGE_RE = re.compile(r"^gemini-(\d+(?:\.\d+)?)-(pro|flash)-image(-preview)?(-[\d-]+)?$")
 
 
@@ -81,13 +82,13 @@ def pick_models(key: str) -> tuple:
         tok = res.get("nextPageToken")
         url = f"{API}/models?pageSize=1000&pageToken={tok}" if tok else ""
     gen = [m["name"].split("/", 1)[1] for m in models if "generateContent" in m.get("supportedGenerationMethods", [])]
-    text = _rank(gen, TEXT_RE)
+    text = _rank(gen, TEXT_RE)[:8] + _rank(gen, LITE_RE)[:3]
     image = _rank(gen, IMAGE_RE) or [n for n in gen if "image" in n]
     if os.environ.get("GEMINI_TEXT_MODEL"):
         text = [os.environ["GEMINI_TEXT_MODEL"]] + text
     if os.environ.get("GEMINI_IMAGE_MODEL"):
         image = [os.environ["GEMINI_IMAGE_MODEL"]] + image
-    return text[:10], image[:6]
+    return text, image[:6]
 
 
 def is_access_error(e: Exception) -> bool:

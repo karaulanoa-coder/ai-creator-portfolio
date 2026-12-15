@@ -9,6 +9,10 @@ on:
         description: 'Дата новости ГГГГ-ММ-ДД (пусто — завтра по Москве)'
         required: false
         default: ''
+      text_model:
+        description: 'Текстовая модель (пусто — выбрать автоматически)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -26,6 +30,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NEWS_DATE: ${{ inputs.news_date }}
+          GEMINI_TEXT_MODEL: ${{ inputs.text_model }}
         run: |
           if [ -z "$NEWS_DATE" ]; then export NEWS_DATE=$(TZ=Europe/Moscow date -d tomorrow +%F); fi
           python3 src/gemini_news.py
