@@ -1,0 +1,41 @@
+name: Test Gemini News
+
+# Пробная генерация новости без публикации: результат (JSON и картинки) уходит
+# в отдельную ветку gemini-test, сайт и main не меняются.
+on:
+  workflow_dispatch:
+    inputs:
+      news_date:
+        description: 'Дата новости ГГГГ-ММ-ДД (пусто — завтра по Москве)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Generate test news
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NEWS_DATE: ${{ inputs.news_date }}
+        run: |
+          if [ -z "$NEWS_DATE" ]; then export NEWS_DATE=$(TZ=Europe/Moscow date -d tomorrow +%F); fi
+          python3 src/gemini_news.py
+      - name: Push result to gemini-test branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B gemini-test
+          for p in src/news assets/img/news; do git add -A -- "$p"; done
+          if git diff --cached --quiet; then echo "Нечего сохранять"; exit 0; fi
+          git commit -m "Тест Gemini: $(date +%F)"
+          git push -f origin gemini-test
