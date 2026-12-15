@@ -145,8 +145,7 @@ def build_news(g: dict) -> list:
             },
             PERSON,
         ]
-        if item.get("source_url"):
-            schema[1]["isBasedOn"] = item["source_url"]
+        # source_url нужен только для проверки фактов: на сайт он не выводится, даже в разметку
         body_fig = ""
         if item.get("body_image"):
             bi = item["body_image"]
