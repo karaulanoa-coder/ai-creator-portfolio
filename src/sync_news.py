@@ -26,9 +26,9 @@ def to_direct_image_url(url: str) -> str:
     return url
 
 
-def download_and_optimize_cover(image_url: str, slug: str) -> str:
+def download_and_optimize_cover(image_url: str, slug: str, name: str = "") -> str:
     IMG_DIR.mkdir(parents=True, exist_ok=True)
-    target = IMG_DIR / f"{slug}.webp"
+    target = IMG_DIR / f"{name or slug}.webp"
     if target.exists():
         return f"/assets/img/news/{slug}.webp"
     direct_url = to_direct_image_url(image_url)
@@ -92,6 +92,18 @@ def main() -> None:
         image_path = download_and_optimize_cover(row.get("image_url", ""), slug)
         if not image_path:
             continue
+
+        # Второе фото внутри текста (необязательное): не скачалось — новость выходит без него
+        body_image = {}
+        if (row.get("body_image_url") or "").strip():
+            body_path = download_and_optimize_cover(row["body_image_url"], slug, f"{slug}-2")
+            if body_path:
+                body_image = {
+                    "body_image": body_path,
+                    "body_image_alt": (row.get("body_image_alt") or "").strip(),
+                    "body_image_title": (row.get("body_image_title") or "").strip(),
+                    "body_image_caption": (row.get("body_image_caption") or "").strip(),
+                }
         tags = [t.strip() for t in (row.get("tags") or "").split(",") if t.strip()]
         payload = {
             "date": date_iso,
@@ -108,6 +120,7 @@ def main() -> None:
             "image_alt": (row.get("image_alt") or row.get("h1") or "").strip(),
             "image_title": (row.get("image_title") or row.get("title") or "").strip(),
             "image_caption": (row.get("image_caption") or "").strip(),
+            **body_image,
         }
         out_file = NEWS_DIR / f"{date_iso}-{slug}.json"
         out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -55,6 +55,28 @@ def _abs_links(html: str, site: str) -> str:
     return re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{site}/', html)
 
 
+def _strip_external_links(html: str, site: str) -> str:
+    def repl(m):
+        href = m.group(1)
+        if href.startswith("/") and not href.startswith("//") or href.startswith(site) or href.startswith("#"):
+            return m.group(0)
+        return m.group(2)
+    return re.sub(r'<a\s[^>]*href="([^"]*)"[^>]*>(.*?)</a>', repl, html, flags=re.S | re.I)
+
+
+def _with_body_image(body: str, fig: str) -> str:
+    """Фото внутри текста — перед вторым h2, иначе после второго абзаца, иначе в конец."""
+    if not fig:
+        return body
+    h2 = [m.start() for m in re.finditer(r"<h2[\s>]", body)]
+    if len(h2) >= 2:
+        return body[:h2[1]] + fig + body[h2[1]:]
+    ps = [m.end() for m in re.finditer(r"</p>", body)]
+    if len(ps) >= 2:
+        return body[:ps[1]] + fig + body[ps[1]:]
+    return body + fig
+
+
 def _jpeg_copy(out: Path, img: str) -> str:
     """Дзен не принимает WebP: рядом с обложкой кладём JPEG-копию."""
     if not img.endswith(".webp"):
@@ -87,6 +109,9 @@ def build_news(g: dict) -> list:
     for item in items:
         if not (OUT / (item.get("image") or "").lstrip("/")).is_file():
             item["image"] = FALLBACK_IMG
+        if item.get("body_image") and not (OUT / item["body_image"].lstrip("/")).is_file():
+            item.pop("body_image")
+        item["body_html"] = _strip_external_links(item["body_html"], SITE)
 
     # 1. Страницы новостей /news/<slug>.html
     for item in items:
@@ -101,9 +126,6 @@ def build_news(g: dict) -> list:
         cover_title = item.get("image_title") or cover_alt
         caption = item.get("image_caption") or ""
         cw, ch = _img_size(cover)
-        tags = item.get("tags") or []
-        if isinstance(tags, str):
-            tags = [t.strip() for t in tags.split(",") if t.strip()]
 
         schema = [
             breadcrumb_schema([("Новости", "/news.html"), (h1, path)]),
@@ -117,7 +139,6 @@ def build_news(g: dict) -> list:
                 "dateModified": _iso(item.get("modified", date_iso)),
                 "inLanguage": "ru-RU",
                 "articleSection": "Новости ИИ",
-                "keywords": ", ".join(tags),
                 "author": {"@id": SITE + "/#person"},
                 "publisher": {"@id": SITE + "/#person"},
                 "mainEntityOfPage": {"@type": "WebPage", "@id": SITE + path},
@@ -126,6 +147,18 @@ def build_news(g: dict) -> list:
         ]
         if item.get("source_url"):
             schema[1]["isBasedOn"] = item["source_url"]
+        body_fig = ""
+        if item.get("body_image"):
+            bi = item["body_image"]
+            bw, bh = _img_size(bi)
+            b_alt = item.get("body_image_alt") or h1
+            b_cap = item.get("body_image_caption") or ""
+            schema[1]["image"].append({"@type": "ImageObject", "url": SITE + bi, "width": bw, "height": bh,
+                                       "caption": b_cap or b_alt})
+            body_fig = (f'\n<figure class="figure"><img src="{bi}" alt="{esc_attr(b_alt)}" '
+                        f'title="{esc_attr(item.get("body_image_title") or b_alt)}" width="{bw}" height="{bh}" '
+                        f'loading="lazy" decoding="async">'
+                        + (f"<figcaption>{escape(b_cap)}</figcaption>" if b_cap else "") + "</figure>\n")
 
         extra = (
             rss_link
@@ -135,15 +168,9 @@ def build_news(g: dict) -> list:
             + f'\n<meta property="article:published_time" content="{_iso(date_iso)}">'
             + '\n<meta property="article:section" content="Новости ИИ">'
             + '\n<meta property="article:author" content="Олег Вальд">'
-            + "".join(f'\n<meta property="article:tag" content="{esc_attr(t)}">' for t in tags)
         )
 
         figcap = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
-        source = ""
-        if item.get("source_url"):
-            source = (f'<p class="news-source">Источник: <a href="{esc_attr(item["source_url"])}" '
-                      f'target="_blank" rel="noopener nofollow">{escape(item.get("source_name") or "первоисточник")}</a></p>')
-        tags_html = f'<p class="news-tags">Темы: {escape(", ".join(tags))}</p>' if tags else ""
 
         html = (
             head(full_title, esc_attr(desc), path, og_type="article", image=cover, schema=schema, extra=extra)
@@ -156,8 +183,8 @@ def build_news(g: dict) -> list:
               f'<span>чтение ~{_read_minutes(item["body_html"])} мин</span></p>'
             + f'\n <figure class="figure figure--cover"><img class="cover" src="{cover}" alt="{esc_attr(cover_alt)}" '
               f'title="{esc_attr(cover_title)}" width="{cw}" height="{ch}" fetchpriority="high">{figcap}</figure>\n'
-            + item["body_html"]
-            + f"\n{source}{tags_html}\n"
+            + _with_body_image(item["body_html"], body_fig)
+            + "\n"
             + author_box()
             + '\n <div class="cta" style="margin-bottom:0">'
               '<div><h2>Нужен ИИ-ролик, аватар или бот?</h2>'
@@ -167,8 +194,12 @@ def build_news(g: dict) -> list:
             + FOOTER
         )
         (OUT / "news" / f"{slug}.html").write_text(html, encoding="utf-8")
-        sitemap.append({"loc": SITE + path, "lastmod": date_iso, "images": [
-            {"loc": SITE + cover, "title": cover_title, "caption": caption or cover_alt}]})
+        imgs = [{"loc": SITE + cover, "title": cover_title, "caption": caption or cover_alt}]
+        if item.get("body_image"):
+            imgs.append({"loc": SITE + item["body_image"],
+                         "title": item.get("body_image_title") or item.get("body_image_alt") or h1,
+                         "caption": item.get("body_image_caption") or item.get("body_image_alt") or h1})
+        sitemap.append({"loc": SITE + path, "lastmod": date_iso, "images": imgs})
 
     # 2. Разводящая /news.html и /news-page-N.html
     total = max(1, math.ceil(len(items) / PER_PAGE))
@@ -232,9 +263,6 @@ def build_news(g: dict) -> list:
         size = (OUT / img.lstrip("/")).stat().st_size
         mime = "image/webp" if img.endswith(".webp") else "image/jpeg"
         w, h = _img_size(img)
-        cats = it.get("tags") or []
-        if isinstance(cats, str):
-            cats = [t.strip() for t in cats.split(",") if t.strip()]
         rss.append(
             "  <item>\n"
             f"   <title>{xml_escape(it['h1'])}</title>\n"
@@ -242,7 +270,6 @@ def build_news(g: dict) -> list:
             f'   <guid isPermaLink="true">{link}</guid>\n'
             f"   <pubDate>{format_datetime(dt)}</pubDate>\n"
             f"   <author>Олег Вальд</author>\n"
-            + "".join(f"   <category>{xml_escape(c)}</category>\n" for c in cats)
             + f"   <description>{xml_escape(it.get('excerpt') or it.get('description', ''))}</description>\n"
             f"   <content:encoded><![CDATA[{_abs_links(it['body_html'], SITE).replace(']]>', ']]&gt;')}]]></content:encoded>\n"
             f'   <enclosure url="{SITE}{img}" type="{mime}" length="{size}"/>\n'
@@ -275,12 +302,13 @@ def build_news(g: dict) -> list:
         dt = datetime.strptime(it["date"][:10], "%Y-%m-%d").replace(hour=10, tzinfo=MSK)
         jpg = _jpeg_copy(OUT, it["image"])
         cap = it.get("image_caption") or it.get("image_alt") or ""
-        src = ""
-        if it.get("source_url"):
-            src = (f'<p>Источник: <a href="{xml_escape(it["source_url"])}">'
-                   f'{xml_escape(it.get("source_name") or "первоисточник")}</a></p>')
+        dz_fig = ""
+        if it.get("body_image"):
+            dz_fig = (f'<figure><img src="{SITE}{_jpeg_copy(OUT, it["body_image"])}">'
+                      f'<figcaption>{xml_escape(it.get("body_image_caption") or it.get("body_image_alt") or "")}'
+                      "</figcaption></figure>")
         body = (f'<figure><img src="{SITE}{jpg}"><figcaption>{xml_escape(cap)}</figcaption></figure>'
-                + _abs_links(it["body_html"], SITE) + src
+                + _abs_links(_with_body_image(it["body_html"], dz_fig), SITE)
                 + f'<p>Оригинал новости: <a href="{link}">wald-ai.ru</a></p>')
         dz.append(
             "  <item>\n"
