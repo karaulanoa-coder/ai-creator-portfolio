@@ -30,7 +30,7 @@ def download_and_optimize_cover(image_url: str, slug: str, name: str = "") -> st
     IMG_DIR.mkdir(parents=True, exist_ok=True)
     target = IMG_DIR / f"{name or slug}.webp"
     if target.exists():
-        return f"/assets/img/news/{slug}.webp"
+        return f"/assets/img/news/{name or slug}.webp"
     direct_url = to_direct_image_url(image_url)
     if not direct_url:
         return None
@@ -48,7 +48,7 @@ def download_and_optimize_cover(image_url: str, slug: str, name: str = "") -> st
                 nh = round(w * 9 / 16); im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
             im = im.resize((1200, 675), Image.Resampling.LANCZOS)
             im.save(target, "WEBP", quality=82, method=6)
-        return f"/assets/img/news/{slug}.webp"
+        return f"/assets/img/news/{name or slug}.webp"
     except Exception as e:
         print(f"[sync_news] Не удалось скачать обложку для {slug}: {e}. "
               "Проверьте доступ «Все, у кого есть ссылка». Новость будет взята при следующем запуске.")
