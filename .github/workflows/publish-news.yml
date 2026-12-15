@@ -43,6 +43,21 @@ jobs:
           echo "added=$N" >> "$GITHUB_OUTPUT"
           rm -f sync.log
 
+      - name: Write news with Gemini API
+        id: gemini
+        # Gemini сам находит новость, пишет текст и рисует две картинки (src/gemini_news.py,
+        # задание — src/gemini/news_prompt.md). Если новость за сегодня уже есть — пропуск.
+        # Ошибка Gemini не должна мешать публикации остального.
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -o pipefail
+          python3 src/gemini_news.py | tee gemini.log
+          N=$(grep -oP 'Новых новостей: \K[0-9]+' gemini.log | tail -1 || echo 0)
+          echo "added=${N:-0}" >> "$GITHUB_OUTPUT"
+          rm -f gemini.log
+
       - name: Rebuild site
         run: python3 src/build.py .
 
@@ -59,8 +74,8 @@ jobs:
           NEW=$(git diff --cached --name-only --diff-filter=A -- 'news/*.html' | tr '\n' ' ')
           echo "new=$NEW" >> "$GITHUB_OUTPUT"
           if git diff --cached --quiet; then
-            if [ "${{ steps.sync.outputs.added }}" != "0" ]; then
-              echo "::error::Синхронизация добавила новости (${{ steps.sync.outputs.added }}), но в коммит ничего не попало"
+            if [ "${{ steps.sync.outputs.added }}" != "0" ] || [ "${{ steps.gemini.outputs.added || '0' }}" != "0" ]; then
+              echo "::error::Новости добавлены (таблица: ${{ steps.sync.outputs.added }}, Gemini: ${{ steps.gemini.outputs.added }}), но в коммит ничего не попало"
               exit 1
             fi
             echo "Новых новостей нет."
