@@ -2,7 +2,13 @@ name: Publish AI News
 
 on:
   schedule:
-    - cron: '45 3 * * *'   # 06:45 МСК, после того как Gemini добавил строку в таблицу
+    # GitHub часто задерживает плановые запуски на час и больше, поэтому запусков несколько.
+    # Повторный запуск безопасен: синхронизация пропускает slug, которые уже есть в src/news.
+    - cron: '15 3 * * *'   # 06:15 МСК
+    - cron: '45 3 * * *'   # 06:45 МСК
+    - cron: '30 4 * * *'   # 07:30 МСК
+    - cron: '30 5 * * *'   # 08:30 МСК
+    - cron: '0 9 * * *'    # 12:00 МСК, на случай если Gemini опоздал со строкой
   workflow_dispatch:
 
 permissions:
@@ -28,9 +34,14 @@ jobs:
         run: pip install pillow
 
       - name: Sync news from Google Sheet
+        id: sync
         env:
           NEWS_SHEET_CSV_URL: ${{ secrets.NEWS_SHEET_CSV_URL }}
-        run: python3 src/sync_news.py
+        run: |
+          python3 src/sync_news.py | tee sync.log
+          N=$(grep -oP 'Новых новостей: \K[0-9]+' sync.log || echo 0)
+          echo "added=$N" >> "$GITHUB_OUTPUT"
+          rm -f sync.log
 
       - name: Rebuild site
         run: python3 src/build.py .
@@ -40,13 +51,22 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/img/news src/news news news.html news-page-*.html news-rss.xml dzen-rss.xml sitemap.xml 2>/dev/null || true
+          # Каждый путь добавляем отдельно: если какого-то файла нет (например, news-page-*.html),
+          # один общий git add падает целиком и новости не попадают в коммит.
+          for p in assets/img/news src/news news news.html news-page-*.html news-rss.xml dzen-rss.xml sitemap.xml; do
+            if [ -e "$p" ]; then git add -A -- "$p"; fi
+          done
           NEW=$(git diff --cached --name-only --diff-filter=A -- 'news/*.html' | tr '\n' ' ')
           echo "new=$NEW" >> "$GITHUB_OUTPUT"
           if git diff --cached --quiet; then
+            if [ "${{ steps.sync.outputs.added }}" != "0" ]; then
+              echo "::error::Синхронизация добавила новости (${{ steps.sync.outputs.added }}), но в коммит ничего не попало"
+              exit 1
+            fi
             echo "Новых новостей нет."
           else
             git commit -m "Новости ИИ: автопубликация $(date +%F)"
+            git pull --rebase --autostash origin main
             git push
           fi
 
