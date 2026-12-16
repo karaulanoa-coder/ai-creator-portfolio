@@ -251,6 +251,9 @@ def save_webp(raw: bytes, name: str) -> None:
         im.resize((1200, 675), Image.Resampling.LANCZOS).save(IMG_DIR / f"{name}.webp", "WEBP", quality=82, method=6)
 
 
+NEWS_PER_DAY = int(os.environ.get("NEWS_PER_DAY", "2"))  # сколько новостей в день пишет Gemini через API
+
+
 def fallback_cover(seed: str) -> bytes:
     """Запасная обложка в цветах сайта, если картинка не сгенерировалась."""
     import random
@@ -278,8 +281,9 @@ def main() -> None:
     if not key:
         log("ключ GEMINI_API_KEY не задан — пропуск. Готово. Новых новостей: 0")
         return
-    if list(NEWS_DIR.glob(f"{today}-*.json")):
-        log(f"новость за {today} уже есть — пропуск. Готово. Новых новостей: 0")
+    have = len(list(NEWS_DIR.glob(f"{today}-*.json")))
+    if have >= NEWS_PER_DAY:
+        log(f"новостей за {today} уже {have} из {NEWS_PER_DAY} — пропуск. Готово. Новых новостей: 0")
         return
     NEWS_DIR.mkdir(parents=True, exist_ok=True)
     IMG_DIR.mkdir(parents=True, exist_ok=True)
