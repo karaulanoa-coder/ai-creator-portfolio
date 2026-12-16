@@ -8,6 +8,33 @@
   <lastBuildDate>Wed, 16 Dec 2026 10:00:00 +0300</lastBuildDate>
   <atom:link href="https://wald-ai.ru/news-rss.xml" rel="self" type="application/rss+xml"/>
   <item>
+   <title>Google научила Gemini не писать, а решать: вышла Gemini Decision 2</title>
+   <link>https://wald-ai.ru/news/gemini-decision-2-ocenka-dannyh.html</link>
+   <guid isPermaLink="true">https://wald-ai.ru/news/gemini-decision-2-ocenka-dannyh.html</guid>
+   <pubDate>Wed, 16 Dec 2026 10:00:00 +0300</pubDate>
+   <author>Олег Вальд</author>
+   <description>Google выпустила Gemini Decision 2 — модель, которая вместо текста выдаёт вероятности ответов на заданные вопросы. Она быстрее первой версии, а цена осталась прежней.</description>
+   <content:encoded><![CDATA[<p>15 декабря Google выпустила Gemini Decision 2 — модель, которая не пишет текст, а принимает решения. На вход ей дают документ, картинку, аудио, видео или PDF и набор заранее заданных вопросов. На выходе — вероятность для каждого варианта ответа, за один шаг.</p>
+
+<p>Вопросы бывают трёх видов: «да или нет», выбор из нескольких вариантов и оценка по шкале, которую задаёт сам разработчик. К одному входу можно задать сотни вопросов сразу, а сам вход может занимать до 256 тысяч токенов.</p>
+
+<h2>Быстрее и точнее первой версии</h2>
+
+<p>По данным Google, модель прибавила 13 пунктов в рейтинге Artificial Analysis Decision Index и делит в нём первое место с результатом 79. Ответ через API приходит за 120–170 миллисекунд. Сильнее всего модель выросла в многошаговых рассуждениях, работе с длинными документами, оценке по критериям, понимании разных языков и в задачах с картинками, звуком и видео.</p>
+
+<p>Цена осталась прежней: 0,1 доллара за миллион входящих токенов, а ответы бесплатны. Общий вход оплачивается один раз, сколько бы вопросов к нему ни задали. Для экспериментов в Google AI Studio есть бесплатный уровень, бизнес-версия доступна в Gemini for business в режиме публичного тестирования.</p>
+
+<h2>Где это уже работает</h2>
+
+<p>Внутри Google модель оценивает качество роликов для рекомендаций YouTube, а в Google Shopping сводит больше десяти критериев к одному решению, чтобы показывать надёжные предложения с хорошей ценой. В примерах компания показывает, как модель за секунду проверяет сто договоров на наличие подписи и раскладывает записи звонков в поддержку по темам без отдельной расшифровки речи.</p>
+
+<h2>Что это значит на практике</h2>
+
+<p>Рутинные проверки — подписан ли договор, о чём звонок клиента, подходит ли фото товара под требования — можно отдать дешёвой и быстрой модели, не прося её писать ответы. Это удобная основа для <a href="https://wald-ai.ru/ii-agenty-dlya-biznesa.html">ИИ-агентов</a> и для <a href="https://wald-ai.ru/vnedrenie-ii-v-biznes.html">внедрения ИИ в бизнес-процессы</a>, где нужен чёткий ответ, а не текст.</p>]]></content:encoded>
+   <enclosure url="https://wald-ai.ru/assets/img/news/gemini-decision-2-ocenka-dannyh.webp" type="image/webp" length="25238"/>
+   <media:content url="https://wald-ai.ru/assets/img/news/gemini-decision-2-ocenka-dannyh.webp" medium="image" type="image/webp" width="1200" height="675"/>
+  </item>
+  <item>
    <title>Новая модель ElevenLabs переводит и поёт в видео на 90+ языках</title>
    <link>https://wald-ai.ru/news/elevenlabs-dubbing-v25-poet-na-90-yazykah.html</link>
    <guid isPermaLink="true">https://wald-ai.ru/news/elevenlabs-dubbing-v25-poet-na-90-yazykah.html</guid>
