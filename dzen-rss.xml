@@ -5,6 +5,42 @@
   <link>https://wald-ai.ru/news.html</link>
   <language>ru</language>
   <item>
+   <title>Новая модель ElevenLabs переводит и поёт в видео на 90+ языках</title>
+   <link>https://wald-ai.ru/news/elevenlabs-dubbing-v25-poet-na-90-yazykah.html</link>
+   <guid>https://wald-ai.ru/news/elevenlabs-dubbing-v25-poet-na-90-yazykah.html</guid>
+   <pubDate>Wed, 16 Dec 2026 10:00:00 +0300</pubDate>
+   <media:rating scheme="urn:simple">nonadult</media:rating>
+   <category>format-article</category>
+   <category>index</category>
+   <category>comment-all</category>
+   <description>ElevenLabs выпустила Eleven Dubbing v2.5: модель переводит речь и вокал более чем на 90 языках и сохраняет голос исполнителя. Песни можно дублировать целиком, не разделяя дорожки.</description>
+   <enclosure url="https://wald-ai.ru/assets/img/news/elevenlabs-dubbing-v25-poet-na-90-yazykah.jpg" type="image/jpeg"/>
+   <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/elevenlabs-dubbing-v25-poet-na-90-yazykah.jpg"><figcaption>Eleven Dubbing v2.5 переводит речь и вокал более чем на 90 языках, сохраняя тембр и эмоции исполнителя.</figcaption></figure><p>15 декабря ElevenLabs выпустила Eleven Dubbing v2.5 — модель дубляжа для видео, рекламы и обучающих роликов более чем на 90 языках. Голос и подача спикера при переводе сохраняются. Компания называет её первой моделью дубляжа, которая умеет петь.</p>
+
+<p>Модель принимает сведённый аудио- или видеофайл целиком и возвращает локализованный микс. Делить дорожки и вырезать вокал не нужно: инструментал остаётся нетронутым, а переведённый вокал попадает в ритм и ноты в попе, хип-хопе, роке, кантри и R&amp;B.</p>
+
+<h2>Меньше ошибок, чем у прошлой версии</h2>
+
+<p>Во внутренних тестах ElevenLabs новинку сравнили с Dubbing v2:</p>
+
+<ul>
+<li><strong>ошибки в словах</strong> — на 60% меньше;</li>
+<li><strong>неозвученные фрагменты на исходном языке</strong> — на 64% меньше;</li>
+<li><strong>дублирование озвучки</strong> — на 96% меньше;</li>
+<li><strong>перенос исходного акцента</strong> — на 51% меньше.</li>
+</ul>
+
+<p>Руководитель направления ИИ в Vimeo Алессандро Педрани отметил, что в песнях Dubbing v2.5 точно держит ноты.</p>
+
+<figure><img src="https://wald-ai.ru/assets/img/news/elevenlabs-dubbing-v25-poet-na-90-yazykah-2.jpg"><figcaption>Модель обрабатывает сведённый аудио- или видеофайл целиком: инструментальная дорожка остаётся нетронутой, а вокал адаптируется под целевой язык.</figcaption></figure><h2>Кто уже пользуется</h2>
+
+<p>Партнёрами запуска стали Vimeo, monday.com и eToro. Vimeo переводит видео для новых рынков, eToro быстрее доносит контент до аудитории в разных странах, а monday.com переводит свой подкаст Startup for Startup с иврита на английский. Модель доступна в ElevenCreative, ElevenAPI и ElevenMusic. Корпоративным клиентам API открыты правка транскрипта с перегенерацией звука, настройка силы клонирования голоса и работа с несколькими спикерами.</p>
+
+<h2>Что это значит на практике</h2>
+
+<p>Для компаний, которые выходят на зарубежные рынки, <a href="https://wald-ai.ru/lokalizaciya-video.html">локализация видео</a> с песнями и джинглами больше не требует пересведения дорожек. В одном потоке можно переводить и <a href="https://wald-ai.ru/ii-reklama.html">рекламные ролики</a>, и подкасты, а на ручную проверку уходит меньше времени.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/elevenlabs-dubbing-v25-poet-na-90-yazykah.html">wald-ai.ru</a></p>]]></content:encoded>
+  </item>
+  <item>
    <title>«Как первоклассник, который бежит к маме»: что пользователи Claude рассказали Anthropic о зависимости от ИИ</title>
    <link>https://wald-ai.ru/news/opros-anthropic-zavisimost-ot-ii.html</link>
    <guid>https://wald-ai.ru/news/opros-anthropic-zavisimost-ot-ii.html</guid>
