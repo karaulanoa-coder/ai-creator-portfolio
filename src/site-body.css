@@ -484,3 +484,5 @@ body{overflow-x:clip}
 .news-source,.news-tags{color:var(--muted);font-size:.95rem;margin:12px 0}
 .figure--cover{margin:20px 0 28px}
 .figure--cover .cover{margin:0}
+
+@media (max-width:640px){.article>table{display:block;max-width:100%;overflow-x:auto}}

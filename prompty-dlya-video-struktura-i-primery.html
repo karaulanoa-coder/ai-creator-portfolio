@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Промпты для видео: как писать и примеры | Олег Вальд</title>
+<meta name="description" content="Промпты для видео в нейросетях: структура запроса для текста и фото, особенности моделей, готовые примеры для рекламы, товара и соцсетей и разбор ошибок.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://wald-ai.ru/prompty-dlya-video-struktura-i-primery.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Олег Вальд — AI-креатор">
+<meta property="og:title" content="Промпты для видео: как писать и примеры">
+<meta property="og:description" content="Промпты для видео в нейросетях: структура запроса для текста и фото, особенности моделей, готовые примеры для рекламы, товара и соцсетей и разбор ошибок.">
+<meta property="og:url" content="https://wald-ai.ru/prompty-dlya-video-struktura-i-primery.html">
+<meta property="og:image" content="https://wald-ai.ru/assets/img/articles/prompty-dlya-video-struktura-i-primery-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wald-ai.ru/assets/img/articles/prompty-dlya-video-struktura-i-primery-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Кинокамера на моторизованном слайдере в тёмно-синей студии напротив каменного подиума со стеклянным флаконом в луче тёплого софита.">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+<meta property="article:author" content="Олег Вальд">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#021a30">
+<link rel="preload" href="/assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://wald-ai.ru/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Блог",
+     "item": "https://wald-ai.ru/blog.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Промпты для видео",
+     "item": "https://wald-ai.ru/prompty-dlya-video-struktura-i-primery.html"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Как писать промпты для генерации видео в нейросетях: структура и готовые примеры",
+   "description": "Промпты для видео в нейросетях: структура запроса для текста и фото, особенности моделей, готовые примеры для рекламы, товара и соцсетей и разбор ошибок.",
+   "image": [
+    {
+     "@type": "ImageObject",
+     "url": "https://wald-ai.ru/assets/img/articles/prompty-dlya-video-struktura-i-primery-cover.jpg",
+     "width": 1200,
+     "height": 675,
+     "caption": "Кинокамера на моторизованном слайдере в тёмно-синей студии напротив каменного подиума со стеклянным флаконом в луче тёплого софита."
+    },
+    {
+     "@type": "ImageObject",
+     "url": "https://wald-ai.ru/assets/img/articles/prompty-dlya-video-struktura-i-primery-1.webp",
+     "width": 1200,
+     "height": 675,
+     "caption": "Крупный план матового чёрного кинообъектива на металлических рельсах в тёмно-синей студии с голубой контровой подсветкой и янтарным бликом в линзе."
+    },
+    {
+     "@type": "ImageObject",
+     "url": "https://wald-ai.ru/assets/img/articles/prompty-dlya-video-struktura-i-primery-2.webp",
+     "width": 1200,
+     "height": 675,
+     "caption": "Студийный стол с тёмным каменным подиумом, гранёным янтарным флаконом без этикетки, двумя софтбоксами с сотами и лёгкой дымкой в тёмно-синем свете."
+    }
+   ],
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "inLanguage": "ru-RU",
+   "author": {
+    "@id": "https://wald-ai.ru/#person"
+   },
+   "publisher": {
+    "@id": "https://wald-ai.ru/#person"
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://wald-ai.ru/prompty-dlya-video-struktura-i-primery.html"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://wald-ai.ru/#person",
+   "name": "Олег Вальд",
+   "jobTitle": "AI-креатор",
+   "url": "https://wald-ai.ru/",
+   "image": "https://wald-ai.ru/assets/img/oleg-wald.jpg",
+   "sameAs": [
+    "https://t.me/wald_video",
+    "https://t.me/olegwald",
+    "https://www.tiktok.com/@olegwald",
+    "https://www.instagram.com/oleg.wald/",
+    "https://www.youtube.com/@%D0%92%D0%9A%D0%A0%D0%90%D0%A2%D0%A6%D0%95-%D1%875%D1%8A/shorts"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "На каком языке лучше писать промпты для видео?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Базовые сцены современные модели понимают и на русском, но термины камеры, оптики и света точнее срабатывают на английском. На практике удобно собирать структуру по-русски и переводить готовый запрос на английский перед генерацией."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какой длины должен быть промпт для генерации видео?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Строгого лимита слов нет, важнее точность и отсутствие противоречий. Для генерации по тексту описывают и сцену, и движение, а для оживления фото хватает пары предложений о движении камеры, объекта и среды."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Почему нейросеть искажает товар при оживлении фото?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Чаще всего причина в слишком резком движении камеры (например, быстром облёте на 360 градусов) или в том, что промпт заново описывает внешний вид предмета. Используйте статичную камеру или очень медленный наезд и описывайте только движение."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно ли задать длительность и формат 9:16 прямо в тексте промпта?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Нет, длительность клипа, разрешение и соотношение сторон задаются в настройках интерфейса или параметрах API конкретной модели. Текст промпта управляет содержанием кадра, движением, светом и звуком."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Сколько дублей обычно нужно на один удачный кадр?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Даже при точном промпте модель каждый раз выдаёт немного разный результат — в гайде OpenAI для Sora 2 это называют особенностью, а не ошибкой. Закладывайте несколько попыток на один план и меняйте за раз только один параметр."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114471578', 'ym');
+
+    ym(114471578, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114471578" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-header">
+ <div class="wrap site-header__in">
+  <a class="brand" href="/" aria-label="Олег Вальд — на главную">
+   <img src="/assets/img/logo-256.webp" width="38" height="38" alt="">
+   <span><b>Олег Вальд</b><small>ИИ-видео и реклама</small></span>
+  </a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+  <label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
+  <nav class="nav" aria-label="Главное меню">
+<a href="/portfolio.html">Работы</a>
+<a href="/#uslugi">Услуги и цены</a>
+<a href="/kontent-zavod.html">Контент-завод</a>
+<a href="/vnedrenie-ii-v-biznes.html">Внедрение ИИ</a>
+<a href="/blog.html" aria-current="page">Блог</a>
+<a href="/news.html">Новости</a>
+<a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
+  </nav>
+  <a class="btn btn--primary head-cta" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
+ </div>
+</header>
+<main id="main">
+<article class="article">
+ <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/blog.html">Блог</a><span>/</span><span style="margin:0">Промпты для видео</span></nav>
+ <h1>Как писать промпты для генерации видео в нейросетях: структура и готовые примеры</h1>
+ <p class="meta"><span>Олег Вальд, AI-креатор</span><span>19 декабря 2026</span><span>чтение ~8 минут</span></p>
+ <img class="cover" src="/assets/img/articles/prompty-dlya-video-struktura-i-primery-cover.jpg" alt="Кинокамера на моторизованном слайдере в тёмно-синей студии напротив каменного подиума со стеклянным флаконом в луче тёплого софита." title="Кинокамера на моторизованном слайдере в тёмно-синей студии напротив каменного подиума со стеклянным флаконом в луче тёплого софита." width="1200" height="675" fetchpriority="high">
+<p>Рабочий промпт для видео — это короткое техническое задание на один конкретный кадр: кто или что находится в центре, какое одно действие происходит, где снята сцена, как движется камера и какой свет падает на объект. Чем меньше в запросе оценок вроде «красиво» или «стильно» и чем больше видимых физических деталей, тем точнее нейросеть собирает сцену с первых дублей.</p>
+<h2>Структура промпта: из чего собрать запрос для нейросети</h2>
+<p>Если свести советы из руководств Google Veo 3.1, OpenAI Sora 2, Runway Gen-4 и Kling, получается структура из пяти блоков. Каждый блок отвечает за свой слой кадра и не мешает остальным.</p>
+<ul>
+<li><strong>Объект.</strong> Главный герой или предмет с двумя-тремя узнаваемыми признаками: форма, материал, одежда, цвет. Вместо «девушка с кофе» лучше написать «женщина около тридцати лет в бежевом тренче держит бумажный стакан».</li>
+<li><strong>Действие.</strong> Одно конкретное движение на один короткий план. В гайде OpenAI для Sora 2 советуют задавать действие тактами: вместо «актёр идёт по комнате» — «актёр делает четыре шага к окну, останавливается и отдёргивает штору».</li>
+<li><strong>Окружение.</strong> Место действия, поверхность под товаром, фон и погода. Вместо «красивая ночная улица» сработает «мокрый асфальт, пешеходная зебра, отражения неоновых вывесок в лужах».</li>
+<li><strong>Камера и крупность плана.</strong> Размер плана, ракурс, тип движения и глубина резкости. Медленный наезд выделяет деталь, статичный штатив бережёт геометрию товара.</li>
+<li><strong>Свет и палитра.</strong> Направление света и три-четыре опорных оттенка: мягкий свет из окна слева, тёплый контровой блик на стекле, приглушённые тёмно-синие тени.</li>
+</ul>
+<h3>Словарь движений камеры</h3>
+<p>Модели понимают русский, но операторские термины на английском чаще срабатывают точнее:</p>
+<ul>
+<li><strong>Static shot / locked-off camera</strong> — неподвижная камера на штативе, подходит для предметной съёмки и спикера.</li>
+<li><strong>Slow dolly-in / slow push-in</strong> — плавный медленный наезд на объект.</li>
+<li><strong>Slow pull-out</strong> — плавный отъезд назад, чтобы открыть обстановку.</li>
+<li><strong>Tracking shot</strong> — камера движется параллельно объекту.</li>
+<li><strong>Slow orbit / arc shot</strong> — плавный облёт по дуге вокруг предмета.</li>
+<li><strong>Shallow depth of field</strong> — малая глубина резкости, фон мягко размыт.</li>
+</ul>
+<p>Для моделей со встроенным звуком в конец добавляют шестой блок: короткую реплику, фоновый шум и звуковые эффекты.</p>
+ <figure class="figure"><a href="/assets/img/articles/prompty-dlya-video-struktura-i-primery-1.webp" target="_blank" rel="noopener"><img src="/assets/img/articles/prompty-dlya-video-struktura-i-primery-1.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Крупный план матового чёрного кинообъектива на металлических рельсах в тёмно-синей студии с голубой контровой подсветкой и янтарным бликом в линзе." title="Крупный план матового чёрного кинообъектива на металлических рельсах в тёмно-синей студии с голубой контровой подсветкой и янтарным бликом в линзе."></a><figcaption>Крупность плана, оптика и направление движения камеры задают половину результата в видеопромпте. Изображение создано нейросетью.</figcaption></figure>
+
+<h2>Text-to-Video и Image-to-Video: два разных подхода к описанию</h2>
+<p>Частая причина брака — попытка использовать один длинный шаблон и для генерации с нуля, и для оживления готового снимка. Эти режимы работают по-разному.</p>
+<p>В <strong>Text-to-Video</strong> нейросеть ничего не знает о кадре, поэтому текст описывает и статику, и динамику: предмет, фон, свет, оптику и движение. Режим подходит для концептов, перебивок и сцен без жёсткой привязки к конкретной упаковке.</p>
+<p>В <strong>Image-to-Video</strong> исходное фото уже задаёт форму товара, композицию и свет. Гайд Runway Gen-4 прямо советует не пересказывать загруженную картинку словами: подробное описание того, что уже есть на фото, гасит движение или даёт неожиданный результат.</p>
+<p>При оживлении фото в промпте оставляют только движение камеры, движение объекта и реакцию среды (пар, скользящий блик, ветер). К предмету или человеку обращаются просто — «объект», «флакон», «женщина». Подробнее про этот формат — на странице <a href="/nejroset-dlya-sozdaniya-video-iz-foto.html">нейросети для создания видео из фото</a>.</p>
+<h2>Особенности популярных видеомоделей на декабрь 2026 года</h2>
+<p>Общая логика промпта переносится между сервисами, но лимиты и правила записи отличаются. В таблице — данные из официальной документации на декабрь 2026 года.</p>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Длина клипа</th>
+<th>Разрешение</th>
+<th>Особенности промптинга и звука</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Runway Gen-4.5</strong></td>
+<td>2–10 секунд</td>
+<td>720p; по тексту — только 16:9, по фото — 16:9, 9:16, 1:1, 4:3, 3:4, 21:9</td>
+<td>Только позитивные формулировки без отрицаний (гайд Gen-4); в Image-to-Video описывают только движение.</td>
+</tr>
+<tr>
+<td><strong>OpenAI Sora 2 / Sora 2 Pro</strong></td>
+<td>4, 8, 12, 16 или 20 секунд (продление до 120 секунд)</td>
+<td>720p (Sora 2), до 1080p (Sora 2 Pro)</td>
+<td>Длительность и формат задаются параметрами, не текстом; реплики выносят отдельным блоком под описанием сцены.</td>
+</tr>
+<tr>
+<td><strong>Google Veo 3.1</strong></td>
+<td>4, 6 или 8 секунд</td>
+<td>720p или 1080p (16:9, 9:16)</td>
+<td>Синхронное аудио (речь, SFX, фон), переходы по первому и последнему кадру, референсы, таймкоды в промпте.</td>
+</tr>
+<tr>
+<td><strong>Kling 3.0 и Kling 4.0</strong></td>
+<td>3–15 секунд (3.0), 3–30 секунд (4.0)</td>
+<td>720p, 1080p, 4K</td>
+<td>Встроенный звук и диалоги с липсинком, у 3.0 — режим Multi-Shot; референсов до 7 у 3.0 и до 15 у 4.0; 4.0 стабильнее держит надписи на упаковке в движении.</td>
+</tr>
+</tbody>
+</table>
+<p>Три правила из официальных гайдов экономят больше всего попыток. Параметры контейнера — длительность, формат 9:16 или 16:9 и разрешение — задаются в настройках, а не словами в тексте. Короткие планы стабильнее длинных: в гайде Sora 2 отмечают, что склейка двух четырёхсекундных сцен часто аккуратнее одного восьмисекундного дубля. А в Google Veo 3.1 звук описывают метками: реплику — в кавычках, эффекты — после «SFX:», фон — после «Ambient noise:».</p>
+<h2>Готовые промпты для рекламы, товаров на маркетплейсах и соцсетей</h2>
+<p>Ниже — три шаблона под коммерческие задачи. Замените предмет, цвет и локацию под свой проект. Промпты даны на английском: операторские термины на нём срабатывают точнее.</p>
+<h3>Рекламный кадр для бренда (Text-to-Video)</h3>
+<p>Задача — открывающая сцена для кофейни или бренда зернового кофе с естественным звуком на 6–8 секунд.</p>
+<p><strong>Промпт:</strong> Medium close-up, slow dolly-in. Freshly roasted coffee beans fall in slow motion into a matte black ceramic grinder inside a minimalist dark-wood coffee bar. Warm amber side light catches the texture of the beans, soft dark background with shallow depth of field. Natural 35mm film look. Ambient sound: soft clatter of roasted beans hitting ceramic, gentle espresso bar hum.</p>
+<p>Срабатывают три вещи: чёткий план и медленный наезд, одно физическое действие без лишних людей и звук отдельным блоком без музыки. Если ролик состоит из нескольких сцен, сначала готовят покадровый план — разбор есть на странице про <a href="/scenarij-dlya-video-nejrosetyu.html">сценарий для видео нейросетью</a>.</p>
+<h3>Товар для карточки маркетплейса (Image-to-Video)</h3>
+<p>Задача — оживить студийное фото флакона так, чтобы форма, цвет и этикетка остались на месте.</p>
+<p><strong>Промпт:</strong> Keep the bottle shape, color, and label unchanged. Very slow, smooth camera push-in toward the product on the stone pedestal. Soft warm highlight glides gently across the glass surface from left to right. Subtle mist drifts slowly behind the bottle. Steady studio lighting, clean commercial product motion.</p>
+<p>В тексте нет описания формы и цвета флакона — модель берёт их с фото. Движение камеры минимальное, потому что быстрый облёт почти всегда искажает мелкий шрифт. Требования площадок разобраны в разделе <a href="/video-dlya-marketplejsov.html">видео для маркетплейсов</a>.</p>
+<h3>Вертикальный ролик 9:16 для соцсетей</h3>
+<p>Задача — динамичный первый кадр, который держит внимание с первой секунды и не разваливается.</p>
+<p>Формат 9:16 выставьте в настройках модели, в тексте его писать не нужно.</p>
+<p><strong>Промпт:</strong> Handheld tracking shot at eye level. A runner in a dark windbreaker sprints three steps across a rain-slicked city crosswalk at dawn, then stops sharply at the curb and looks toward the camera. Cool morning blue shadows, warm streetlamp reflections on wet asphalt. Sound effects: brisk footsteps on wet pavement, distant city traffic hum.</p>
+<p>Действие ограничено счётом — три шага и остановка у бордюра — поэтому персонаж не теряет пропорции к концу клипа. Титры, логотип и цену надёжнее добавлять уже на монтаже.</p>
+ <figure class="figure"><a href="/assets/img/articles/prompty-dlya-video-struktura-i-primery-2.webp" target="_blank" rel="noopener"><img src="/assets/img/articles/prompty-dlya-video-struktura-i-primery-2.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Студийный стол с тёмным каменным подиумом, гранёным янтарным флаконом без этикетки, двумя софтбоксами с сотами и лёгкой дымкой в тёмно-синем свете." title="Студийный стол с тёмным каменным подиумом, гранёным янтарным флаконом без этикетки, двумя софтбоксами с сотами и лёгкой дымкой в тёмно-синем свете."></a><figcaption>Для предметных роликов и карточек маркетплейсов лучше работает минимальное движение камеры и мягкий скользящий свет. Изображение создано нейросетью.</figcaption></figure>
+
+<h2>Пять частых ошибок в промптах и как их исправить</h2>
+<p>Если дубли выходят смазанными или странными, причина обычно в одной из пяти ошибок.</p>
+<ol>
+<li><strong>Отрицания в тексте.</strong> Фразы «без движения камеры» или «без людей на фоне» в части моделей срабатывают наоборот. В гайде Runway Gen-4 прямо указано, что отрицания не поддерживаются. Пишите позитивно: «неподвижная камера на штативе», «пустая улица».</li>
+<li><strong>Слишком много действий в одном плане.</strong> Просьба «заходит, садится, открывает коробку, достаёт товар и улыбается» ломает руки и предмет. Разбейте сцену на два-три коротких плана.</li>
+<li><strong>Абстрактные эпитеты.</strong> Слова «премиальный», «вкусный» или «дорогой» нейросеть трактует случайно. Заменяйте их на свет, фактуру, оптику и конкретные цвета.</li>
+<li><strong>Переписывание всего запроса сразу.</strong> Когда одновременно меняют камеру, свет и действие, непонятно, что сработало. Фиксируйте базу и правьте по одному элементу за дубль.</li>
+<li><strong>Ставка на длинный текст на упаковке.</strong> Даже если модель обещает стабильный текст, мелкий шрифт на этикетке в движении часто плывёт. Загружайте чёткое фото исходника с минимальным движением камеры, а плашки добавляйте в редакторе.</li>
+</ol>
+<p>Сохраняйте удачные связки камеры и света в отдельную таблицу — через десяток тестов у вас соберётся своя рабочая база под нишу.</p>
+<h2>Когда проще писать промпты самому, а когда заказать ролик</h2>
+<p>Писать промпты самому удобно для быстрых тестов, оживления пары карточек товаров без сложного сюжета и фоновых клипов для соцсетей. Если задача укладывается в один-два плана и есть время на несколько тестовых дублей, шаблонов выше хватит.</p>
+<p>Заказывать продакшн проще, когда нужен связный рекламный ролик из нескольких сцен с одним героем, точное сохранение вида товара, синхронная озвучка или серия креативов под запуск. На такие задачи уходят часы на референсы, перегенерации и монтаж.</p>
+<p>Если не хочется тратить время и кредиты на пробы, такие ролики я делаю под ключ — как это устроено, на странице <a href="/ii-reklama.html">ИИ-рекламы для бизнеса</a>. Одна сцена до 10 секунд стоит от 500 ₽, ролик до 30 секунд — от 3 000 ₽. Расчёт присылаю после брифа, обычно в течение дня.</p>
+<div class="author"><img src="/assets/img/oleg-wald.webp" width="72" height="72" alt="Олег Вальд" loading="lazy"><p><b>Олег Вальд</b> — AI-креатор. С 2023 года делает рекламные ролики, ИИ-аватары и видео на нейросетях для бизнеса, более 100 проектов. <a href="/portfolio.html">Портфолио</a> · <a href="https://t.me/olegwald" target="_blank" rel="noopener">Telegram</a></p></div>
+ <div class="cta" style="margin-bottom:0">
+  <div><h2>Нужен ролик или аватар?</h2><p>Напишите в Telegram — пришлю расчёт в течение дня.</p></div>
+  <a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
+ </div>
+</article>
+</main>
+<div class="site-footer--page"><div class="wrap"><footer class="site-footer" id="kontakty">
+  <div class="footer-grid">
+   <div>
+    <p><b style="color:var(--ink)">Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
+   </div>
+   <div>
+    <h3>Связаться</h3>
+    <ul>
+     <li><a href="https://t.me/olegwald" target="_blank" rel="noopener">Telegram @olegwald</a></li>
+     <li><a href="https://t.me/wald_video" target="_blank" rel="noopener">Канал с кейсами</a></li>
+     <li><a href="https://www.tiktok.com/@olegwald" target="_blank" rel="noopener">TikTok</a></li>
+     <li><a href="https://www.instagram.com/oleg.wald/" target="_blank" rel="noopener">Instagram*</a></li>
+     <li><a href="https://www.youtube.com/@%D0%92%D0%9A%D0%A0%D0%90%D0%A2%D0%A6%D0%95-%D1%875%D1%8A/shorts" target="_blank" rel="noopener">YouTube Shorts</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Услуги</h3>
+    <ul>
+     <li><a href="/ii-reklama.html">ИИ-реклама</a></li>
+     <li><a href="/ii-avatar.html">ИИ-аватар</a></li>
+     <li><a href="/kontent-zavod.html">Контент-завод</a></li>
+     <li><a href="/video-dlya-marketplejsov.html">Для маркетплейсов</a></li>
+     <li><a href="/ugc-video.html">ИИ UGC-видео</a></li>
+     <li><a href="/vnedrenie-ii-v-biznes.html">Внедрение ИИ и боты</a></li>
+     <li><a href="/lokalizaciya-video.html">Локализация</a></li>
+     <li><a href="/dipfejk.html">Дипфейк</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Сайт</h3>
+    <ul>
+     <li><a href="/portfolio.html">Портфолио</a></li>
+     <li><a href="/#uslugi">Цены</a></li>
+     <li><a href="/blog.html">Блог</a></li>
+     <li><a href="/news.html">Новости ИИ</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="footer-bottom">© 2023–2026 Олег Вальд. * Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в России.</div>
+</footer></div></div>
+<script src="/assets/js/site.js?v=5" defer></script>
+</body>
+</html>
