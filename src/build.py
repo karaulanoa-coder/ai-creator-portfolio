@@ -437,7 +437,7 @@ def add_figures(path, body):
     import re as _r
     imgs = []
     for f in FIGS.get(path, []):
-        src = f"/assets/img/ill/{f['slug']}.webp"
+        src = f.get("src") or f"/assets/img/ill/{f['slug']}.webp"
         w, h = _img_size(src)
         fig = (f'\n <figure class="figure"><a href="{src}" target="_blank" rel="noopener"><img src="{src}" width="{w}" height="{h}" loading="lazy" decoding="async" '
                f'alt="{esc_attr(f["alt"])}" title="{esc_attr(f["alt"])}"></a><figcaption>{f["cap"]}</figcaption></figure>\n')
@@ -513,11 +513,13 @@ def build_404():
 if __name__ == "__main__":
     (OUT / "assets/js").mkdir(parents=True, exist_ok=True)
     (OUT / "assets/js/site.js").write_text(SCRIPT_JS, encoding="utf-8")
-    import seo_new, seo_new2, seo_new3, seo_new4, services
+    import seo_new, seo_new2, seo_new3, seo_new4, services, gemini_articles
     POSTS[0:0] = seo_new.POSTS_NEW
     POSTS[0:0] = seo_new2.POSTS_NEW2
     POSTS[0:0] = seo_new3.POSTS_NEW3
     POSTS[0:0] = seo_new4.POSTS_NEW4
+    POSTS[0:0] = gemini_articles.POSTS_GEMINI
+    gemini_articles.register_figures()
     services.PAGES.append(seo_new.UGC_PAGE)
     services.PAGES.append(seo_new3.VNEDR_PAGE)
     for p in services.PAGES:
@@ -541,6 +543,7 @@ if __name__ == "__main__":
     seo_new2.build(globals())
     seo_new3.build(globals())
     seo_new4.build(globals())
+    gemini_articles.build(globals())
     services.build(globals())
     import news as _news
     NEWS_SITEMAP = _news.build_news(globals())
@@ -555,11 +558,13 @@ if __name__ == "__main__":
         loc = SITE + "/" + ("" if n == "index.html" else n)
         _html = (OUT / n).read_text(encoding="utf-8")
         _imgs = []
-        for _src in _re.findall(r'<img[^>]+src="(/(?:assets/img/(?:ill/|cover-)|ii-avatary|ai-reklama)[^"]+)"', _html):
+        for _src in _re.findall(r'<img[^>]+src="(/(?:assets/img/(?:ill/|cover-|articles/)|ii-avatary|ai-reklama)[^"]+)"', _html):
             if _src not in _imgs:
                 _imgs.append(_src)
         _ix = "".join(f"<image:image><image:loc>{SITE}{_s}</image:loc></image:image>" for _s in _imgs)
-        _urls.append(f"  <url><loc>{loc}</loc><lastmod>{_today}</lastmod>{_ix}</url>")
+        _dm = _re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', _html)
+        _lm = _dm.group(1) if _dm else _today
+        _urls.append(f"  <url><loc>{loc}</loc><lastmod>{_lm}</lastmod>{_ix}</url>")
     from xml.sax.saxutils import escape as _xe
     for _e in NEWS_SITEMAP:
         _ix = "".join(f"<image:image><image:loc>{_i['loc']}</image:loc><image:title>{_xe(_i['title'])}</image:title>"
