@@ -1,0 +1,32 @@
+name: IndexNow on push
+
+# Новости и страницы, которые попадают в main обычным коммитом (не через «Publish AI News»),
+# раньше не отправлялись в IndexNow. Этот workflow отправляет изменённые страницы в Яндекс и Bing.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'news/**'
+      - '*.html'
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send changed pages to IndexNow
+        run: |
+          sleep 90  # даём GitHub Pages выложить новую версию
+          KEY=7d3f9a1c5b2e48a6b0c4d8e1f2a37b59
+          BEFORE="${{ github.event.before }}"
+          if ! git cat-file -e "$BEFORE" 2>/dev/null; then BEFORE=HEAD~1; fi
+          FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'news/*.html' '*.html' | grep -v '^404.html$' | head -50)
+          [ -z "$FILES" ] && { echo "Нет изменённых страниц."; exit 0; }
+          for f in $FILES; do
+            URL="https://wald-ai.ru/$f"
+            curl -s "https://yandex.com/indexnow?url=$URL&key=$KEY&keyLocation=https://wald-ai.ru/$KEY.txt" || true
+            curl -s "https://api.indexnow.org/indexnow?url=$URL&key=$KEY&keyLocation=https://wald-ai.ru/$KEY.txt" || true
+            echo " ← $URL"
+          done

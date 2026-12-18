@@ -200,6 +200,23 @@ def build_news(g: dict) -> list:
                          "caption": item.get("body_image_caption") or item.get("body_image_alt") or h1})
         sitemap.append({"loc": SITE + path, "lastmod": date_iso, "images": imgs})
 
+    # Sitemap для Google Новостей: только новости за последние 2 дня (требование Google)
+    from datetime import date as _date, timedelta as _td
+    from xml.sax.saxutils import escape as _x
+    _fresh = (_date.today() - _td(days=2)).isoformat()
+    _nm = []
+    for it in items:
+        d = (it.get("date") or "")[:10]
+        if d and d >= _fresh:
+            _nm.append(f"  <url><loc>{SITE}/news/{it['slug']}.html</loc><news:news>"
+                       f"<news:publication><news:name>wald-ai.ru</news:name><news:language>ru</news:language></news:publication>"
+                       f"<news:publication_date>{d}T07:00:00+03:00</news:publication_date>"
+                       f"<news:title>{_x(it.get('title') or it.get('h1') or '')}</news:title></news:news></url>")
+    (OUT / "news-sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + "\n".join(_nm) + "\n</urlset>\n",
+        encoding="utf-8")
+
     # 2. Разводящая /news.html и /news-page-N.html
     total = max(1, math.ceil(len(items) / PER_PAGE))
     desc_list = ("Новости нейросетей и ИИ каждый день простым языком: релизы, ИИ-видео, "

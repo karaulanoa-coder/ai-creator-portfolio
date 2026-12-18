@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://wald-ai.ru/sitemap.xml
+Sitemap: https://wald-ai.ru/news-sitemap.xml
