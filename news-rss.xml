@@ -8,6 +8,37 @@
   <lastBuildDate>Fri, 18 Dec 2026 10:00:00 +0300</lastBuildDate>
   <atom:link href="https://wald-ai.ru/news-rss.xml" rel="self" type="application/rss+xml"/>
   <item>
+   <title>Salesforce обновила Marketing Cloud агентами для кампаний, продаж и ИИ-поиска</title>
+   <link>https://wald-ai.ru/news/salesforce-ii-agenty-v-marketing-cloud.html</link>
+   <guid isPermaLink="true">https://wald-ai.ru/news/salesforce-ii-agenty-v-marketing-cloud.html</guid>
+   <pubDate>Fri, 18 Dec 2026 10:00:00 +0300</pubDate>
+   <author>Олег Вальд</author>
+   <description>Salesforce представила обновлённый Marketing Cloud с готовыми ИИ-агентами для ведения кампаний и квалификации лидов, а также инструментами мониторинга бренда в ответах нейросетей и проведения ИИ-интервью.</description>
+   <content:encoded><![CDATA[<p>16 декабря 2026 года Salesforce представила обновлённый портфель Marketing Cloud с готовыми маркетинговыми ИИ-агентами и инструментами для работы с ИИ-поиском. По данным компании, в Кибернеделю 2026 каждый пятый покупатель начинал выбор товара с ИИ, реферальный ИИ-трафик на сайты брендов вырос на 93%, а его конверсия оказалась в 2,2 раза выше, чем у органического поиска.</p>
+
+<h2>Видимость в ИИ-ответах и быстрые исследования</h2>
+
+<p>В платформу вошёл сервис Palmata, который показывает, как нейросети описывают и рекомендуют бренд. Команда маркетинга самой Salesforce проанализировала с его помощью более 23 000 покупательских запросов и за 30 дней улучшила позитивное упоминание бренда в ИИ-ответах на 17%.</p>
+
+<p>Для изучения аудитории добавлен инструмент Listen Labs: ИИ-агенты проводят глубинные интервью с клиентами. Сеть Sweetgreen масштабировала с его помощью исследования в пять раз, сократив расходы до трети от прежних, а функция Listen Twins позволяет тестировать идеи на цифровых двойниках аудитории.</p>
+
+<h2>Агенты для лидов, ритейла и кампаний</h2>
+
+<ul>
+<li><strong>Piper for Marketing:</strong> общается с посетителями сайта в чате, голосом и по видео и бронирует встречи с продавцами; в NextGen Healthcare агент принёс $18,9 млн роста воронки.</li>
+<li><strong>Campaign Agent:</strong> собирает и адаптирует кампании под заданную цель и бюджет в Marketing Cloud Next.</li>
+<li><strong>Carter и Agentic Commerce Search:</strong> у ритейлера Hibbett агент закрывает 90% пути покупателя, а у SharkNinja ИИ-поиск поднял релевантность выдачи на 33%.</li>
+</ul>
+
+<p>Платформа также получила поддержку Model Context Protocol (MCP) и 15 маркетинговых навыков в бета-версии плагина Salesforce для ChatGPT.</p>
+
+<h2>Что это значит на практике</h2>
+
+<p>Покупатели всё чаще выбирают товары прямо внутри диалога с нейросетью, поэтому бизнесу приходится следить не только за SEO, но и за тем, как бренд звучит в ответах ИИ. Системное <a href="https://wald-ai.ru/vnedrenie-ii-v-biznes.html">внедрение ИИ в бизнес</a> постепенно смещается от отдельных генераций текстов к агентам, которые сами собирают обратную связь, квалифицируют заявки и корректируют кампании.</p>]]></content:encoded>
+   <enclosure url="https://wald-ai.ru/assets/img/news/salesforce-ii-agenty-v-marketing-cloud.webp" type="image/webp" length="123926"/>
+   <media:content url="https://wald-ai.ru/assets/img/news/salesforce-ii-agenty-v-marketing-cloud.webp" medium="image" type="image/webp" width="1200" height="675"/>
+  </item>
+  <item>
    <title>Physical Intelligence выпустила π1: роботы научились доводить до конца долгие дела</title>
    <link>https://wald-ai.ru/news/physical-intelligence-pi1-robot-7-minut.html</link>
    <guid isPermaLink="true">https://wald-ai.ru/news/physical-intelligence-pi1-robot-7-minut.html</guid>
@@ -37,6 +68,31 @@
 <p>Роботы постепенно уходят от коротких трюков к работе, которую можно поручить целиком: собрать заказ, разобрать поставку, навести порядок. Для бизнеса это следующий шаг после программных помощников: те же принципы, что у <a href="https://wald-ai.ru/ii-agenty-dlya-biznesa.html">ИИ-агентов для бизнеса</a>, переходят в физический мир. С чего начать автоматизацию, рассказываем в разделе о <a href="https://wald-ai.ru/vnedrenie-ii-v-biznes.html">внедрении ИИ в бизнес</a>.</p>]]></content:encoded>
    <enclosure url="https://wald-ai.ru/assets/img/news/physical-intelligence-pi1-robot-7-minut.webp" type="image/webp" length="15470"/>
    <media:content url="https://wald-ai.ru/assets/img/news/physical-intelligence-pi1-robot-7-minut.webp" medium="image" type="image/webp" width="1200" height="675"/>
+  </item>
+  <item>
+   <title>Meta обновила Muse: видео до 30 секунд со звуком и правка по ключевым кадрам</title>
+   <link>https://wald-ai.ru/news/meta-muse-video-2-i-image-2.html</link>
+   <guid isPermaLink="true">https://wald-ai.ru/news/meta-muse-video-2-i-image-2.html</guid>
+   <pubDate>Fri, 18 Dec 2026 10:00:00 +0300</pubDate>
+   <author>Олег Вальд</author>
+   <description>Meta представила модели Muse Video 2 и Muse Image 2 для создания и редактирования видео и изображений в своих приложениях и через API. Видеомодель генерирует 30-секундные ролики с синхронным аудио и позволяет менять сцены по ключевому кадру.</description>
+   <content:encoded><![CDATA[<p>16 декабря 2026 года Meta представила модели Muse Video 2 и Muse Image 2 для создания и редактирования видео и изображений. Обновление заработало в Muse, Meta AI, Instagram, Edits, WhatsApp и Messenger, а для разработчиков модели открылись через Meta Model API и Muse Code.</p>
+
+<h2>Ролики до 30 секунд и правка ключевых кадров</h2>
+
+<p>Muse Video 2 генерирует отдельные клипы длиной до 30 секунд с синхронизированным аудио. По одному запросу инструмент способен собрать более длинный ролик из нескольких сцен, а готовый фрагмент — продлить с сохранением движения, освещения и звука. Чтобы удержать одних и тех же персонажей и единый стиль в новой сцене, достаточно приложить референсное изображение или видео.</p>
+
+<p>Во время редактирования можно выбрать конкретный ключевой кадр и текстом описать правку на этой отметке времени — например, сделать освещение теплее и перейти на общий план комнаты. Muse Image 2 повышает реалистичность портретов, товарных кадров, постеров и иллюстраций. Все созданные в Muse и Meta AI медиафайлы получают невидимую водяную метку Content Seal.</p>
+
+<h2>Инструменты для рекламы и соцсетей</h2>
+
+<p>Для рекламодателей новые модели будут отвечать за генерацию изображений в Meta Advantage+ creative и генерацию видео в Ads Creative Studio. В Instagram появились видеоэффекты для превращения фото в короткие ролики для Stories, а в приложении Edits — новые стили обработки видео в несколько нажатий.</p>
+
+<h2>Что это значит на практике</h2>
+
+<p>Поддержка 30-секундных сцен со звуком, продление клипов и правки по ключевым кадрам сокращают время сборки креативов для соцсетей. Командам, которым нужны <a href="https://wald-ai.ru/ii-reklama.html">рекламные ролики</a> и регулярный <a href="https://wald-ai.ru/kontent-zavod.html">контент-завод</a>, проще тестировать разные планы и световые схемы без полной перегенерации видео.</p>]]></content:encoded>
+   <enclosure url="https://wald-ai.ru/assets/img/news/meta-muse-video-2-i-image-2.webp" type="image/webp" length="99720"/>
+   <media:content url="https://wald-ai.ru/assets/img/news/meta-muse-video-2-i-image-2.webp" medium="image" type="image/webp" width="1200" height="675"/>
   </item>
   <item>
    <title>В Photoshop и Lightroom появился выключатель генеративного ИИ</title>
