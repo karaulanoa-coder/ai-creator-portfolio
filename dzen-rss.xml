@@ -5,6 +5,32 @@
   <link>https://wald-ai.ru/news.html</link>
   <language>ru</language>
   <item>
+   <title>Видеомодель TBC mischief 2 ускорила рендер в 14 раз и снизила цену клипа до 10 центов</title>
+   <link>https://wald-ai.ru/news/tbc-mischief-2-uskoryaet-ii-video-v-14-raz.html</link>
+   <guid>https://wald-ai.ru/news/tbc-mischief-2-uskoryaet-ii-video-v-14-raz.html</guid>
+   <pubDate>Tue, 22 Dec 2026 10:00:00 +0300</pubDate>
+   <media:rating scheme="urn:simple">nonadult</media:rating>
+   <category>format-article</category>
+   <category>index</category>
+   <category>comment-all</category>
+   <description>Компания The Biological Computing Co. представила видеомодель TBC mischief 2, созданную на основе опытов с живыми нейронами. Она тратит на 93% меньше GPU-времени, чем базовая MiniMax H3.</description>
+   <enclosure url="https://wald-ai.ru/assets/img/news/tbc-mischief-2-uskoryaet-ii-video-v-14-raz.jpg" type="image/jpeg"/>
+   <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/tbc-mischief-2-uskoryaet-ii-video-v-14-raz.jpg"><figcaption>Математический адаптер TBC mischief 2 создан на основе опытов с живыми нейронами на электродных матрицах</figcaption></figure><p>21 декабря 2026 года компания The Biological Computing Co. (TBC) из Сан-Франциско выпустила видеомодель TBC mischief 2 на базе MiniMax H3. Это вторая модель компании за неполных два месяца после выхода mischief 1 в конце октября.</p><p>На восьми ускорителях NVIDIA H100 новинка генерирует пятисекундный ролик в разрешении 768p с синхронным звуком за 4 секунды. В тестах TBC это даёт 14-кратное ускорение и сокращает расход GPU-времени на 93% по сравнению с эталонным пайплайном MiniMax H3 на том же оборудовании.</p><h2>Как живые нейроны ускорили видеомодель</h2><p>Учёные TBC изучают сети живых нейронов на электродных матрицах высокой плотности. В экспериментах команда заметила, что при подаче разных ритмических сигналов на две группы нейронов их взаимодействие рождает дополнительные частоты. Этот механизм описали математически и перенесли в модуль TBC oscillatory adapter.</p><p>Адаптер назначает каждой области кадра ритмический сигнал, который передаётся в следующий кадр и обменивается данными с соседними участками, сохраняя качество при высокой скорости. Сами нейроны остаются в лаборатории, а итоговая модель работает на обычных GPU. Генеральный директор TBC Алекс Ксендзовский подчеркнул: «Скорость — это эффективность. Нам нужны не только большие вычислительные мощности, но и более удачные способы вычислений».</p><figure><img src="https://wald-ai.ru/assets/img/news/tbc-mischief-2-uskoryaet-ii-video-v-14-raz-2.jpg"><figcaption>Пятисекундный ролик со звуком в 768p модель рендерит за 4 секунды при стоимости 0,10 доллара за клип</figcaption></figure><h2>Цена и доступность</h2><p>Секунда видео в 768p со звуком стоит 0,02 доллара, то есть пятисекундный клип обходится в 0,10 доллара, а тысяча таких роликов — в 100 долларов. TBC называет mischief 2 самой дешёвой моделью на базе H3. Она уже доступна на платформах fal, OpenRouter и в приложении самой TBC.</p><h2>Что это значит на практике</h2><p>Падение цены до десяти центов за клип и рендер за четыре секунды меняют экономику массового производства роликов. Маркетинговые команды могут проверять десятки гипотез в <a href="https://wald-ai.ru/ii-reklama.html">ИИ-рекламе</a> без переплаты за лишние дубли, а масштабировать <a href="https://wald-ai.ru/kontent-zavod.html">контент-завод</a> становится заметно проще на уже существующих серверах.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/tbc-mischief-2-uskoryaet-ii-video-v-14-raz.html">wald-ai.ru</a></p>]]></content:encoded>
+  </item>
+  <item>
+   <title>Proton представила бесплатный ИИ-переводчик Proton Translate без сохранения данных на серверах</title>
+   <link>https://wald-ai.ru/news/proton-zapustila-privatnyj-perevodchik-proton-translate.html</link>
+   <guid>https://wald-ai.ru/news/proton-zapustila-privatnyj-perevodchik-proton-translate.html</guid>
+   <pubDate>Tue, 22 Dec 2026 10:00:00 +0300</pubDate>
+   <media:rating scheme="urn:simple">nonadult</media:rating>
+   <category>format-article</category>
+   <category>index</category>
+   <category>comment-all</category>
+   <description>Швейцарская компания Proton запустила приватный сервис перевода текста, изображений, PDF, Word и презентаций на 75 языках. Разработчикам одновременно открыли API, совместимый с Google Translate и DeepL.</description>
+   <enclosure url="https://wald-ai.ru/assets/img/news/proton-zapustila-privatnyj-perevodchik-proton-translate.jpg" type="image/jpeg"/>
+   <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/proton-zapustila-privatnyj-perevodchik-proton-translate.jpg"><figcaption>Proton Translate шифрует запросы в браузере и не сохраняет документы на серверах для обучения ИИ</figcaption></figure><p>21 декабря 2026 года компания Proton запустила бесплатный веб-переводчик Proton Translate на базе своего ИИ-ассистента Lumo и одновременно открыла Proton Translate API для разработчиков. Сервис поддерживает 75 языков и работает без обязательной регистрации.</p><h2>Возможности и защита данных</h2><p>Proton Translate переводит текст, фотографии, PDF, документы Word и презентации PowerPoint, показывая оригинал и перевод рядом с сохранением исходной вёрстки. В длинных документах сервис отслеживает повторяющиеся термины, поддерживает голосовую диктовку с расшифровкой и режим Careful mode для более точного разбора сложных фрагментов. В разделе Style можно задать степень формальности, выбрать естественный или буквальный перевод и добавить контекст обращения.</p><p>Перед отправкой браузер шифрует запрос на устройстве пользователя, Lumo выполняет перевод на серверах в Швейцарии и Европе под защитой швейцарских законов о приватности, а браузер расшифровывает ответ и собирает документ в памяти без записи на диск. Сервис не хранит серверные логи и не использует переводы для обучения моделей. В слепом тесте Proton из 187 сравнений по 13 языковым парам участники выбирали переводы Proton Translate более чем вдвое чаще, чем результаты Google Translate.</p><figure><img src="https://wald-ai.ru/assets/img/news/proton-zapustila-privatnyj-perevodchik-proton-translate-2.jpg"><figcaption>Сервис поддерживает голосовую диктовку, выбор тональности и API с оплатой 5 долларов за миллион знаков</figcaption></figure><h2>Лимиты и тарифы API</h2><ul><li><strong>Веб-версия:</strong> до 2 000 знаков за раз без аккаунта, до 5 000 знаков после бесплатной регистрации и до 10 000 знаков на любом платном тарифе Proton.</li><li><strong>Proton Translate API:</strong> совместим с Google Translate API и DeepL API, стоит 5 кредитов за миллион знаков (5 долларов в кредитах Lumo API).</li></ul><h2>Что это значит на практике</h2><p>Компании, работающие с договорами, коммерческими предложениями и клиентскими базами, получают инструмент перевода без риска утечки данных в обучающие выборки. Совместимость API с DeepL и Google Translate упрощает <a href="https://wald-ai.ru/vnedrenie-ii-v-biznes.html">внедрение ИИ в бизнес</a>, а сохранение терминологии и настройка тональности пригодятся при подготовке сценариев и <a href="https://wald-ai.ru/lokalizaciya-video.html">локализации видео</a>.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/proton-zapustila-privatnyj-perevodchik-proton-translate.html">wald-ai.ru</a></p>]]></content:encoded>
+  </item>
+  <item>
    <title>В онлайн-редакторе VideoGen заработала модель Seedance 2.6 с роликами до 30 секунд</title>
    <link>https://wald-ai.ru/news/videogen-dobavila-seedance-2-6.html</link>
    <guid>https://wald-ai.ru/news/videogen-dobavila-seedance-2-6.html</guid>
@@ -147,66 +173,6 @@
 <h2>Что это значит на практике</h2>
 
 <p>Роботы постепенно уходят от коротких трюков к работе, которую можно поручить целиком: собрать заказ, разобрать поставку, навести порядок. Для бизнеса это следующий шаг после программных помощников: те же принципы, что у <a href="https://wald-ai.ru/ii-agenty-dlya-biznesa.html">ИИ-агентов для бизнеса</a>, переходят в физический мир. С чего начать автоматизацию, рассказываем в разделе о <a href="https://wald-ai.ru/vnedrenie-ii-v-biznes.html">внедрении ИИ в бизнес</a>.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/physical-intelligence-pi1-robot-7-minut.html">wald-ai.ru</a></p>]]></content:encoded>
-  </item>
-  <item>
-   <title>Meta обновила Muse: видео до 30 секунд со звуком и правка по ключевым кадрам</title>
-   <link>https://wald-ai.ru/news/meta-muse-video-2-i-image-2.html</link>
-   <guid>https://wald-ai.ru/news/meta-muse-video-2-i-image-2.html</guid>
-   <pubDate>Fri, 18 Dec 2026 10:00:00 +0300</pubDate>
-   <media:rating scheme="urn:simple">nonadult</media:rating>
-   <category>format-article</category>
-   <category>index</category>
-   <category>comment-all</category>
-   <description>Meta представила модели Muse Video 2 и Muse Image 2 для создания и редактирования видео и изображений в своих приложениях и через API. Видеомодель генерирует 30-секундные ролики с синхронным аудио и позволяет менять сцены по ключевому кадру.</description>
-   <enclosure url="https://wald-ai.ru/assets/img/news/meta-muse-video-2-i-image-2.jpg" type="image/jpeg"/>
-   <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/meta-muse-video-2-i-image-2.jpg"><figcaption>Muse Video 2 генерирует клипы до 30 секунд с синхронным звуком и сохраняет стиль сцены при продлении ролика.</figcaption></figure><p>16 декабря Meta представила модели Muse Video 2 и Muse Image 2 для создания и редактирования видео и изображений. Обновление заработало в Muse, Meta AI, Instagram, Edits, WhatsApp и Messenger, а для разработчиков модели открылись через Meta Model API и Muse Code.</p>
-
-<h2>Ролики до 30 секунд и правка ключевых кадров</h2>
-
-<p>Muse Video 2 генерирует отдельные клипы длиной до 30 секунд с синхронизированным аудио. По одному запросу модель может собрать более длинный ролик из нескольких сцен, а готовый фрагмент — продлить с сохранением движения, освещения и звука. Чтобы в новой сцене остались те же персонажи и тот же стиль, достаточно приложить картинку или видео-образец.</p>
-
-<p>Во время редактирования можно выбрать конкретный ключевой кадр и текстом описать правку на этой отметке времени — например, сделать освещение теплее и перейти на общий план комнаты. Muse Image 2 делает реалистичнее портреты, товарных кадров, постеров и иллюстраций. Все созданные в Muse и Meta AI медиафайлы получают невидимую водяную метку Content Seal.</p>
-
-<figure><img src="https://wald-ai.ru/assets/img/news/meta-muse-video-2-i-image-2-2.jpg"><figcaption>При редактировании ролика можно выбрать конкретный ключевой кадр и текстом изменить освещение или ракурс камеры.</figcaption></figure><h2>Инструменты для рекламы и соцсетей</h2>
-
-<p>Рекламодатели получат новые модели в своих кабинетах: картинки будут генерироваться в Meta Advantage+ creative, видео — в Ads Creative Studio. В Instagram появились видеоэффекты для превращения фото в короткие ролики для Stories, а в приложении Edits — новые стили обработки видео в несколько нажатий.</p>
-
-<h2>Что это значит на практике</h2>
-
-<p>Полминуты видео со звуком, продление клипов и точечные правки — креативы для соцсетей собираются быстрее. Командам, которым нужны <a href="https://wald-ai.ru/ii-reklama.html">рекламные ролики</a> и регулярный <a href="https://wald-ai.ru/kontent-zavod.html">контент-завод</a>, проще тестировать разные планы и световые схемы без полной перегенерации видео.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/meta-muse-video-2-i-image-2.html">wald-ai.ru</a></p>]]></content:encoded>
-  </item>
-  <item>
-   <title>В Photoshop и Lightroom появился выключатель генеративного ИИ</title>
-   <link>https://wald-ai.ru/news/adobe-vyklyuchatel-generativnogo-ii-photoshop.html</link>
-   <guid>https://wald-ai.ru/news/adobe-vyklyuchatel-generativnogo-ii-photoshop.html</guid>
-   <pubDate>Fri, 18 Dec 2026 10:00:00 +0300</pubDate>
-   <media:rating scheme="urn:simple">nonadult</media:rating>
-   <category>format-article</category>
-   <category>index</category>
-   <category>comment-all</category>
-   <description>Adobe добавила в Creative Cloud настройку, которая одним кликом отключает генеративные функции. Первыми её получили Photoshop и Lightroom.</description>
-   <enclosure url="https://wald-ai.ru/assets/img/news/adobe-vyklyuchatel-generativnogo-ii-photoshop.jpg" type="image/jpeg"/>
-   <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/adobe-vyklyuchatel-generativnogo-ii-photoshop.jpg"><figcaption>Одна галочка в настройках отключает все генеративные функции Photoshop и Lightroom.</figcaption></figure><p>16 декабря Adobe добавила в Creative Cloud настройку, которая отключает все генеративные функции разом. Первыми её получили Photoshop 28.1 (для компьютера и веба), Lightroom Classic 16.1 и Lightroom 10.1. В Adobe Camera Raw такая опция появилась ещё в этом году.</p>
-
-<p>По умолчанию генеративный ИИ включён. Чтобы его выключить, достаточно снять в настройках галочку «Enable generative AI features». Вернуть всё можно в любой момент.</p>
-
-<h2>Что отключается, а что остаётся</h2>
-
-<p>Перестают работать генеративные инструменты: генеративная заливка и расширение кадра в Photoshop, генеративное удаление в Lightroom. В Photoshop они остаются на месте, но становятся серыми. В Lightroom их либо затеняют, либо прячут — зависит от того, где кнопка.</p>
-
-<p>Обычные ИИ-инструменты, которые ничего не дорисовывают, работают как раньше: выделение объекта в Photoshop, маски в Lightroom.</p>
-
-<p>Есть два ограничения. Настройка не стирает из файлов уже записанные отметки о генеративном ИИ и не выключает его в сторонних плагинах.</p>
-
-<figure><img src="https://wald-ai.ru/assets/img/news/adobe-vyklyuchatel-generativnogo-ii-photoshop-2.jpg"><figcaption>Сейчас — Photoshop и Lightroom, в январе — Illustrator и InDesign, весной — Premiere и After Effects.</figcaption></figure><h2>Что дальше</h2>
-
-<p>В январе выключатель появится в Illustrator и InDesign, весной — в Premiere и After Effects. В ближайшие месяцы Adobe обещает более тонкую настройку отдельных функций, понятные названия инструментов и управление для администраторов в компаниях.</p>
-
-<p>Отдельно компания напомнила: если файл создан или изменён генеративными инструментами, в него автоматически записываются метаданные по открытому стандарту C2PA. Ставить ли по ним пометку «сделано ИИ», решают площадки, а не Adobe.</p>
-
-<h2>Что это значит на практике</h2>
-
-<p>Фотографы и дизайнеры, которым заказчик запрещает генеративный ИИ, теперь могут гарантированно работать без него и не бояться случайно нажать не ту кнопку. Тем, кто ИИ использует, стоит помнить о метаданных C2PA: площадки могут пометить такой контент. Как это устроено и когда маркировка обязательна, мы разбирали в статье о <a href="https://wald-ai.ru/markirovka-ii-kontenta.html">маркировке ИИ-контента</a>.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/adobe-vyklyuchatel-generativnogo-ii-photoshop.html">wald-ai.ru</a></p>]]></content:encoded>
   </item>
 </channel>
 </rss>
