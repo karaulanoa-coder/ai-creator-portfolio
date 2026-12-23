@@ -25,7 +25,7 @@ def build(g):
 
     title = "ИИ-видео на заказ: реклама, аватары, боты | Олег Вальд"
     desc = ("Рекламные ролики, ИИ-аватары, видео для маркетплейсов и контент-завод на нейросетях без съёмок. "
-            "Ролик под ключ от 3 000 ₽. Больше 50 проектов с 2023 года.")
+            "Ролик под ключ от 3 000 ₽. Более 100 проектов с 2023 года.")
     offers = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n},
                "priceSpecification": {"@type": "PriceSpecification",
                                       "minPrice": p.replace("от ", "").replace(" ₽", "").replace(" ", ""),
@@ -128,7 +128,7 @@ def build(g):
  <div class="photo"><img src="/assets/img/oleg-wald.webp" width="314" height="388" loading="lazy" alt="Олег Вальд, AI-креатор"></div>
  <div>
   <h2 class="sec-h" id="h-about">Кто делает ролики</h2>
-  <p class="lead" style="margin:24px 0 0">Олег Вальд, AI-креатор. С 2023 года сделал больше 50 проектов: рекламу, ИИ-аватары, промо для сервисов и арт-серии.</p>
+  <p class="lead" style="margin:24px 0 0">Олег Вальд, AI-креатор. С 2023 года сделал более 100 проектов: рекламу, ИИ-аватары, промо для сервисов и арт-серии.</p>
   <ol class="steps" style="margin-top:56px">
    <li><b>Бриф</b><span>Вы пишете в Telegram о продукте и площадке</span></li>
    <li><b>Расчёт</b><span>В течение дня присылаю стоимость и план</span></li>
