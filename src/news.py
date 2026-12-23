@@ -220,7 +220,7 @@ def build_news(g: dict) -> list:
     # 2. Разводящая /news.html и /news-page-N.html
     total = max(1, math.ceil(len(items) / PER_PAGE))
     desc_list = ("Новости нейросетей и ИИ каждый день простым языком: релизы, ИИ-видео, "
-                 "агенты и что это меняет для бизнеса. Коротко, без воды, со ссылкой на источник.")
+                 "агенты и что это меняет для бизнеса. Коротко и без воды.")
     for n in range(1, total + 1):
         chunk = items[(n - 1) * PER_PAGE: n * PER_PAGE]
         page_path = "/news.html" if n == 1 else f"/news-page-{n}.html"
@@ -262,7 +262,7 @@ def build_news(g: dict) -> list:
             + f'<div class="page-hero"><div class="wrap">{crumbs([("Новости", None)])}\n'
             + ' <h1>Новости ИИ и нейросетей</h1>\n'
             + ' <p class="section__lead" style="margin:0">Главное из мира нейросетей каждый день: '
-              'коротко, простым языком и со ссылкой на источник.</p>\n</div></div>\n'
+              'коротко и простым языком.</p>\n</div></div>\n'
             + '<section class="section">\n <div class="wrap">\n  <div class="posts">\n'
             + "\n".join(cards) + "\n  </div>" + pager + "\n </div>\n</section>\n"
             + FOOTER

@@ -19,10 +19,9 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#021a30">
-<link rel="preload" href="/assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<meta name="theme-color" content="#f3f1ef">
+<link rel="preload" href="/assets/fonts/alumni-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -139,17 +138,17 @@
 </script>
 <!-- /Yandex.Metrika counter -->
 </head>
-<body>
+<body class="has3d">
 <noscript><div><img src="https://mc.yandex.ru/watch/114471578" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <a class="skip" href="#main">Перейти к содержанию</a>
+<canvas id="stage" aria-hidden="true"></canvas>
 <header class="site-header">
  <div class="wrap site-header__in">
   <a class="brand" href="/" aria-label="Олег Вальд — на главную">
-   <img src="/assets/img/logo-256.webp" width="38" height="38" alt="">
-   <span><b>Олег Вальд</b><small>ИИ-видео и реклама</small></span>
+   <img src="/assets/img/logo-256.webp" width="34" height="34" alt="">Олег Вальд
   </a>
   <input type="checkbox" id="nav-toggle" class="nav-toggle">
-  <label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
+  <button class="pause" id="pause" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i1" d="M6 4v12M14 4v12"/><path class="i2" d="M6 4l10 6-10 6z"/></svg></button><label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
   <nav class="nav" aria-label="Главное меню">
 <a href="/portfolio.html">Работы</a>
 <a href="/#uslugi" aria-current="page">Услуги и цены</a>
@@ -159,12 +158,12 @@
 <a href="/news.html">Новости</a>
 <a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
   </nav>
-  <a class="btn btn--primary head-cta" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
+  <a class="btn btn--s head-cta" href="https://t.me/olegwald" target="_blank" rel="noopener">Обсудить ролик</a>
  </div>
 </header>
 <main id="main">
-<section class="page-hero">
- <div class="wrap">
+<section class="page-hero page-hero--3d">
+ <div class="wrap"><div class="slot" data-slot="hero" data-clips="vit"></div><div class="in">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/#uslugi">Услуги</a><span>/</span><span style="margin:0">Видео для маркетплейсов</span></nav>
   <h1>Видео для маркетплейсов: ролики и видеообложки для карточек</h1>
   <p class="lead">Делаю видео для карточек Wildberries, Ozon и Яндекс Маркета по фотографиям товара — без съёмки. Учитываю требования площадок к формату, длине и кадру, чтобы ролик приняли с первого раза.</p>
@@ -172,12 +171,12 @@
    <a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
    <span class="page-hero__price">от 500 ₽</span>
   </div>
- </div>
+ </div></div>
 </section>
 <section class="section">
  <div class="wrap">
   <h2>Что входит в работу</h2>
-  <div class="cards cards--4">
+  <div class="cards">
    <article class="card"><h3>Видеообложки</h3><p>Короткие ролики, которые проигрываются в каталоге вместо главного фото.</p></article>
    <article class="card"><h3>Ролики-обзоры</h3><p>Товар в использовании, в интерьере или на модели — то, что не покажешь фото.</p></article>
    <article class="card"><h3>Требования площадок</h3><p>Нужные пропорции, длина, вес файла, без запрещённых рамок и надписей.</p></article>
@@ -187,9 +186,7 @@
 </section>
 <section class="section section--white"><div class="wrap">
   <h2>Примеры работ</h2>
-  <div class="works">
-   <article class="work"><iframe class="tg-embed" src="https://t.me/wald_video/70?embed=1" loading="lazy" title="Реклама мультивитаминного комплекса" data-tg-post></iframe><div class="work__body"><span class="work__tag">Реклама под ключ</span><h3>Реклама мультивитаминного комплекса</h3><p>Рекламный креатив под ключ: сценарий, генерация визуальных образов и динамичный монтаж.</p></div></article>
-  </div>
+  <div class="vcards"><button class="vc" type="button" data-video="vit" data-title="Реклама мультивитаминов" aria-label="Смотреть ролик: Реклама мультивитаминов"><span class="vc__box"><img src="/assets/video/vit.webp" width="540" height="960" loading="lazy" decoding="async" alt="Кадр из ролика «Реклама мультивитаминов»"><span class="vc__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>0:12</span></span><b>Реклама мультивитаминов</b><small>Реклама под ключ</small></button><button class="vc" type="button" data-video="bot" data-title="Реклама музыкального бота" aria-label="Смотреть ролик: Реклама музыкального бота"><span class="vc__box"><img src="/assets/video/bot.webp" width="540" height="960" loading="lazy" decoding="async" alt="Кадр из ролика «Реклама музыкального бота»"><span class="vc__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>0:44</span></span><b>Реклама музыкального бота</b><small>Промо-ролик</small></button></div>
   <div class="works__more"><a class="btn btn--ghost" href="/portfolio.html">Всё портфолио</a></div>
 </div></section>
 <section class="section"><div class="wrap" style="max-width:900px"><h2>Требования площадок, которые я учитываю</h2><div class="table-wrap"><table class="compare"><thead><tr><th>Параметр</th><th>Ozon, видеообложка</th><th>Wildberries</th></tr></thead><tbody><tr><td>Формат файла</td><td>MP4 или MOV</td><td>MP4 или MOV</td></tr><tr><td>Длительность</td><td>8–30 секунд</td><td>—</td></tr><tr><td>Пропорции</td><td>3:4 для одежды, 1:1 для остальных категорий; 16:9 и 9:16 обрезаются</td><td>Фото в карточках 3:4 — ролик делаю в тех же пропорциях</td></tr><tr><td>Вес</td><td>До 20 МБ</td><td>—</td></tr><tr><td>Ограничения</td><td>Без рамок, водяных знаков и надписей с ценой или контактами</td><td>Одно видео на карточку; кодек H.264, 25–30 кадров в секунду</td></tr></tbody></table></div><p class="note" style="margin-top:0">По справкам площадок и разборам для селлеров на ноябрь 2026 года. Требования меняются — перед стартом сверяю актуальные. По данным Ozon, карточки с видеообложками открывают на 24% чаще.</p></div></section>
@@ -228,7 +225,7 @@
    <details><summary>Сколько стоит видео для карточки?</summary><p>Стоимость считается по сценам: одна сцена до 10 секунд — от 500 ₽. Видеообложке обычно хватает 1–3 сцен. Точный расчёт — после брифа.</p></details>
    <details><summary>Товар на видео будет точно как на фото?</summary><p>Насколько точно получится передать товар, зависит от его формы, этикетки и деталей. Это проверяем на первой сцене до запуска всей серии.</p></details>
   </div>
-  <h2 style="margin-top:48px;font-size:1.3rem">Почитать по теме</h2>
+  <h2 style="margin-top:88px">Почитать по теме</h2>
   <ul class="links">
    <li><a href="/videooblozhka-ozon-wildberries.html">Видеообложка на Ozon и Wildberries: требования и как сделать</a></li>
    <li><a href="/nejroset-dlya-sozdaniya-video-iz-foto.html">Нейросеть для создания видео из фото: как оживить фото</a></li>
@@ -247,7 +244,7 @@
 <div class="site-footer--page"><div class="wrap"><footer class="site-footer" id="kontakty">
   <div class="footer-grid">
    <div>
-    <p><b style="color:var(--ink)">Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
+    <p><b>Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
    </div>
    <div>
     <h3>Связаться</h3>
@@ -284,6 +281,7 @@
   </div>
   <div class="footer-bottom">© 2023–2026 Олег Вальд. * Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в России.</div>
 </footer></div></div>
-<script src="/assets/js/site.js?v=5" defer></script>
+<script src="/assets/js/site.js?v=6" defer></script>
+<script type="module" src="/assets/js/scene.js?v=1"></script>
 </body>
 </html>

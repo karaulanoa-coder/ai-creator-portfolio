@@ -222,8 +222,8 @@ def write_news(key: str, model: str, today: str) -> dict:
 def gen_image(key: str, model: str, prompt: str) -> bytes:
     if not model:
         raise RuntimeError("нет модели для картинок")
-    full = (prompt.strip() + ". Wide 16:9 editorial image, main subject centered, cool deep navy (#021a30) "
-            "and blue palette. No text, no letters, no logos, no watermark, no person at a desk.")
+    full = (prompt.strip() + ". Wide 16:9 editorial image, main subject centered, bright porcelain-white studio (#f3f1ef) with soft amber, coral (#ff5b3e), pink "
+            "and sky-blue coloured light, graphite details. No text, no letters, no logos, no watermark, no person at a desk.")
     payload = {"contents": [{"parts": [{"text": full}]}],
                "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "16:9"}}}
     try:
@@ -258,19 +258,19 @@ def fallback_cover(seed: str) -> bytes:
     """Запасная обложка в цветах сайта, если картинка не сгенерировалась."""
     import random
     rnd = random.Random(seed)
-    im = Image.new("RGB", (1200, 675), "#021a30")
-    glow = Image.new("RGB", (1200, 675), "#021a30")
+    im = Image.new("RGB", (1200, 675), "#f3f1ef")
+    glow = Image.new("RGB", (1200, 675), "#f3f1ef")
     d = ImageDraw.Draw(glow)
     for _ in range(5):
         x, y, r = rnd.randint(100, 1100), rnd.randint(80, 600), rnd.randint(120, 320)
-        c = rnd.choice(["#1e6bd6", "#2f8cff", "#0b3d78", "#59b4ff"])
+        c = rnd.choice(["#ffcf80", "#ff7a5e", "#ff9ebd", "#8fc4ff"])
         d.ellipse((x - r, y - r, x + r, y + r), fill=c)
     im = Image.blend(im, glow.filter(ImageFilter.GaussianBlur(120)), 0.85)
     d = ImageDraw.Draw(im)
     for x in range(0, 1200, 60):
-        d.line((x, 0, x, 675), fill="#0d2c4d", width=1)
+        d.line((x, 0, x, 675), fill="#ffffff", width=1)
     for y in range(0, 675, 60):
-        d.line((0, y, 1200, y), fill="#0d2c4d", width=1)
+        d.line((0, y, 1200, y), fill="#ffffff", width=1)
     buf = io.BytesIO(); im.save(buf, "PNG")
     return buf.getvalue()
 

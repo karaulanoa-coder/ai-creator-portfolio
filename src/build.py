@@ -2,6 +2,9 @@
 """Сборка статических страниц wald-ai.ru (общая шапка, подвал, мета-теги)."""
 import json, pathlib, sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import works
+
 OUT = pathlib.Path(sys.argv[1])
 SITE = "https://wald-ai.ru"
 TG = "https://t.me/olegwald"
@@ -34,7 +37,7 @@ PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": "Олег Вал�
 
 
 def head(title, desc, path, og_type="website", image="/assets/img/og-cover.jpg", schema=None,
-         robots="index, follow, max-image-preview:large, max-snippet:-1", extra=""):
+         robots="index, follow, max-image-preview:large, max-snippet:-1", extra="", body=""):
     url = SITE + path
     img = SITE + image
     ld = ""
@@ -62,10 +65,9 @@ def head(title, desc, path, og_type="website", image="/assets/img/og-cover.jpg",
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#021a30">
-<link rel="preload" href="/assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3">{ld}
+<meta name="theme-color" content="#f3f1ef">
+<link rel="preload" href="/assets/fonts/alumni-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=5">{ld}
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){{
@@ -79,28 +81,32 @@ def head(title, desc, path, og_type="website", image="/assets/img/og-cover.jpg",
 </script>
 <!-- /Yandex.Metrika counter -->
 </head>
-<body>
+<body{f' class="{body}"' if body else ''}>
 <noscript><div><img src="https://mc.yandex.ru/watch/114471578" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <a class="skip" href="#main">Перейти к содержанию</a>
 '''
 
 
-def header(active=""):
+PAUSE = '<button class="pause" id="pause" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i1" d="M6 4v12M14 4v12"/><path class="i2" d="M6 4l10 6-10 6z"/></svg></button>'
+STAGE = '<canvas id="stage" aria-hidden="true"></canvas>\n'
+SCENE = '<script type="module" src="/assets/js/scene.js?v=1"></script>\n'
+
+
+def header(active="", scene=False):
     links = "\n".join(
         f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{n}</a>' for n, h, k in NAV)
-    return f'''<header class="site-header">
+    return (STAGE if scene else '') + f'''<header class="site-header">
  <div class="wrap site-header__in">
   <a class="brand" href="/" aria-label="Олег Вальд — на главную">
-   <img src="/assets/img/logo-256.webp" width="38" height="38" alt="">
-   <span><b>Олег Вальд</b><small>ИИ-видео и реклама</small></span>
+   <img src="/assets/img/logo-256.webp" width="34" height="34" alt="">Олег Вальд
   </a>
   <input type="checkbox" id="nav-toggle" class="nav-toggle">
-  <label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
+  {PAUSE if scene else ''}<label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
   <nav class="nav" aria-label="Главное меню">
 {links}
 <a class="btn btn--primary" href="{TG}" target="_blank" rel="noopener">{ICON["tg"]}{CTA}</a>
   </nav>
-  <a class="btn btn--primary head-cta" href="{TG}" target="_blank" rel="noopener">{ICON["tg"]}{CTA}</a>
+  <a class="btn btn--s head-cta" href="{TG}" target="_blank" rel="noopener">{CTA}</a>
  </div>
 </header>
 <main id="main">
@@ -111,7 +117,7 @@ def footer_inner():
     return f'''<footer class="site-footer" id="kontakty">
   <div class="footer-grid">
    <div>
-    <p><b style="color:var(--ink)">Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
+    <p><b>Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
    </div>
    <div>
     <h3>Связаться</h3>
@@ -150,29 +156,17 @@ def footer_inner():
 </footer>'''
 
 
-PAGE_END = '''<script src="/assets/js/site.js?v=5" defer></script>
+PAGE_END = '''<script src="/assets/js/site.js?v=6" defer></script>
 </body>
 </html>
 '''
 FOOTER = '</main>\n<div class="site-footer--page"><div class="wrap">' + footer_inner() + '</div></div>\n' + PAGE_END
 
 
-def tg_embed(post, title):
-    return (f'<iframe class="tg-embed" src="https://t.me/wald_video/{post}?embed=1" loading="lazy" '
-            f'title="{title}" data-tg-post></iframe>')
-
-
 CASES = [
  dict(id="frendi", post=71, tag="Монтаж и персонажи", title="EDIT-ы для соцсетей сервиса Frendi.AI",
       text="Динамичный монтаж, переходы и саунд-дизайн, ИИ-генерация персонажей, повышение качества пиксельных кадров.",
       result="Ролики хорошо разошлись в Instagram* и ВКонтакте."),
- dict(id="med-avatars", post=75, tag="ИИ-аватары", title="Экспертный контент без съёмок для медицинской ниши",
-      text="Серия реалистичных ИИ-аватаров в HeyGen: генерация аватаров, монтаж, динамичные субтитры, синхронизация под ключ.",
-      result="Живая подача эксперта без студии и съёмочных дней."),
- dict(id="vitamins", post=70, tag="Реклама под ключ", title="Реклама мультивитаминного комплекса",
-      text="Рекламный креатив под ключ: сценарий, генерация визуальных образов и динамичный монтаж.", result=""),
- dict(id="music-bot", post=69, tag="Промо-ролик", title="Промо-ролик музыкального бота",
-      text="Динамичный промо-ролик с современным визуальным рядом и саунд-дизайном для продвижения музыкального сервиса.", result=""),
  dict(id="deepfake", post=66, tag="Дипфейк", title="Дипфейк и работа с персонажами",
       text="Реалистичная замена лица и интеграция персонажа в заданный сюжет — с согласия человека в кадре.", result=""),
 ]
@@ -211,70 +205,23 @@ FAQ = [
   "Не нужны студия, свет, актёры и съёмочные дни, а правки делаются точечной перегенерацией, а не пересъёмкой. Это удобно, когда роликов нужно много и быстро — например, для теста рекламных гипотез."),
 ]
 
-SCRIPT_JS = '''// Шейдер-фон первого экрана: «жидкий» градиент из цветов логотипа, реагирует на курсор
+SCRIPT_JS = '''// Окно с полной версией ролика: openVideo(id, название)
 (function(){
-  var c=document.querySelector('.hero__bg'); if(!c) return;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var gl=c.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'}); if(!gl) return;
-  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var fs=['precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;',
-  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
-  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
-  'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
-  'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;',
-  'vec2 mm=(m-.5)*vec2(r.x/r.y,1.);float d=length(p-mm);',
-  'vec2 q=vec2(fbm(p*1.6+t*.05),fbm(p*1.6-t*.04+3.1));',
-  'vec2 w=vec2(fbm(p*1.3+2.*q+vec2(1.7,9.2)+t*.06),fbm(p*1.3+2.*q+vec2(8.3,2.8)-t*.05));',
-  'float f=fbm(p*1.2+2.4*w)+.25*exp(-d*3.);',
-  'vec3 bg=vec3(.008,.10,.19);vec3 blue=vec3(.043,.38,.643);vec3 orng=vec3(.40,.64,.82);',
-  'vec3 col=mix(bg,blue,smoothstep(.35,.85,f)*.85);col=mix(col,orng,smoothstep(.62,1.05,f+w.x*.25)*.9);',
-  'col*=.55+.45*smoothstep(0.,.9,uv.x);col+=.03*h(gl_FragCoord.xy+t);',
-  'gl_FragColor=vec4(col,1.);}'].join('\\n');
-  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
-  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
-  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
-  gl.useProgram(pr);
-  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m');
-  var mx=.7,my=.6,tx=.7,ty=.6,t0=performance.now(),run=!reduce,vis=true,raf=0;
-  function size(){var s=Math.min(window.devicePixelRatio||1,1.5)*.6;c.width=Math.max(1,c.clientWidth*s|0);c.height=Math.max(1,c.clientHeight*s|0);gl.viewport(0,0,c.width,c.height);}
-  function frame(now){mx+=(tx-mx)*.04;my+=(ty-my)*.04;gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,(now-t0)/1000);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(run&&vis)raf=requestAnimationFrame(frame);}
-  size();frame(t0+12000);
-  window.addEventListener('resize',function(){size();frame(performance.now());});
-  c.parentElement.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=1-(e.clientY-r.top)/r.height;});
-  new IntersectionObserver(function(es){vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(run&&vis)raf=requestAnimationFrame(frame);}).observe(c);
-  if(run)raf=requestAnimationFrame(frame);
-  window.__heroMotion=function(on){run=on&&!reduce;cancelAnimationFrame(raf);if(run&&vis)raf=requestAnimationFrame(frame);};
-})();
-// Кнопка «Остановить анимацию»
-(function(){
-  var b=document.querySelector('[data-motion-toggle]'); if(!b) return;
-  b.addEventListener('click',function(){
-    var p=document.documentElement.classList.toggle('paused');
-    b.setAttribute('aria-pressed',p?'true':'false'); b.textContent=p?'Запустить анимацию':'Остановить анимацию';
-    if(window.__heroMotion) window.__heroMotion(!p);
-  });
-})();
-// Подсветка карточек под курсором
-(function(){
-  document.querySelectorAll('.glow').forEach(function(el){
-    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});
-  });
-})();
-
-// Подгоняет высоту встроенных постов Telegram под содержимое
-(function(){
-  var frames = document.querySelectorAll('iframe[data-tg-post]');
-  if(!frames.length) return;
-  window.addEventListener('message', function(e){
-    if(e.origin !== 'https://t.me') return;
-    var data; try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch(err){ return; }
-    if(!data || data.event !== 'resize' || !data.height) return;
-    for(var i=0;i<frames.length;i++){
-      if(frames[i].contentWindow === e.source){ frames[i].style.height = Math.ceil(data.height) + 'px'; frames[i].style.minHeight = '0'; }
+  var A=document.currentScript.src.replace(/js\\/site\\.js.*$/,''),d,v;
+  window.openVideo=function(id,title){
+    if(!d){
+      d=document.createElement('dialog'); d.className='vd'; d.setAttribute('aria-labelledby','vd-t');
+      d.innerHTML='<div class="vd__h"><h3 id="vd-t"></h3><button type="button" aria-label="Закрыть"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><video controls playsinline preload="none"></video>';
+      document.body.appendChild(d); v=d.querySelector('video');
+      d.querySelector('button').addEventListener('click',function(){d.close();});
+      d.addEventListener('click',function(e){if(e.target===d)d.close();});
+      d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load();});
     }
-  });
+    d.querySelector('h3').textContent=title; v.poster=A+'video/'+id+'.webp'; v.src=A+'video/'+id+'-full.mp4'; d.showModal();
+    var p=v.play(); if(p) p.catch(function(){});
+    if(typeof ym==='function') ym(114471578,'reachGoal','video_open');
+  };
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-video]'); if(b) window.openVideo(b.dataset.video,b.dataset.title);});
 })();
 // Цели Яндекс Метрики: клики по контактам и соцсетям
 (function(){
@@ -282,16 +229,6 @@ SCRIPT_JS = '''// Шейдер-фон первого экрана: «жидки�
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]'); if(!a || typeof ym !== 'function') return;
     for(var i=0;i<goals.length;i++){ if(a.href.indexOf(goals[i][0]) !== -1){ ym(114471578,'reachGoal',goals[i][1]); break; } }
-  });
-})();
-// Ролик в кадре на первом экране запускается по клику
-(function(){
-  document.querySelectorAll('[data-tg-frame]').forEach(function(f){
-    var b=f.querySelector('.play'); if(!b) return;
-    b.addEventListener('click', function(){
-      var i=document.createElement('iframe'); i.src='https://t.me/wald_video/'+f.getAttribute('data-tg-frame')+'?embed=1';
-      i.title='Ролик из Telegram-канала'; i.setAttribute('allow','autoplay; fullscreen'); f.innerHTML=''; f.style.background='#fff'; f.appendChild(i);
-    });
   });
 })();
 // Закрывает мобильное меню после перехода по якорю
@@ -349,10 +286,10 @@ def breadcrumb_schema(items):
 # ================= ПОРТФОЛИО =================
 def build_portfolio():
     title = "Портфолио ИИ-видео: реклама, аватары, дипфейк | Олег Вальд"
-    desc = "Примеры работ AI-креатора Олега Вальда: рекламные ролики на нейросетях, ИИ-аватары в HeyGen, промо-видео и дипфейк. Смотрите видео прямо на странице."
+    desc = "Примеры работ AI-креатора Олега Вальда: рекламные ролики на нейросетях, ИИ-аватары, мини-сериал и промо-видео. Смотрите видео прямо на странице."
     schema = [breadcrumb_schema([("Портфолио", "/portfolio.html")]),
               {"@type": "CollectionPage", "name": "Портфолио ИИ-видео", "url": SITE + "/portfolio.html", "author": {"@id": SITE + "/#person"}},
-              PERSON]
+              *works.videos_schema(SITE), PERSON]
     h = head(title, desc, "/portfolio.html", schema=schema) + header("portfolio")
     h += f'''<div class="page-hero"><div class="wrap">{crumbs([("Портфолио", None)])}
  <h1>Портфолио: ИИ-видео, реклама и аватары</h1>
@@ -375,9 +312,7 @@ def build_portfolio():
 </section>
 <section class="section">
  <div class="wrap">
-  <div class="works">
-''' + "\n".join(f'''   <article class="work" id="{c["id"]}">{tg_embed(c["post"], c["title"])}<div class="work__body"><span class="work__tag">{c["tag"]}</span><h2 style="font-size:1.05rem">{c["title"]}</h2><p>{c["text"]}</p>{('<p style="margin-top:8px"><b>Итог:</b> ' + c["result"] + '</p>') if c["result"] else ''}<p style="margin-top:10px"><a href="https://t.me/wald_video/{c["post"]}" target="_blank" rel="noopener">Открыть в Telegram</a></p></div></article>''' for c in CASES) + f'''
-  </div>
+''' + "\n".join(f'''  <article class="pf" id="{w["id"]}"><div class="split"><div><h2>{w["title"]}</h2><p class="tag">{w["tag"]}</p><p>{w["text"]}</p></div>{works.cards([c for c, _ in w["clips"]])}</div></article>''' for w in works.WORKS) + "\n" + "\n".join(f'''  <article class="pf" id="{c["id"]}"><div class="split"><h2>{c["title"]}</h2><div><p class="tag">{c["tag"]}</p><p>{c["text"]} {c["result"]}</p><p><a href="https://t.me/wald_video/{c["post"]}" target="_blank" rel="noopener">Смотреть в Telegram</a></p></div></div></article>''' for c in CASES) + f'''
   <div class="cta" style="margin-top:56px">
    <div><h2>Нужен похожий ролик?</h2><p>Опишите задачу в Telegram — пришлю расчёт и идеи в течение дня. Больше работ — в <a href="{TG_CH}" target="_blank" rel="noopener">канале с кейсами</a>.</p></div>
    <a class="btn btn--primary" href="{TG}" target="_blank" rel="noopener">{ICON["tg"]}{CTA}</a>
@@ -406,7 +341,7 @@ def build_blog():
   <div class="posts">
 {post_cards()}
   </div>
-  <h2 style="margin-top:56px;font-size:1.3rem">Скоро в блоге</h2>
+  <h2 style="margin-top:88px">Скоро в блоге</h2>
   <ul class="soon">
    <li>Как записывать видео без камеры: гайд для экспертов</li>
    <li>Сценарии и SMM-продвижение через нейросети</li>
@@ -495,7 +430,6 @@ def ru_date(iso):
 def build_404():
     h = head("Страница не найдена — Олег Вальд, AI-креатор", "Такой страницы на сайте нет. Перейдите на главную, в портфолио или блог об ИИ-видео.", "/404.html", robots="noindex, follow") + header()
     h += f'''<section class="section"><div class="wrap" style="max-width:720px;text-align:center">
- <span class="eyebrow">Ошибка 404</span>
  <h1>Такой страницы нет</h1>
  <p class="section__lead" style="margin:0 auto 28px">Возможно, ссылка устарела. Вот куда можно перейти:</p>
  <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
@@ -513,6 +447,9 @@ def build_404():
 if __name__ == "__main__":
     (OUT / "assets/js").mkdir(parents=True, exist_ok=True)
     (OUT / "assets/js/site.js").write_text(SCRIPT_JS, encoding="utf-8")
+    _src = pathlib.Path(__file__).resolve().parent
+    (OUT / "assets/js/scene.js").write_text((_src / "scene.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (OUT / "assets/css/site.css").write_text((_src / "fonts.css").read_text(encoding="utf-8") + (_src / "site-body.css").read_text(encoding="utf-8"), encoding="utf-8")
     import seo_new, seo_new2, seo_new3, seo_new4, services, gemini_articles
     POSTS[0:0] = seo_new.POSTS_NEW
     POSTS[0:0] = seo_new2.POSTS_NEW2
@@ -573,4 +510,10 @@ if __name__ == "__main__":
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(_urls) + "\n</urlset>\n", encoding="utf-8")
     INDEXNOW_KEY = "7d3f9a1c5b2e48a6b0c4d8e1f2a37b59"
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
+    # «ИИ-ролик» в заголовках не переносится по дефису
+    for _f in [*OUT.glob("*.html"), *(OUT / "news").glob("*.html")]:
+        _t = _f.read_text(encoding="utf-8")
+        _n = _re.sub(r"<h([123])\b[^>]*>.*?</h\1>", lambda m: _re.sub(r"(?<![\w>])(ИИ-[А-Яа-яёЁ]+)(?![^<]*>)", r'<span class="nb">\1</span>', m.group(0)), _t, flags=_re.S)
+        if _n != _t:
+            _f.write_text(_n, encoding="utf-8")
     print("sitemap urls:", len(_urls))

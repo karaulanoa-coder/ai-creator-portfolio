@@ -15,77 +15,73 @@ W = 1200
 FONTS = "../assets/fonts"  # относительно временного HTML в корне репозитория/src
 
 CSS = """
-@font-face{font-family:Onest;font-weight:400;src:url(FONTS/onest-cyrillic-400-normal.woff2)}
-@font-face{font-family:Onest;font-weight:500;src:url(FONTS/onest-cyrillic-500-normal.woff2)}
-@font-face{font-family:Onest;font-weight:600;src:url(FONTS/onest-cyrillic-600-normal.woff2)}
-@font-face{font-family:Onest;font-weight:700;src:url(FONTS/onest-cyrillic-700-normal.woff2)}
-@font-face{font-family:OnestL;font-weight:400;src:url(FONTS/onest-latin-400-normal.woff2)}
-@font-face{font-family:OnestL;font-weight:600;src:url(FONTS/onest-latin-600-normal.woff2)}
-@font-face{font-family:Unb;font-weight:700;src:url(FONTS/unbounded-cyrillic-700-normal.woff2)}
-@font-face{font-family:UnbL;font-weight:600;src:url(FONTS/unbounded-latin-600-normal.woff2)}
+@font-face{font-family:Onest;font-weight:100 1000;src:url(FONTS/commissioner-cyrillic-wght-normal.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:100 1000;src:url(FONTS/commissioner-latin-wght-normal.woff2);unicode-range:U+0000-00FF,U+2000-20BC,U+20BE-22FF}
+@font-face{font-family:Onest;font-weight:100 1000;src:url(FONTS/commissioner-latin-ext-wght-normal.woff2);unicode-range:U+20BD}
+@font-face{font-family:Alum;font-weight:100 1000;src:url(FONTS/alumni-sans-cyrillic-wght-normal.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Alum;font-weight:100 1000;src:url(FONTS/alumni-sans-latin-wght-normal.woff2);unicode-range:U+0000-00FF,U+2000-20BC,U+20BE-22FF}
+@font-face{font-family:Alum;font-weight:100 1000;src:url(FONTS/alumni-sans-latin-ext-wght-normal.woff2);unicode-range:U+20BD}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1200px;background:#021a30;font-family:OnestL,Onest,sans-serif;color:#f4f8fc}
-.c{position:relative;padding:56px 64px 44px;background:
-  radial-gradient(900px 420px at 92% -10%,rgba(63,146,210,.32),transparent 60%),
-  radial-gradient(700px 380px at -5% 110%,rgba(11,97,164,.35),transparent 60%),#021a30;overflow:hidden}
-.eye{font:600 15px OnestL,Onest;letter-spacing:.14em;text-transform:uppercase;color:#7fb4dd;margin-bottom:14px}
-h1{font:700 38px/1.18 UnbL,Unb,sans-serif;letter-spacing:-.01em;margin-bottom:34px;max-width:980px}
-.foot{display:flex;justify-content:space-between;margin-top:34px;font:500 15px OnestL,Onest;color:#a9c3da;opacity:.8}
-.card{background:linear-gradient(180deg,rgba(6,43,76,.95),rgba(3,35,63,.95));border:1px solid rgba(102,163,210,.22);border-radius:22px}
+body{width:1200px;background:#f3f1ef;font-family:Onest,sans-serif;color:#15151b}
+.c{position:relative;padding:56px 64px 44px;background:#f3f1ef;overflow:hidden}
+.eye{font:600 15px Onest;color:#4b4b56;margin-bottom:14px}
+h1{font:800 66px/.9 Alum,sans-serif;text-transform:uppercase;letter-spacing:-.015em;margin-bottom:34px;max-width:980px}
+.foot{display:flex;justify-content:space-between;margin-top:34px;font:500 15px Onest;color:#4b4b56;opacity:.8}
+.card{background:#ffffff;border-radius:16px}
 /* flow */
 .flow{display:grid;gap:18px}
 .step{padding:24px 24px 26px;position:relative}
-.num{width:44px;height:44px;border-radius:50%;background:#0b61a4;display:grid;place-items:center;font:700 19px UnbL,Unb;margin-bottom:16px;box-shadow:0 0 0 6px rgba(63,146,210,.15)}
-.st{font:600 22px/1.25 OnestL,Onest;margin-bottom:8px}
-.sx{font:400 17px/1.45 OnestL,Onest;color:#a9c3da}
-.arrow{position:absolute;right:-17px;top:42px;width:16px;height:16px;border-top:3px solid #3f92d2;border-right:3px solid #3f92d2;transform:rotate(45deg);z-index:2}
+.num{width:44px;height:44px;border-radius:50%;background:#15151b;color:#f4f0e8;display:grid;place-items:center;font:600 19px Onest;margin-bottom:16px}
+.st{font:600 22px/1.25 Onest;margin-bottom:8px}
+.sx{font:400 17px/1.45 Onest;color:#4b4b56}
+.arrow{position:absolute;right:-17px;top:42px;width:16px;height:16px;border-top:3px solid #d92f14;border-right:3px solid #d92f14;transform:rotate(45deg);z-index:2}
 /* compare */
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .col{padding:28px 30px}
-.ch{font:700 22px/1.2 UnbL,Unb;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.ch{font:600 22px/1.2 Onest;margin-bottom:20px;display:flex;align-items:center;gap:12px}
 .dot{width:14px;height:14px;border-radius:50%}
-.it{display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(102,163,210,.16);font:400 19px/1.4 OnestL,Onest}
+.it{display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(31,34,25,.16);font:400 19px/1.4 Onest}
 .it:first-of-type{border-top:0}
-.mk{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 15px OnestL,Onest;margin-top:1px}
-.ok .mk{background:rgba(63,146,210,.25);color:#9fd0f5}
-.no .mk{background:rgba(255,140,120,.16);color:#ffb3a5}
-.no .dot{background:#ff9c8a}.ok .dot{background:#3f92d2}
+.mk{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:600 15px Onest;margin-top:1px}
+.ok .mk{background:#ffd9cc;color:#15151b}
+.no .mk{background:#ecc9c0;color:#8f1a14}
+.no .dot{background:#15151b}.ok .dot{background:#ff5b3e}
 /* checklist */
 .chk{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .chk.one{grid-template-columns:1fr}
 .ci{display:flex;gap:16px;padding:20px 22px;align-items:flex-start}
-.box{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid #3f92d2;display:grid;place-items:center;color:#9fd0f5;font:700 17px OnestL,Onest}
-.cit{font:600 20px/1.3 OnestL,Onest}.cix{font:400 17px/1.45 OnestL,Onest;color:#a9c3da;margin-top:4px}
+.box{flex:none;width:30px;height:30px;border-radius:9px;background:#ffd9cc;display:grid;place-items:center;color:#15151b;font:600 17px Onest}
+.cit{font:600 20px/1.3 Onest}.cix{font:400 17px/1.45 Onest;color:#4b4b56;margin-top:4px}
 /* table */
-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:20px;border:1px solid rgba(102,163,210,.22)}
-th{background:#0b61a4;text-align:left;font:600 18px/1.3 OnestL,Onest;padding:16px 20px}
-td{font:400 18px/1.4 OnestL,Onest;padding:15px 20px;border-top:1px solid rgba(102,163,210,.16);background:rgba(6,43,76,.85);vertical-align:top}
-td:first-child{font-weight:600;color:#f4f8fc}
-tr:nth-child(even) td{background:rgba(3,35,63,.9)}
-td.hl{color:#9fd0f5;font-weight:600}
+table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:20px;border:0}
+th{background:#15151b;color:#f4f0e8;text-align:left;font:600 18px/1.3 Onest;padding:16px 20px}
+td{font:400 18px/1.4 Onest;padding:15px 20px;border-top:1px solid rgba(31,34,25,.16);background:#ffffff;vertical-align:top}
+td:first-child{font-weight:600;color:#15151b}
+tr:nth-child(even) td{background:#f8f5f2}
+td.hl{color:#b3270f;font-weight:600}
 /* timeline */
 .tl{display:flex;gap:10px;margin-bottom:22px}
 .seg{border-radius:16px;padding:20px 20px 22px;min-height:150px}
-.sl{font:700 15px OnestL,Onest;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin-bottom:10px}
-.stt{font:600 21px/1.3 OnestL,Onest;margin-bottom:6px}.sxx{font:400 16px/1.4 OnestL,Onest;opacity:.85}
-.scale{display:flex;justify-content:space-between;font:500 15px OnestL,Onest;color:#a9c3da}
+.sl{font:600 15px Onest;opacity:.9;margin-bottom:10px}
+.stt{font:600 21px/1.3 Onest;margin-bottom:6px}.sxx{font:400 16px/1.4 Onest;opacity:.85}
+.scale{display:flex;justify-content:space-between;font:500 15px Onest;color:#4b4b56}
 /* cards */
 .cards{display:grid;gap:18px}
 .cd{padding:26px 26px 28px}
-.tag{display:inline-block;font:600 14px OnestL,Onest;letter-spacing:.08em;text-transform:uppercase;color:#9fd0f5;background:rgba(63,146,210,.18);border-radius:999px;padding:6px 12px;margin-bottom:16px}
-.cdt{font:700 23px/1.25 UnbL,Unb;margin-bottom:10px}.cdx{font:400 18px/1.45 OnestL,Onest;color:#a9c3da}
+.tag{display:inline-block;font:600 14px Onest;color:#15151b;background:#ffd9cc;border-radius:999px;padding:6px 12px;margin-bottom:16px}
+.cdt{font:600 23px/1.25 Onest;margin-bottom:10px}.cdx{font:400 18px/1.45 Onest;color:#4b4b56}
 /* calendar */
 .cal{display:grid;grid-template-columns:120px repeat(7,1fr);gap:8px}
-.cal .hd{font:600 15px OnestL,Onest;color:#a9c3da;text-align:center;padding:6px 0}
-.cal .wk{font:600 16px OnestL,Onest;color:#a9c3da;display:flex;align-items:center}
-.cal .cell{min-height:74px;border-radius:12px;background:rgba(6,43,76,.6);border:1px solid rgba(102,163,210,.12);padding:8px}
-.chip{border-radius:9px;padding:7px 8px;font:600 13px/1.25 OnestL,Onest;color:#021a30}
-.legend{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:22px;font:500 16px OnestL,Onest;color:#d7e6f3}
+.cal .hd{font:600 15px Onest;color:#4b4b56;text-align:center;padding:6px 0}
+.cal .wk{font:600 16px Onest;color:#4b4b56;display:flex;align-items:center}
+.cal .cell{min-height:74px;border-radius:12px;background:#ffffff;border:1px solid rgba(31,34,25,.1);padding:8px}
+.chip{border-radius:9px;padding:7px 8px;font:600 13px/1.25 Onest;color:#15151b}
+.legend{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:22px;font:500 16px Onest;color:#15151b}
 .legend span{display:inline-flex;align-items:center;gap:9px}.legend i{width:16px;height:16px;border-radius:5px;display:inline-block}
 """
 
-PAL = ["#7fb4dd", "#4fd1c5", "#f6c177", "#b4a7ff", "#9fe3a6", "#66a3d2"]
-SEG = ["#0b61a4", "#25567b", "#3f92d2", "#033e6b", "#1d6fae", "#2a5d86"]
+PAL = ["#ffc9b8", "#bcdcff", "#ffe0a8", "#ffc6d8", "#dcd8ff", "#e6e3dd"]
+SEG = ["#ffc9b8", "#ffe0a8", "#bcdcff", "#ffc6d8", "#ffc9b8", "#ffe0a8"]
 
 
 def e(s):
@@ -169,49 +165,67 @@ def r_calendar(s):
 R = dict(flow=r_flow, compare=r_compare, check=r_check, table=r_table, timeline=r_timeline, cards=r_cards, calendar=r_calendar)
 
 
-COVER_CSS = """
-.cv{width:1200px;height:670px;position:relative;padding:92px 80px;background:
- radial-gradient(520px 420px at 78% 16%,rgba(63,146,210,.55),transparent 70%),
- radial-gradient(700px 500px at 0% 100%,rgba(11,97,164,.6),transparent 65%),linear-gradient(120deg,#062a5a,#0a2a48 55%,#06263f)}
-.cv .lb{font:700 28px OnestL,Onest;letter-spacing:.06em;color:#9cc4e4}
-.cv .tt{font:700 64px/1.22 OnestL,Onest;margin-top:90px;max-width:900px}
-.cv .ft{position:absolute;left:80px;bottom:56px;font:700 30px OnestL,Onest;color:#9cc4e4}
-.cv img{position:absolute;right:70px;top:70px;width:120px;height:120px}
-"""
+COVERS = {  # файл: (заголовок, ролик на мониторе, сдвиг цветного света, поворот)
+    "cover-ii-agenty.jpg": ("ИИ-агенты для бизнеса", "jobs", 0.37, -.62),
+    "cover-ii-perevod.jpg": ("ИИ-перевод видео с вашим голосом", "e3", 0.74, -.5),
+    "cover-kak-sdelat-reklamnyj-rolik.jpg": ("Как сделать рекламный ролик на нейросети", "vit", 1.11, -.38),
+    "cover-kak-sozdat-avatara.jpg": ("Как создать ИИ-аватара", "e1", 1.48, -.55),
+    "cover-kontent-plan.jpg": ("Контент-план для соцсетей на ИИ-видео", "bmw", 1.85, -.42),
+    "cover-luchshie-nejroseti.jpg": ("Лучшие нейросети для видео 2026", "s1", 0.02, -.6),
+    "cover-markirovka-ii-kontenta.jpg": ("Маркировка ИИ-контента в России", "e2", 0.39, -.4),
+    "cover-scenarij.jpg": ("Сценарий для видео нейросетью", "s2", 0.76, -.55),
+    "cover-skolko-stoit-ii-avatar.jpg": ("Сколько стоит ИИ-аватар для бизнеса", "e4", 1.13, -.5),
+    "cover-skolko-stoit-ii-rolik.jpg": ("Сколько стоит ИИ-ролик", "bot", 1.50, -.36),
+    "cover-video-dlya-kartochki.jpg": ("Видео для карточки товара на Ozon и Wildberries", "vit", 1.87, -.6),
+    "cover-video-iz-foto.jpg": ("Нейросеть: видео из фото", "bot", 0.04, -.5),
+    "cover-videooblozhka.jpg": ("Видеообложка на Ozon и Wildberries", "vit", 0.41, -.36),
+    "og-cover.jpg": ("ИИ-видео и реклама для бизнеса", "e1", 0.78, -.46),
+}
 
 
-def cover_html(label, title, logo):
-    return (f'<div class="cv"><div class="lb">{e(label)}</div><div class="tt">{e(title)}</div>'
-            f'<img src="{logo}"><div class="ft">wald-ai.ru · Олег Вальд</div></div>')
-
-
-def render_cover(repo, name, label, title):
+def render_covers(repo, only=None):
+    """Обложки 1200×670 с 3D-монитором. Нужен локальный сервер: сцена грузится как модуль."""
+    import functools, http.server, threading
     from playwright.sync_api import sync_playwright
     from PIL import Image
-    repo = Path(repo)
+    repo = Path(repo).resolve()
+    H_ = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(repo))
+    http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H_)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
     tmp = repo / "src" / "_cover_tmp.html"
-    tmp.write_text(f'<!doctype html><meta charset="utf-8"><style>{CSS.replace("FONTS", FONTS)}{COVER_CSS}</style>'
-                   f'<body style="width:1200px">{cover_html(label, title, "../assets/img/logo-640.webp")}</body>', encoding="utf-8")
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-        pg = b.new_page(viewport={"width": W, "height": 670})
-        pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(200)
-        png = pg.locator(".cv").screenshot()
+        b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"])
+        for name, (title, clip, shift, ry) in COVERS.items():
+            if only and name not in only:
+                continue
+            h = 630 if name.startswith("og-") else 670
+            pg = b.new_page(viewport={"width": 1200, "height": h}, reduced_motion="reduce")
+            tmp.write_text(f'''<!doctype html><html lang="ru"><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/site.css">
+<style>html,body{{height:100%;overflow:hidden}}h1{{position:absolute;left:72px;top:72px;width:620px;z-index:1;font-size:{104 if len(title) > 34 else 124}px;margin:0}}p{{z-index:1;position:absolute;left:72px;bottom:60px;margin:0;font-weight:500;font-size:26px}}.slot{{left:700px;top:26px;width:460px;height:610px}}</style>
+<body><canvas id="stage"></canvas><div class="slot" data-slot="hero" data-clips="{clip}" data-ry="{ry}" data-s="{shift}"></div><h1>{e(title).replace("ИИ-", "ИИ&#8288;-&#8288;")}</h1><p>Олег Вальд, wald-ai.ru</p><script type="module" src="/assets/js/scene.js"></script></body></html>''', encoding="utf-8")
+            pg.goto(f"http://127.0.0.1:{srv.server_port}/src/_cover_tmp.html")
+            pg.wait_for_function("window.__ready", timeout=60000)
+            pg.evaluate("()=>new Promise(r=>{let i=0;const f=()=>++i>14?r():requestAnimationFrame(f);f()})")
+            png = pg.screenshot(timeout=60000)
+            Image.open(io.BytesIO(png)).convert("RGB").save(repo / "assets/img" / name, "JPEG", quality=88, optimize=True, progressive=True)
+            pg.close()
+            print(name)
         b.close()
+    srv.shutdown()
     tmp.unlink(missing_ok=True)
-    Image.open(io.BytesIO(png)).convert("RGB").save(repo / "assets/img" / name, "JPEG", quality=86, optimize=True, progressive=True)
 
 
 def render(repo, specs, only=None):
     from playwright.sync_api import sync_playwright
     from PIL import Image
-    repo = Path(repo)
+    repo = Path(repo).resolve()
     outdir = repo / "assets/img/ill"
     outdir.mkdir(parents=True, exist_ok=True)
     tmp = repo / "src" / "_ill_tmp.html"
     done = []
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = p.chromium.launch(args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": W, "height": 800}, device_scale_factor=1)
         for slug, s in specs.items():
             if only and slug not in only:
@@ -233,6 +247,9 @@ def render(repo, specs, only=None):
 
 if __name__ == "__main__":
     from figures import SPECS
+    if "covers" in sys.argv[2:]:
+        render_covers(sys.argv[1], {x for x in sys.argv[2:] if x != "covers"} or None)
+        sys.exit()
     res = render(sys.argv[1], SPECS, set(sys.argv[2:]) or None)
     for slug, size in res:
         print(slug, size)

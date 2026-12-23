@@ -14,7 +14,6 @@ PAGES = [
    ("Массовая генерация", "Серии роликов в едином стиле: ИИ-персонаж, ваш цифровой двойник или визуальные сюжеты."),
    ("Публикация", "Ролики выходят на ваших площадках по согласованному графику."),
   ],
-  cases=[71, 75],
   prices=[],
   good_for=["Экспертам и блогерам, которым нужен ежедневный контент без съёмок", "Бизнесу, который хочет вести соцсети регулярно, но без контент-команды", "Проектам, которым нужно много коротких видео для теста форматов", "Брендам с постоянным ИИ-персонажем или амбассадором"],
   faq=[
@@ -39,7 +38,6 @@ PAGES = [
    ("Требования площадок", "Нужные пропорции, длина, вес файла, без запрещённых рамок и надписей."),
    ("Серии для ассортимента", "Ролики в едином стиле для всей линейки товаров."),
   ],
-  cases=[70],
   prices=[0, 1, 2],
   good_for=["Селлерам Wildberries, Ozon и Яндекс Маркета", "Карточкам, где важно показать товар в движении или в использовании", "Новым товарам без бюджета на предметную съёмку", "Брендам с большим ассортиментом, которым нужны однотипные ролики"],
   extra_title="Требования площадок, которые я учитываю",
@@ -71,7 +69,6 @@ PAGES = [
    ("Монтаж и звук", "Динамичный монтаж, субтитры, музыка и саунд-дизайн."),
    ("Форматы под площадки", "Вертикаль 9:16 для коротких видео, квадрат и горизонталь — под задачу."),
   ],
-  cases=[70, 69],
   prices=[0, 1, 2, 3],
   good_for=["Тест нескольких рекламных креативов вместо одного дорогого ролика", "Регулярный поток роликов для таргета и соцсетей", "Сюжеты, которые дорого или невозможно снять: фантазийные локации, спецэффекты, персонажи", "Промо сервисов, приложений и ботов"],
   faq=[
@@ -95,7 +92,6 @@ PAGES = [
    ("5 роликов до 60 секунд", "Сценарии, генерация, монтаж, динамичные субтитры — готовые видео для соцсетей, сайта или рекламы."),
    ("Другие языки", "По запросу — ролики на английском и других языках вашим голосом."),
   ],
-  cases=[75],
   prices=[4, 5],
   good_for=["Экспертам и врачам, которым некогда или некомфортно сниматься", "Онлайн-школам: уроки и анонсы без съёмочных дней", "Компаниям, которым нужен регулярный видеоконтент от лица руководителя", "Выход на зарубежную аудиторию на её языке"],
   faq=[
@@ -119,7 +115,6 @@ PAGES = [
    ("Липсинк", "Движение губ подгоняется под новую речь, чтобы перевод не выдавал себя."),
    ("Субтитры", "По запросу — субтитры на нужном языке."),
   ],
-  cases=[],
   prices=[5, 4],
   good_for=["Выход на зарубежный рынок с готовыми роликами", "Обучающие видео и курсы для иностранной аудитории", "Реклама на нескольких языках из одного ролика", "Экспертный контент для двуязычной аудитории"],
   faq=[
@@ -142,7 +137,6 @@ PAGES = [
    ("Интеграция в сюжет", "Персонаж встраивается в заданную сцену или рекламную историю."),
    ("Монтаж и звук", "Готовый ролик с монтажом и звуком под площадку."),
   ],
-  cases=[66],
   prices=[],
   good_for=["Амбассадор в ролике без поездки на съёмки", "Виртуальные персонажи для соцсетей бренда", "Оживление архивных кадров для рекламы и музейных проектов", "Креативные и развлекательные ролики с согласия героев"],
   faq=[
@@ -158,7 +152,7 @@ PAGES = [
 def build(g):
     SITE, TG, ICON = g["SITE"], g["TG"], g["ICON"]
     head, header, FOOTER, write = g["head"], g["header"], g["FOOTER"], g["write"]
-    crumbs, breadcrumb_schema, tg_embed, PERSON = g["crumbs"], g["breadcrumb_schema"], g["tg_embed"], g["PERSON"]
+    crumbs, breadcrumb_schema, PERSON, works, SCENE = g["crumbs"], g["breadcrumb_schema"], g["PERSON"], g["works"], g["SCENE"]
     CASES, PRICES, ARTS = {c["post"]: c for c in g["CASES"]}, g["PRICES"], {p["url"]: p for p in g["POSTS"]}
     for p in PAGES:
         path = "/" + p["slug"]
@@ -168,9 +162,10 @@ def build(g):
             svc["offers"] = {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": p["min_price"], "priceCurrency": "RUB"}}
         schema = [breadcrumb_schema([("Услуги", "/#uslugi"), (p["crumb"], path)]), svc, PERSON,
                   {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}]
-        h = head(p["title"], p["desc"], path, schema=schema) + header("uslugi")
-        h += f'''<section class="page-hero">
- <div class="wrap">
+        h = head(p["title"], p["desc"], path, schema=schema, body="has3d") + header("uslugi", scene=True)
+        mon, clips = works.SERVICE[p["slug"]]
+        h += f'''<section class="page-hero page-hero--3d">
+ <div class="wrap">{works.slot(mon)}<div class="in">
   {crumbs([("Услуги", "/#uslugi"), (p["crumb"], None)])}
   <h1>{p["h1"]}</h1>
   <p class="lead">{p["lead"]}</p>
@@ -178,30 +173,28 @@ def build(g):
    <a class="btn btn--primary" href="{TG}" target="_blank" rel="noopener">{ICON["tg"]}{p.get("cta", g["CTA"])}</a>
    {('<span class="page-hero__price">от ' + f'{int(p["min_price"]):,}'.replace(",", " ") + ' ₽</span>') if p["min_price"] else ''}
   </div>
- </div>
+ </div></div>
 </section>
 <section class="section">
  <div class="wrap">
   <h2>Что входит в работу</h2>
-  <div class="cards cards--4">
+  <div class="cards">
 ''' + "\n".join(f'   <article class="card"><h3>{t}</h3><p>{d}</p></article>' for t, d in p["includes"]) + '''
   </div>
  </div>
 </section>
 '''
-        if p["cases"]:
+        if clips:
             h += '''<section class="section section--white"><div class="wrap">
   <h2>Примеры работ</h2>
-  <div class="works">
-''' + "\n".join(f'''   <article class="work">{tg_embed(n, CASES[n]["title"])}<div class="work__body"><span class="work__tag">{CASES[n]["tag"]}</span><h3>{CASES[n]["title"]}</h3><p>{CASES[n]["text"]}</p></div></article>''' for n in p["cases"]) + '''
-  </div>
+  ''' + works.cards(clips) + '''
   <div class="works__more"><a class="btn btn--ghost" href="/portfolio.html">Всё портфолио</a></div>
 </div></section>
 '''
         if p.get("extra"):
             h += f'''<section class="section"><div class="wrap" style="max-width:900px"><h2>{p["extra_title"]}</h2>{p["extra"]}</div></section>
 '''
-        h += f'''<section class="section{'' if p['cases'] else ' section--white'}"><div class="wrap">
+        h += f'''<section class="section{'' if clips else ' section--white'}"><div class="wrap">
   <h2>Кому подходит</h2>
   <ul class="checks">
 ''' + "\n".join(f'   <li>{x}</li>' for x in p["good_for"]) + '''
@@ -234,7 +227,7 @@ def build(g):
 '''
         arts = [ARTS[u] for u in p["articles"] if u in ARTS]
         if arts:
-            h += '  <h2 style="margin-top:48px;font-size:1.3rem">Почитать по теме</h2>\n  <ul class="links">\n' + "\n".join(f'   <li><a href="{a["url"]}">{a["title"]}</a></li>' for a in arts) + '\n  </ul>\n'
+            h += '  <h2 style="margin-top:88px">Почитать по теме</h2>\n  <ul class="links">\n' + "\n".join(f'   <li><a href="{a["url"]}">{a["title"]}</a></li>' for a in arts) + '\n  </ul>\n'
         h += f''' </div></section>
 <section class="section" style="padding-top:56px"><div class="wrap">
   <div class="cta">
@@ -243,4 +236,4 @@ def build(g):
   </div>
 </div></section>
 '''
-        write(p["slug"], h + FOOTER)
+        write(p["slug"], h + FOOTER.replace("</body>", SCENE + "</body>"))

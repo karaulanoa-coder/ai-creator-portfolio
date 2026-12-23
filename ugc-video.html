@@ -19,10 +19,9 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#021a30">
-<link rel="preload" href="/assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<meta name="theme-color" content="#f3f1ef">
+<link rel="preload" href="/assets/fonts/alumni-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -155,17 +154,17 @@
 </script>
 <!-- /Yandex.Metrika counter -->
 </head>
-<body>
+<body class="has3d">
 <noscript><div><img src="https://mc.yandex.ru/watch/114471578" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <a class="skip" href="#main">Перейти к содержанию</a>
+<canvas id="stage" aria-hidden="true"></canvas>
 <header class="site-header">
  <div class="wrap site-header__in">
   <a class="brand" href="/" aria-label="Олег Вальд — на главную">
-   <img src="/assets/img/logo-256.webp" width="38" height="38" alt="">
-   <span><b>Олег Вальд</b><small>ИИ-видео и реклама</small></span>
+   <img src="/assets/img/logo-256.webp" width="34" height="34" alt="">Олег Вальд
   </a>
   <input type="checkbox" id="nav-toggle" class="nav-toggle">
-  <label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
+  <button class="pause" id="pause" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i1" d="M6 4v12M14 4v12"/><path class="i2" d="M6 4l10 6-10 6z"/></svg></button><label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
   <nav class="nav" aria-label="Главное меню">
 <a href="/portfolio.html">Работы</a>
 <a href="/#uslugi" aria-current="page">Услуги и цены</a>
@@ -175,12 +174,12 @@
 <a href="/news.html">Новости</a>
 <a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
   </nav>
-  <a class="btn btn--primary head-cta" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
+  <a class="btn btn--s head-cta" href="https://t.me/olegwald" target="_blank" rel="noopener">Обсудить ролик</a>
  </div>
 </header>
 <main id="main">
-<section class="page-hero">
- <div class="wrap">
+<section class="page-hero page-hero--3d">
+ <div class="wrap"><div class="slot" data-slot="hero" data-clips="bot,vit"></div><div class="in">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/#uslugi">Услуги</a><span>/</span><span style="margin:0">ИИ UGC-видео</span></nav>
   <h1>ИИ UGC-видео: ролики «как от клиента» без съёмки</h1>
   <p class="lead">Делаю UGC-ролики с ИИ-героем: человек рассказывает про ваш товар или услугу и показывает его в руках, как в живом отзыве. Без блогеров, договоров и съёмочного дня.</p>
@@ -188,12 +187,12 @@
    <a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
    <span class="page-hero__price">от 3 000 ₽</span>
   </div>
- </div>
+ </div></div>
 </section>
 <section class="section">
  <div class="wrap">
   <h2>Что входит в работу</h2>
-  <div class="cards cards--4">
+  <div class="cards">
    <article class="card"><h3>Сценарий в стиле отзыва</h3><p>Короткий рассказ от первого лица: проблема, как товар помог, результат. Хук в первые секунды.</p></article>
    <article class="card"><h3>ИИ-герой с вашим товаром</h3><p>Человек в кадре держит и показывает товар по его фотографиям. Образ подбираем под вашу аудиторию.</p></article>
    <article class="card"><h3>Вертикальный монтаж</h3><p>Формат 9:16 для Reels, Shorts, VK Клипов, TikTok и видеообложек карточек, динамичные субтитры, музыка.</p></article>
@@ -203,9 +202,7 @@
 </section>
 <section class="section section--white"><div class="wrap">
   <h2>Примеры работ</h2>
-  <div class="works">
-   <article class="work"><iframe class="tg-embed" src="https://t.me/wald_video/70?embed=1" loading="lazy" title="Реклама мультивитаминного комплекса" data-tg-post></iframe><div class="work__body"><span class="work__tag">Реклама под ключ</span><h3>Реклама мультивитаминного комплекса</h3><p>Рекламный креатив под ключ: сценарий, генерация визуальных образов и динамичный монтаж.</p></div></article>
-  </div>
+  <div class="vcards"><button class="vc" type="button" data-video="bot" data-title="Реклама музыкального бота" aria-label="Смотреть ролик: Реклама музыкального бота"><span class="vc__box"><img src="/assets/video/bot.webp" width="540" height="960" loading="lazy" decoding="async" alt="Кадр из ролика «Реклама музыкального бота»"><span class="vc__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>0:44</span></span><b>Реклама музыкального бота</b><small>Промо-ролик</small></button><button class="vc" type="button" data-video="vit" data-title="Реклама мультивитаминов" aria-label="Смотреть ролик: Реклама мультивитаминов"><span class="vc__box"><img src="/assets/video/vit.webp" width="540" height="960" loading="lazy" decoding="async" alt="Кадр из ролика «Реклама мультивитаминов»"><span class="vc__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>0:12</span></span><b>Реклама мультивитаминов</b><small>Реклама под ключ</small></button></div>
   <div class="works__more"><a class="btn btn--ghost" href="/portfolio.html">Всё портфолио</a></div>
 </div></section>
 <section class="section"><div class="wrap" style="max-width:900px"><h2>UGC с ИИ или с живыми блогерами</h2><div class="table-wrap"><table class="compare"><thead><tr><th></th><th>Живой UGC-креатор</th><th>ИИ UGC-видео</th></tr></thead><tbody><tr><td>Срок</td><td>Отправка образца, съёмка, правки: обычно недели</td><td>Первые варианты по фотографиям товара за несколько дней</td></tr><tr><td>Количество вариантов</td><td>Каждый ролик оплачивается отдельно</td><td>Серия героев и хуков делается в одном заказе</td></tr><tr><td>Реальное использование товара</td><td>Да, человек действительно пользуется</td><td>Нет, герой и сцены сгенерированы</td></tr><tr><td>Подходит для</td><td>Отзывов и доверия, где важна настоящая реакция человека</td><td>Тестов креативов, быстрых серий и товаров без доступа к блогерам</td></tr></tbody></table></div><p class="note" style="margin-top:0">ИИ-герой не заменяет настоящих клиентов. Я не выдаю такие ролики за реальные отзывы и не пишу выдуманных историй от имени покупателей. Это рекламный креатив, и его можно маркировать как ИИ-контент.</p></div></section>
@@ -244,7 +241,7 @@
    <details><summary>Сколько стоит UGC-ролик?</summary><p>Ролик до 30 секунд под ключ — от 3 000 ₽. Серия из нескольких вариантов дешевле, чем по одному. Точный расчёт присылаю после брифа в течение дня.</p></details>
    <details><summary>Нужно ли маркировать такой ролик?</summary><p>Если ролик показывает рекламу, он подчиняется общим правилам о рекламе. Про требования к маркировке ИИ-контента в России есть отдельный разбор в блоге, а я рекомендую помечать ИИ-ролики добровольно.</p></details>
   </div>
-  <h2 style="margin-top:48px;font-size:1.3rem">Почитать по теме</h2>
+  <h2 style="margin-top:88px">Почитать по теме</h2>
   <ul class="links">
    <li><a href="/kak-sdelat-reklamnyj-rolik-s-pomoshchyu-nejroseti.html">Как сделать рекламный ролик с помощью нейросети: пошаговый разбор</a></li>
    <li><a href="/markirovka-ii-kontenta.html">Маркировка ИИ-контента в России: что требует закон и что делать бизнесу</a></li>
@@ -260,7 +257,7 @@
 <div class="site-footer--page"><div class="wrap"><footer class="site-footer" id="kontakty">
   <div class="footer-grid">
    <div>
-    <p><b style="color:var(--ink)">Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
+    <p><b>Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
    </div>
    <div>
     <h3>Связаться</h3>
@@ -297,6 +294,7 @@
   </div>
   <div class="footer-bottom">© 2023–2026 Олег Вальд. * Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в России.</div>
 </footer></div></div>
-<script src="/assets/js/site.js?v=5" defer></script>
+<script src="/assets/js/site.js?v=6" defer></script>
+<script type="module" src="/assets/js/scene.js?v=1"></script>
 </body>
 </html>

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ИИ-видео на заказ: реклама, аватары, боты | Олег Вальд</title>
-<meta name="description" content="Рекламные ролики, ИИ-аватары, видео для маркетплейсов и контент-завод на нейросетях без съёмок. Ролик под ключ от 3 000 ₽. Более 100 проектов с 2023 года.">
+<meta name="description" content="Рекламные ролики, ИИ-аватары, видео для маркетплейсов и контент-завод на нейросетях без съёмок. Ролик под ключ от 3 000 ₽. Больше 50 проектов с 2023 года.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://wald-ai.ru/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Олег Вальд — AI-креатор">
 <meta property="og:title" content="ИИ-видео на заказ: реклама, аватары, боты">
-<meta property="og:description" content="Рекламные ролики, ИИ-аватары, видео для маркетплейсов и контент-завод на нейросетях без съёмок. Ролик под ключ от 3 000 ₽. Более 100 проектов с 2023 года.">
+<meta property="og:description" content="Рекламные ролики, ИИ-аватары, видео для маркетплейсов и контент-завод на нейросетях без съёмок. Ролик под ключ от 3 000 ₽. Больше 50 проектов с 2023 года.">
 <meta property="og:url" content="https://wald-ai.ru/">
 <meta property="og:image" content="https://wald-ai.ru/assets/img/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,10 +19,9 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#021a30">
-<link rel="preload" href="/assets/fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<meta name="theme-color" content="#f3f1ef">
+<link rel="preload" href="/assets/fonts/alumni-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -221,17 +220,17 @@
 </script>
 <!-- /Yandex.Metrika counter -->
 </head>
-<body>
+<body class="home has3d">
 <noscript><div><img src="https://mc.yandex.ru/watch/114471578" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <a class="skip" href="#main">Перейти к содержанию</a>
+<canvas id="stage" aria-hidden="true"></canvas>
 <header class="site-header">
  <div class="wrap site-header__in">
   <a class="brand" href="/" aria-label="Олег Вальд — на главную">
-   <img src="/assets/img/logo-256.webp" width="38" height="38" alt="">
-   <span><b>Олег Вальд</b><small>ИИ-видео и реклама</small></span>
+   <img src="/assets/img/logo-256.webp" width="34" height="34" alt="">Олег Вальд
   </a>
   <input type="checkbox" id="nav-toggle" class="nav-toggle">
-  <label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
+  <button class="pause" id="pause" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i1" d="M6 4v12M14 4v12"/><path class="i2" d="M6 4l10 6-10 6z"/></svg></button><label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
   <nav class="nav" aria-label="Главное меню">
 <a href="/portfolio.html">Работы</a>
 <a href="/#uslugi">Услуги и цены</a>
@@ -241,143 +240,131 @@
 <a href="/news.html">Новости</a>
 <a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
   </nav>
-  <a class="btn btn--primary head-cta" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
+  <a class="btn btn--s head-cta" href="https://t.me/olegwald" target="_blank" rel="noopener">Обсудить ролик</a>
  </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="h1">
- <canvas class="hero__bg" aria-hidden="true"></canvas>
- <div class="wrap grid">
-  <div class="hero__text">
-   <h1 id="h1">ИИ-видео и реклама <span class="accent">для бизнеса</span></h1>
-   <p class="lead">Делаю рекламные ролики, ИИ-аватары и видео для маркетплейсов без съёмочной группы. Сценарий, генерация и монтаж беру на себя.</p>
-   <p class="fact">Ролик до 30 секунд — от 3 000 ₽. Расчёт стоимости в течение дня.</p>
-   <div class="hero__cta">
-    <a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
-    <a class="btn btn--ghost" href="#raboty">Смотреть работы</a>
-   </div>
-  </div>
-  <div class="hero__media">
-   <div class="film" aria-hidden="true"><div class="film__inner">
-    <div class="film__col"><div class="frame"><img src="/assets/img/work-vitamins-2.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/strip-logo.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/work-vitamins-hero.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/work-vitamins-2.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/strip-logo.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/work-vitamins-hero.webp" width="562" height="999" alt="" loading="lazy"></div></div>
-    <div class="film__col"><div class="frame"><img src="/assets/img/strip-logo.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/work-vitamins-hero.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/work-vitamins-2.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/strip-logo.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/work-vitamins-hero.webp" width="562" height="999" alt="" loading="lazy"></div><div class="frame"><img src="/assets/img/work-vitamins-2.webp" width="562" height="999" alt="" loading="lazy"></div></div>
-   </div></div>
-   <div class="hero__main">
-    <div class="frame" data-tg-frame="70">
-     <img src="/assets/img/work-vitamins-hero.webp" width="562" height="999" alt="Кадр из ИИ-рекламы витаминов: сгенерированная героиня держит банку с продуктом" fetchpriority="high">
-     <button class="play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>Смотреть ролик</button>
-    </div>
-   </div>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+ <div class="slot" data-slot="hero" data-clips="e1,s1,bmw,bot"></div>
+ <div class="hero__text">
+  <h1 id="h1">ИИ-видео и&nbsp;реклама для&nbsp;бизнеса</h1>
+  <p class="lead">Рекламные ролики, ИИ-аватары и видео для маркетплейсов без съёмочной группы. Сценарий, генерация и монтаж беру на себя.</p>
+  <div class="hero__cta"><a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener">Обсудить ролик</a><a class="btn" href="#raboty">Смотреть работы</a></div>
+  <p class="fact">Ролик до 30 секунд — от 3 000 ₽. Расчёт в течение дня.</p>
+ </div>
+</div></section>
+
+<section id="sloi" aria-labelledby="h-layers"><div class="pin"><div class="wrap">
+ <div class="slot" data-slot="layers"></div>
+ <h2 class="sec-h" id="h-layers">Ролик по слоям</h2>
+ <p class="in">Всё, что обычно делает съёмочная группа, собираю один. Вот из чего складывается готовое видео.</p>
+ <ol class="st">
+  <li><h3>Сценарий</h3><p>Короткий текст с хуком, разбитый на сцены до 10 секунд</p></li>
+  <li><h3>Генерация</h3><p>Кадры и движение в Runway, VEO, Kling, HeyGen</p></li>
+  <li><h3>Монтаж</h3><p>Сборка сцен, ритм, вертикальный формат</p></li>
+  <li><h3>Субтитры и звук</h3><p>Озвучка, музыка и текст в кадре</p></li>
+ </ol>
+</div></div></section>
+
+<section id="raboty" aria-labelledby="h-works"><div class="pin"><div class="wrap">
+ <div class="slot" data-slot="works"></div>
+ <div class="wl"><h2 class="sec-h" id="h-works">Работы</h2><p>Часть проектов под NDA, их показываю лично. Остальное — в <a href="/portfolio.html">портфолио</a>.</p>
+  <div class="cs">
+   <div class="c on"><button class="hd" type="button" aria-expanded="true"><h3>Реалистичный <span class="nb">ИИ-эксперт</span></h3><span>Максимальная реалистичность</span></button><div><div><p>Эксперт в кадре создан нейросетью, а смотрится как живой человек перед камерой. Четыре серии о здоровье.</p><div class="ch" role="group" aria-label="Ролики на мониторе"><button type="button" data-clip="e1" aria-pressed="false">Серия 1</button><button type="button" data-clip="e2" aria-pressed="false">Серия 2</button><button type="button" data-clip="e3" aria-pressed="false">Серия 3</button><button type="button" data-clip="e4" aria-pressed="false">Серия 4</button></div><button class="full" type="button">Смотреть целиком со звуком</button></div></div></div>
+   <div class="c"><button class="hd" type="button" aria-expanded="false"><h3>ИИ-ведущий для коротких видео</h3><span>ИИ-аватары</span></button><div><div><p>Ведущий сгенерирован. Он говорит, а над ним идут кадры, графики и субтитры.</p><div class="ch" role="group" aria-label="Ролики на мониторе"><button type="button" data-clip="bmw" aria-pressed="false">Машина</button><button type="button" data-clip="ply" aria-pressed="false">Диагноз</button><button type="button" data-clip="jobs" aria-pressed="false">Вакансии</button></div><button class="full" type="button">Смотреть целиком со звуком</button></div></div></div>
+   <div class="c"><button class="hd" type="button" aria-expanded="false"><h3>Мини-сериал для судмедэкспертов</h3><span>Серия роликов</span></button><div><div><p>Три серии об услугах компании: один герой, одно дело, каждая короче минуты.</p><div class="ch" role="group" aria-label="Ролики на мониторе"><button type="button" data-clip="s1" aria-pressed="false">Серия 1</button><button type="button" data-clip="s2" aria-pressed="false">Серия 2</button><button type="button" data-clip="s3" aria-pressed="false">Серия 3</button></div><button class="full" type="button">Смотреть целиком со звуком</button></div></div></div>
+   <div class="c"><button class="hd" type="button" aria-expanded="false"><h3>Реклама мультивитаминов</h3><span>Реклама под ключ</span></button><div><div><p>Рекламный креатив: сценарий, генерация визуальных образов и динамичный монтаж.</p><div class="ch" role="group" aria-label="Ролики на мониторе" hidden><button type="button" data-clip="vit" aria-pressed="false">Ролик</button></div><button class="full" type="button">Смотреть целиком со звуком</button></div></div></div>
+   <div class="c"><button class="hd" type="button" aria-expanded="false"><h3>Реклама музыкального бота</h3><span>Промо-ролик</span></button><div><div><p>Героиня рассказывает о боте, показывает его в телефоне и слушает готовую песню.</p><div class="ch" role="group" aria-label="Ролики на мониторе" hidden><button type="button" data-clip="bot" aria-pressed="false">Ролик</button></div><button class="full" type="button">Смотреть целиком со звуком</button></div></div></div>
   </div>
  </div>
- <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>Остановить анимацию</button>
-</section>
+</div></div></section>
 
-<section class="screen" id="raboty" aria-labelledby="h-works">
- <div class="wrap works2">
-  <div class="works2__head"><h2 id="h-works">Работы. <span class="soft">Часть проектов под NDA, их показываю лично.</span></h2></div>
-  <div class="works2__media">
-   <div class="frame"><img src="/assets/img/work-vitamins-2.webp" width="562" height="999" loading="lazy" alt="Кадр из ИИ-рекламы витаминов: героиня показывает продукт, внизу субтитры"></div>
+<section id="uslugi" aria-labelledby="h-svc"><div class="wrap">
+ <h2 class="sec-h" id="h-svc">Услуги и цены</h2>
+ <div class="prices">
+  <div>
+   <div class="r"><h3><a href="/ii-reklama.html">Рекламный ролик под ключ</a></h3><b>от 3 000 ₽</b><p>Сценарий, 10–12 сцен, монтаж, субтитры, музыка. До 30 секунд, для таргета и коротких видео.</p></div>
+   <div class="r"><h3><a href="/ii-avatar.html">ИИ-аватар и цифровой двойник</a></h3><b>от 15 000 ₽</b><p>Модель обучается на вашем коротком видео. В цену входят 5 роликов до 60 секунд.</p></div>
+   <div class="r"><h3><a href="/video-dlya-marketplejsov.html">Видео для маркетплейсов</a></h3><b>от 500 ₽ за сцену</b><p>Видеообложки и ролики для карточек Wildberries, Ozon и Яндекс Маркета по фото товара.</p></div>
+   <div class="r"><h3><a href="/kontent-zavod.html">Контент-завод</a></h3><b>по брифу</b><p>Регулярный выпуск и публикация роликов для ваших соцсетей на моём конвейере.</p></div>
+   <div class="r"><h3><a href="/lokalizaciya-video.html">Локализация видео</a></h3><b>от 2 000 ₽</b><p>Перевод ролика на другой язык вашим голосом, с подгонкой губ под новую речь.</p></div>
+   <div class="r"><h3><a href="/vnedrenie-ii-v-biznes.html">Внедрение ИИ и боты</a></h3><b>от 30 000 ₽</b><p>ИИ-бот отвечает клиентам вашими материалами и собирает заявки, контент выходит по расписанию.</p></div>
   </div>
-  <ul class="works2__list">
-   <li class="case glow"><span class="case__tag">Реклама под ключ</span><h3>Реклама мультивитаминного комплекса</h3><p>Рекламный креатив под ключ: сценарий, генерация визуальных образов и динамичный монтаж.</p><a class="link" href="https://t.me/wald_video/70" target="_blank" rel="noopener">Смотреть в Telegram</a></li>
-   <li class="case glow"><span class="case__tag">ИИ-аватары</span><h3>Экспертный контент без съёмок для медицинской ниши</h3><p>Серия реалистичных ИИ-аватаров в HeyGen: генерация аватаров, монтаж, динамичные субтитры, синхронизация под ключ.</p><a class="link" href="https://t.me/wald_video/75" target="_blank" rel="noopener">Смотреть в Telegram</a></li>
-   <li class="case glow"><span class="case__tag">Промо-ролик</span><h3>Промо-ролик музыкального бота</h3><p>Динамичный промо-ролик с современным визуальным рядом и саунд-дизайном для продвижения музыкального сервиса.</p><a class="link" href="https://t.me/wald_video/69" target="_blank" rel="noopener">Смотреть в Telegram</a></li>
-  </ul>
+  <div class="pult"><div class="slot" data-slot="console"></div>
+   <fieldset><legend>Пакет отдельных сцен</legend><div class="pk"><label><input type="radio" name="pk" id="pk1" value="0">1 сцена</label><label><input type="radio" name="pk" id="pk5" value="1" checked>5 сцен</label><label><input type="radio" name="pk" id="pk10" value="2">10 сцен</label></div></fieldset>
+   <p class="sum" aria-live="polite" id="sum">Пять сцен до 10 секунд — от 2 200 ₽, это 440 ₽ за сцену.</p>
+   <p class="sum">Итог зависит от сложности, числа правок и сроков. Точную сумму называю после брифа.</p>
+  </div>
  </div>
-</section>
+</div></section>
 
-<section class="screen screen--alt p2" id="uslugi" aria-labelledby="h-svc">
- <div class="wrap">
-  <h2 id="h-svc">Услуги и цены</h2>
-  <ul class="svc">
-   <li class="glow"><h3><a href="/ii-reklama.html">Рекламный ролик под ключ</a></h3><span class="svc__price">от 3 000 ₽</span><p>Сценарий, 10–12 сцен, монтаж, субтитры, музыка. До 30 секунд, для таргета и коротких видео.</p></li>
-   <li class="glow"><h3><a href="/ii-avatar.html">ИИ-аватар и цифровой двойник</a></h3><span class="svc__price">от 15 000 ₽</span><p>Модель обучается на вашем коротком видео. В цену входят 5 роликов до 60 секунд.</p></li>
-   <li class="glow"><h3><a href="/video-dlya-marketplejsov.html">Видео для маркетплейсов</a></h3><span class="svc__price">от 500 ₽ за сцену</span><p>Видеообложки и ролики для карточек Wildberries, Ozon и Яндекс Маркета по фото товара.</p></li>
-   <li class="glow"><h3><a href="/kontent-zavod.html">Контент-завод</a></h3><span class="svc__price">по брифу</span><p>Регулярный выпуск и публикация роликов для ваших соцсетей на моём конвейере.</p></li>
-   <li class="glow"><h3><a href="/lokalizaciya-video.html">Локализация видео</a></h3><span class="svc__price">от 2 000 ₽</span><p>Перевод ролика на другой язык вашим голосом, с подгонкой губ под новую речь.</p></li>
-   <li class="glow"><h3><a href="/vnedrenie-ii-v-biznes.html">Внедрение ИИ и боты</a></h3><span class="svc__price">от 30 000 ₽</span><p>ИИ-бот отвечает клиентам вашими материалами и собирает заявки, контент выходит по расписанию.</p></li>
-   <li class="glow"><h3><a href="/ii-reklama.html">Отдельные сцены</a></h3><span class="svc__price">от 500 ₽</span><p>Сцена до 10 секунд — от 500 ₽, пакет из 5 сцен — от 2 200 ₽, из 10 — от 4 000 ₽.</p></li>
-  </ul>
-  <p class="svc-note">Цена считается по сценам до 10 секунд. Итог зависит от сложности, числа правок и сроков, точную сумму называю после брифа.</p>
- </div>
-</section>
+<section class="band band--sage" id="zavod" aria-labelledby="h-zavod"><div class="wrap">
+ <h2 class="sec-h" id="h-zavod" style="max-width:12em">Контент-завод для ваших соцсетей</h2>
+ <p class="lead" style="margin:24px 0 0">Подключаю ваш проект к своему конвейеру генерации. Вы согласуете темы, а ролики выходят на ваших площадках по графику.</p>
+ <ol class="flow">
+  <li><b>Темы</b><span>Рубрики и форматы под вашу аудиторию</span></li>
+  <li><b>Сценарии</b><span>Короткий текст с хуком на каждый ролик</span></li>
+  <li><b>Генерация</b><span>Серия в одном стиле: персонаж, аватар или сюжеты</span></li>
+  <li><b>Монтаж</b><span>Субтитры, музыка, вертикальный формат</span></li>
+  <li><b>Публикация</b><span>Выход роликов по согласованному графику</span></li>
+ </ol>
+ <p class="platforms">Площадки:
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000000" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0069" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram*</span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube Shorts</span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0077FF" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>VK Клипы</span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</span>
+ </p>
+ <a class="btn" href="/kontent-zavod.html">Как устроен контент-завод</a>
+</div></section>
 
-<section class="screen p2" id="zavod" aria-labelledby="h-zavod">
- <div class="wrap">
-  <h2 id="h-zavod">Контент-завод для ваших соцсетей</h2>
-  <p class="lead">Подключаю ваш проект к своему конвейеру генерации. Вы согласуете темы, а ролики выходят на ваших площадках по графику.</p>
-  <ol class="flow">
-   <li><b>Темы</b><span>Рубрики и форматы под вашу аудиторию</span></li>
-   <li><b>Сценарии</b><span>Короткий текст с хуком на каждый ролик</span></li>
-   <li><b>Генерация</b><span>Серия в одном стиле: персонаж, аватар или сюжеты</span></li>
-   <li><b>Монтаж</b><span>Субтитры, музыка, вертикальный формат</span></li>
-   <li><b>Публикация</b><span>Выход роликов по согласованному графику</span></li>
+<section class="band" id="obo-mne" aria-labelledby="h-about"><div class="wrap split">
+ <div class="photo"><img src="/assets/img/oleg-wald.webp" width="314" height="388" loading="lazy" alt="Олег Вальд, AI-креатор"></div>
+ <div>
+  <h2 class="sec-h" id="h-about">Кто делает ролики</h2>
+  <p class="lead" style="margin:24px 0 0">Олег Вальд, AI-креатор. С 2023 года сделал больше 50 проектов: рекламу, ИИ-аватары, промо для сервисов и арт-серии.</p>
+  <ol class="steps" style="margin-top:56px">
+   <li><b>Бриф</b><span>Вы пишете в Telegram о продукте и площадке</span></li>
+   <li><b>Расчёт</b><span>В течение дня присылаю стоимость и план</span></li>
+   <li><b>Производство</b><span>Сценарий, генерация сцен, монтаж и звук</span></li>
+   <li><b>Сдача</b><span>Правки и файлы в нужных форматах</span></li>
   </ol>
-  <p class="platforms">Площадки:
-   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000000" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</span>
-   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0069" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram*</span>
-   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube Shorts</span>
-   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0077FF" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>VK Клипы</span>
-   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</span>
-  </p>
-  <a class="btn btn--ghost" href="/kontent-zavod.html">Как устроен контент-завод</a>
+  <p class="note">Работаю в Runway, VEO, Kling, Midjourney, Stable Diffusion, Nano Banana и HeyGen.</p>
  </div>
-</section>
+</div></section>
 
-<section class="screen screen--alt" id="obo-mne" aria-labelledby="h-about">
- <div class="wrap about2">
-  <div class="about2__photo"><img src="/assets/img/oleg-wald.webp" width="314" height="388" loading="lazy" alt="Олег Вальд, AI-креатор"></div>
-  <div class="about2__text">
-   <h2 id="h-about">Кто делает ролики</h2>
-   <p class="lead">Олег Вальд, AI-креатор. С 2023 года сделал больше 50 проектов: рекламу, ИИ-аватары, промо для сервисов и арт-серии.</p>
-   <h3 style="margin-top:28px">Как проходит работа</h3>
-   <ol class="steps2">
-    <li><b>Бриф</b><span>Вы пишете в Telegram о продукте и площадке</span></li>
-    <li><b>Расчёт</b><span>В течение дня присылаю стоимость и план</span></li>
-    <li><b>Производство</b><span>Сценарий, генерация сцен, монтаж и звук</span></li>
-    <li><b>Сдача</b><span>Правки и файлы в нужных форматах</span></li>
-   </ol>
-   <p class="tools">Работаю в Runway, VEO, Kling, Midjourney, Stable Diffusion, Nano Banana и HeyGen.</p>
-  </div>
- </div>
-</section>
-
-<section class="screen" id="faq" aria-labelledby="h-faq">
- <div class="wrap faq2">
-  <div class="faq2__list">
-   <h2 id="h-faq">Частые вопросы</h2>
-   <div class="faq">
+<section class="band" id="faq" aria-labelledby="h-faq" style="padding-top:0"><div class="wrap split" style="grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+ <div><h2 id="h-faq">Частые вопросы</h2>
+  <div class="faq">
     <details><summary>Как считается стоимость ИИ-видео?</summary><p>Базовая единица — сцена: одна генерация до 10 секунд готового видео. Чем больше сцен в проекте, тем ниже цена за штуку. Итог зависит от сложности сцен, количества правок и сроков, поэтому точную сумму называю после короткого брифа — обычно в течение дня.</p></details>
     <details><summary>Что нужно от меня, чтобы начать?</summary><p>Короткий бриф в Telegram: что за продукт, для какой площадки нужен ролик, какой формат и хронометраж, есть ли примеры, которые нравятся. Для ИИ-аватара дополнительно нужна короткая запись-исходник с хорошим светом и звуком.</p></details>
     <details><summary>Можно ли сделать ролик на другом языке моим голосом?</summary><p>Да. При локализации я перевожу текст, клонирую ваш голос и подгоняю движение губ под новую озвучку, поэтому ролик звучит вашим голосом на другом языке.</p></details>
     <details><summary>Это законно — дипфейк и цифровой двойник в рекламе?</summary><p>Я работаю только с лицами и голосами людей, которые дали на это письменное согласие. Помечать ролик как созданный с помощью ИИ — хорошая практика: так делают многие площадки, а в России нормы о маркировке ИИ-контента появятся с 1 марта 2027 года.</p></details>
     <details><summary>Чем ИИ-ролик лучше обычной съёмки?</summary><p>Не нужны студия, свет, актёры и съёмочные дни, а правки делаются точечной перегенерацией, а не пересъёмкой. Это удобно, когда роликов нужно много и быстро — например, для теста рекламных гипотез.</p></details>
-   </div>
   </div>
-  <div class="faq2__side">
-   <h3>Статьи в блоге</h3>
-   <ul class="side-list">
+ </div>
+ <div><h2>Статьи в блоге</h2>
+  <ul class="side-list">
     <li><a href="/prompty-dlya-video-struktura-i-primery.html">Как писать промпты для генерации видео в нейросетях: структура и готовые примеры</a><small>19 декабря 2026</small></li>
     <li><a href="/kontent-plan-dlya-socsetej-ii-video.html">Контент-план для соцсетей на ИИ-видео: шаблон и пример на месяц</a><small>8 декабря 2026</small></li>
     <li><a href="/ii-agenty-dlya-biznesa.html">ИИ-агенты для бизнеса: что это и какие задачи решают</a><small>30 ноября 2026</small></li>
     <li><a href="/ii-perevod-video.html">ИИ-перевод видео: как перевести ролик с сохранением голоса</a><small>30 ноября 2026</small></li>
-   </ul>
-  </div>
+    <li><a href="/kak-sozdat-ii-avatara.html">Как создать ИИ-аватара: пошаговый разбор</a><small>30 ноября 2026</small></li>
+  </ul>
  </div>
-</section>
+</div></section>
 
-<section class="screen screen--alt" aria-labelledby="h-final">
- <div class="wrap final">
-  <div>
-   <h2 id="h-final">Расчёт стоимости ролика <span class="accent">за один день</span></h2>
-   <p class="lead">Напишите в Telegram, что за продукт и для какой площадки нужен ролик. Пришлю цену, сроки и идеи.</p>
-   <a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
-  </div>
-  <footer class="site-footer" id="kontakty">
+<section class="final" aria-labelledby="h-final"><div class="wrap">
+ <div class="slot" data-slot="final"></div>
+ <div class="hero__text"><h2 id="h-final">Расчёт ролика в&nbsp;течение дня</h2>
+  <p class="lead">Напишите в Telegram, что за продукт и для какой площадки нужен ролик. Пришлю цену, сроки и идеи.</p>
+  <a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener">Обсудить ролик</a></div>
+</div></section>
+</main>
+<div class="site-footer--page"><div class="wrap"><footer class="site-footer" id="kontakty">
   <div class="footer-grid">
    <div>
-    <p><b style="color:var(--ink)">Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
+    <p><b>Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
    </div>
    <div>
     <h3>Связаться</h3>
@@ -413,10 +400,8 @@
    </div>
   </div>
   <div class="footer-bottom">© 2023–2026 Олег Вальд. * Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в России.</div>
-</footer>
- </div>
-</section>
-</main>
-<script src="/assets/js/site.js?v=5" defer></script>
+</footer></div></div>
+<script src="/assets/js/site.js?v=6" defer></script>
+<script type="module" src="/assets/js/scene.js?v=1"></script>
 </body>
 </html>

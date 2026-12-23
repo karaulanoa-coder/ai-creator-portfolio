@@ -1,4 +1,4 @@
-"""Главная страница в новой системе (taste-frontend-ru)."""
+"""Главная страница: 3D-монитор ведёт через секции (src/scene.js)."""
 import re
 
 
@@ -15,7 +15,6 @@ SVC_ROWS = [
  ("/kontent-zavod.html", "Контент-завод", "Регулярный выпуск и публикация роликов для ваших соцсетей на моём конвейере.", "по брифу"),
  ("/lokalizaciya-video.html", "Локализация видео", "Перевод ролика на другой язык вашим голосом, с подгонкой губ под новую речь.", "от 2 000 ₽"),
  ("/vnedrenie-ii-v-biznes.html", "Внедрение ИИ и боты", "ИИ-бот отвечает клиентам вашими материалами и собирает заявки, контент выходит по расписанию.", "от 30 000 ₽"),
- ("/ii-reklama.html", "Отдельные сцены", "Сцена до 10 секунд — от 500 ₽, пакет из 5 сцен — от 2 200 ₽, из 10 — от 4 000 ₽.", "от 500 ₽"),
 ]
 
 
@@ -26,7 +25,7 @@ def build(g):
 
     title = "ИИ-видео на заказ: реклама, аватары, боты | Олег Вальд"
     desc = ("Рекламные ролики, ИИ-аватары, видео для маркетплейсов и контент-завод на нейросетях без съёмок. "
-            "Ролик под ключ от 3 000 ₽. Более 100 проектов с 2023 года.")
+            "Ролик под ключ от 3 000 ₽. Больше 50 проектов с 2023 года.")
     offers = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n},
                "priceSpecification": {"@type": "PriceSpecification",
                                       "minPrice": p.replace("от ", "").replace(" ₽", "").replace(" ", ""),
@@ -46,137 +45,118 @@ def build(g):
               {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
                                                    "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]
 
-    cases = "\n".join(
-        f'   <li class="case glow"><span class="case__tag">{c["tag"]}</span><h3>{c["title"]}</h3><p>{c["text"]}</p>'
-        f'<a class="link" href="https://t.me/wald_video/{c["post"]}" target="_blank" rel="noopener">Смотреть в Telegram</a></li>'
-        for c in [CASES[2], CASES[1], CASES[3]])
-    svc = "\n".join(f'   <li class="glow"><h3><a href="{u}">{t}</a></h3><span class="svc__price">{p}</span><p>{d}</p></li>'
-                    for u, t, d, p in SVC_ROWS)
+    works, SCENE = g["works"], g["SCENE"]
+
+    def case(i, w):
+        on = i == 0
+        clips = "".join(f'<button type="button" data-clip="{c}" aria-pressed="false">{n}</button>' for c, n in w["clips"])
+        return (f'   <div class="c{" on" if on else ""}"><button class="hd" type="button" aria-expanded="{"true" if on else "false"}"><h3>{w["title"]}</h3><span>{w["tag"]}</span></button>'
+                f'<div><div><p>{w["text"]}</p><div class="ch" role="group" aria-label="Ролики на мониторе"{"" if len(w["clips"]) > 1 else " hidden"}>{clips}</div>'
+                f'<button class="full" type="button">Смотреть целиком со звуком</button></div></div></div>')
+    cases = "\n".join(case(i, w) for i, w in enumerate(works.WORKS))
+    svc = "\n".join(f'   <div class="r"><h3><a href="{u}">{t}</a></h3><b>{p}</b><p>{d}</p></div>' for u, t, d, p in SVC_ROWS)
     faq = "\n".join(f'    <details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
-    side = "\n".join(f'    <li><a href="{p["url"]}">{p["title"]}</a><small>{p["date"]}</small></li>' for p in POSTS[:4])
+    side = "\n".join(f'    <li><a href="{p["url"]}">{p["title"]}</a><small>{p["date"]}</small></li>' for p in POSTS[:5])
 
-    def fr(src, w=562, hh=999):
-        return f'<div class="frame"><img src="{src}" width="{w}" height="{hh}" alt="" loading="lazy"></div>'
-    strip_a = fr("/assets/img/work-vitamins-2.webp") + fr("/assets/img/strip-logo.webp") + fr("/assets/img/work-vitamins-hero.webp")
-    strip_b = fr("/assets/img/strip-logo.webp") + fr("/assets/img/work-vitamins-hero.webp") + fr("/assets/img/work-vitamins-2.webp")
-    h = head(title, desc, "/", schema=schema) + header()
-    h += f'''<section class="hero" aria-labelledby="h1">
- <canvas class="hero__bg" aria-hidden="true"></canvas>
- <div class="wrap grid">
-  <div class="hero__text">
-   <h1 id="h1">ИИ-видео и реклама <span class="accent">для бизнеса</span></h1>
-   <p class="lead">Делаю рекламные ролики, ИИ-аватары и видео для маркетплейсов без съёмочной группы. Сценарий, генерация и монтаж беру на себя.</p>
-   <p class="fact">Ролик до 30 секунд — от 3 000 ₽. Расчёт стоимости в течение дня.</p>
-   <div class="hero__cta">
-    <a class="btn btn--primary" href="{TG}" target="_blank" rel="noopener">{ICON["tg"]}{CTA}</a>
-    <a class="btn btn--ghost" href="#raboty">Смотреть работы</a>
-   </div>
-  </div>
-  <div class="hero__media">
-   <div class="film" aria-hidden="true"><div class="film__inner">
-    <div class="film__col">{strip_a}{strip_a}</div>
-    <div class="film__col">{strip_b}{strip_b}</div>
-   </div></div>
-   <div class="hero__main">
-    <div class="frame" data-tg-frame="70">
-     <img src="/assets/img/work-vitamins-hero.webp" width="562" height="999" alt="Кадр из ИИ-рекламы витаминов: сгенерированная героиня держит банку с продуктом" fetchpriority="high">
-     <button class="play" type="button">{ICON["play"]}Смотреть ролик</button>
-    </div>
-   </div>
-  </div>
+    h = head(title, desc, "/", schema=schema, body="home has3d") + header(scene=True)
+    h += f'''<section class="hero" aria-labelledby="h1"><div class="wrap">
+ <div class="slot" data-slot="hero" data-clips="e1,s1,bmw,bot"></div>
+ <div class="hero__text">
+  <h1 id="h1">ИИ-видео и&nbsp;реклама для&nbsp;бизнеса</h1>
+  <p class="lead">Рекламные ролики, ИИ-аватары и видео для маркетплейсов без съёмочной группы. Сценарий, генерация и монтаж беру на себя.</p>
+  <div class="hero__cta"><a class="btn btn--primary" href="{TG}" target="_blank" rel="noopener">{CTA}</a><a class="btn" href="#raboty">Смотреть работы</a></div>
+  <p class="fact">Ролик до 30 секунд — от 3 000 ₽. Расчёт в течение дня.</p>
  </div>
- <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>Остановить анимацию</button>
-</section>
+</div></section>
 
-<section class="screen" id="raboty" aria-labelledby="h-works">
- <div class="wrap works2">
-  <div class="works2__head"><h2 id="h-works">Работы. <span class="soft">Часть проектов под NDA, их показываю лично.</span></h2></div>
-  <div class="works2__media">
-   <div class="frame"><img src="/assets/img/work-vitamins-2.webp" width="562" height="999" loading="lazy" alt="Кадр из ИИ-рекламы витаминов: героиня показывает продукт, внизу субтитры"></div>
-  </div>
-  <ul class="works2__list">
+<section id="sloi" aria-labelledby="h-layers"><div class="pin"><div class="wrap">
+ <div class="slot" data-slot="layers"></div>
+ <h2 class="sec-h" id="h-layers">Ролик по слоям</h2>
+ <p class="in">Всё, что обычно делает съёмочная группа, собираю один. Вот из чего складывается готовое видео.</p>
+ <ol class="st">
+  <li><h3>Сценарий</h3><p>Короткий текст с хуком, разбитый на сцены до 10 секунд</p></li>
+  <li><h3>Генерация</h3><p>Кадры и движение в Runway, VEO, Kling, HeyGen</p></li>
+  <li><h3>Монтаж</h3><p>Сборка сцен, ритм, вертикальный формат</p></li>
+  <li><h3>Субтитры и звук</h3><p>Озвучка, музыка и текст в кадре</p></li>
+ </ol>
+</div></div></section>
+
+<section id="raboty" aria-labelledby="h-works"><div class="pin"><div class="wrap">
+ <div class="slot" data-slot="works"></div>
+ <div class="wl"><h2 class="sec-h" id="h-works">Работы</h2><p>Часть проектов под NDA, их показываю лично. Остальное — в <a href="/portfolio.html">портфолио</a>.</p>
+  <div class="cs">
 {cases}
-  </ul>
- </div>
-</section>
-
-<section class="screen screen--alt p2" id="uslugi" aria-labelledby="h-svc">
- <div class="wrap">
-  <h2 id="h-svc">Услуги и цены</h2>
-  <ul class="svc">
-{svc}
-  </ul>
-  <p class="svc-note">Цена считается по сценам до 10 секунд. Итог зависит от сложности, числа правок и сроков, точную сумму называю после брифа.</p>
- </div>
-</section>
-
-<section class="screen p2" id="zavod" aria-labelledby="h-zavod">
- <div class="wrap">
-  <h2 id="h-zavod">Контент-завод для ваших соцсетей</h2>
-  <p class="lead">Подключаю ваш проект к своему конвейеру генерации. Вы согласуете темы, а ролики выходят на ваших площадках по графику.</p>
-  <ol class="flow">
-   <li><b>Темы</b><span>Рубрики и форматы под вашу аудиторию</span></li>
-   <li><b>Сценарии</b><span>Короткий текст с хуком на каждый ролик</span></li>
-   <li><b>Генерация</b><span>Серия в одном стиле: персонаж, аватар или сюжеты</span></li>
-   <li><b>Монтаж</b><span>Субтитры, музыка, вертикальный формат</span></li>
-   <li><b>Публикация</b><span>Выход роликов по согласованному графику</span></li>
-  </ol>
-  <p class="platforms">Площадки:
-   <span>{si_icon("tiktok", "000000")}TikTok</span>
-   <span>{si_icon("instagram", "FF0069")}Instagram*</span>
-   <span>{si_icon("youtube", "FF0000")}YouTube Shorts</span>
-   <span>{si_icon("vk", "0077FF")}VK Клипы</span>
-   <span>{si_icon("telegram", "26A5E4")}Telegram</span>
-  </p>
-  <a class="btn btn--ghost" href="/kontent-zavod.html">Как устроен контент-завод</a>
- </div>
-</section>
-
-<section class="screen screen--alt" id="obo-mne" aria-labelledby="h-about">
- <div class="wrap about2">
-  <div class="about2__photo"><img src="/assets/img/oleg-wald.webp" width="314" height="388" loading="lazy" alt="Олег Вальд, AI-креатор"></div>
-  <div class="about2__text">
-   <h2 id="h-about">Кто делает ролики</h2>
-   <p class="lead">Олег Вальд, AI-креатор. С 2023 года сделал больше 50 проектов: рекламу, ИИ-аватары, промо для сервисов и арт-серии.</p>
-   <h3 style="margin-top:28px">Как проходит работа</h3>
-   <ol class="steps2">
-    <li><b>Бриф</b><span>Вы пишете в Telegram о продукте и площадке</span></li>
-    <li><b>Расчёт</b><span>В течение дня присылаю стоимость и план</span></li>
-    <li><b>Производство</b><span>Сценарий, генерация сцен, монтаж и звук</span></li>
-    <li><b>Сдача</b><span>Правки и файлы в нужных форматах</span></li>
-   </ol>
-   <p class="tools">Работаю в Runway, VEO, Kling, Midjourney, Stable Diffusion, Nano Banana и HeyGen.</p>
   </div>
  </div>
-</section>
+</div></div></section>
 
-<section class="screen" id="faq" aria-labelledby="h-faq">
- <div class="wrap faq2">
-  <div class="faq2__list">
-   <h2 id="h-faq">Частые вопросы</h2>
-   <div class="faq">
-{faq}
-   </div>
-  </div>
-  <div class="faq2__side">
-   <h3>Статьи в блоге</h3>
-   <ul class="side-list">
-{side}
-   </ul>
-  </div>
- </div>
-</section>
-
-<section class="screen screen--alt" aria-labelledby="h-final">
- <div class="wrap final">
+<section id="uslugi" aria-labelledby="h-svc"><div class="wrap">
+ <h2 class="sec-h" id="h-svc">Услуги и цены</h2>
+ <div class="prices">
   <div>
-   <h2 id="h-final">Расчёт стоимости ролика <span class="accent">за один день</span></h2>
-   <p class="lead">Напишите в Telegram, что за продукт и для какой площадки нужен ролик. Пришлю цену, сроки и идеи.</p>
-   <a class="btn btn--primary" href="{TG}" target="_blank" rel="noopener">{ICON["tg"]}{CTA}</a>
+{svc}
   </div>
-  {footer_inner()}
+  <div class="pult"><div class="slot" data-slot="console"></div>
+   <fieldset><legend>Пакет отдельных сцен</legend><div class="pk"><label><input type="radio" name="pk" id="pk1" value="0">1 сцена</label><label><input type="radio" name="pk" id="pk5" value="1" checked>5 сцен</label><label><input type="radio" name="pk" id="pk10" value="2">10 сцен</label></div></fieldset>
+   <p class="sum" aria-live="polite" id="sum">Пять сцен до 10 секунд — от 2 200 ₽, это 440 ₽ за сцену.</p>
+   <p class="sum">Итог зависит от сложности, числа правок и сроков. Точную сумму называю после брифа.</p>
+  </div>
  </div>
-</section>
-</main>
-''' + PAGE_END
-    write("index.html", h)
+</div></section>
+
+<section class="band band--sage" id="zavod" aria-labelledby="h-zavod"><div class="wrap">
+ <h2 class="sec-h" id="h-zavod" style="max-width:12em">Контент-завод для ваших соцсетей</h2>
+ <p class="lead" style="margin:24px 0 0">Подключаю ваш проект к своему конвейеру генерации. Вы согласуете темы, а ролики выходят на ваших площадках по графику.</p>
+ <ol class="flow">
+  <li><b>Темы</b><span>Рубрики и форматы под вашу аудиторию</span></li>
+  <li><b>Сценарии</b><span>Короткий текст с хуком на каждый ролик</span></li>
+  <li><b>Генерация</b><span>Серия в одном стиле: персонаж, аватар или сюжеты</span></li>
+  <li><b>Монтаж</b><span>Субтитры, музыка, вертикальный формат</span></li>
+  <li><b>Публикация</b><span>Выход роликов по согласованному графику</span></li>
+ </ol>
+ <p class="platforms">Площадки:
+  <span>{si_icon("tiktok", "000000")}TikTok</span>
+  <span>{si_icon("instagram", "FF0069")}Instagram*</span>
+  <span>{si_icon("youtube", "FF0000")}YouTube Shorts</span>
+  <span>{si_icon("vk", "0077FF")}VK Клипы</span>
+  <span>{si_icon("telegram", "26A5E4")}Telegram</span>
+ </p>
+ <a class="btn" href="/kontent-zavod.html">Как устроен контент-завод</a>
+</div></section>
+
+<section class="band" id="obo-mne" aria-labelledby="h-about"><div class="wrap split">
+ <div class="photo"><img src="/assets/img/oleg-wald.webp" width="314" height="388" loading="lazy" alt="Олег Вальд, AI-креатор"></div>
+ <div>
+  <h2 class="sec-h" id="h-about">Кто делает ролики</h2>
+  <p class="lead" style="margin:24px 0 0">Олег Вальд, AI-креатор. С 2023 года сделал больше 50 проектов: рекламу, ИИ-аватары, промо для сервисов и арт-серии.</p>
+  <ol class="steps" style="margin-top:56px">
+   <li><b>Бриф</b><span>Вы пишете в Telegram о продукте и площадке</span></li>
+   <li><b>Расчёт</b><span>В течение дня присылаю стоимость и план</span></li>
+   <li><b>Производство</b><span>Сценарий, генерация сцен, монтаж и звук</span></li>
+   <li><b>Сдача</b><span>Правки и файлы в нужных форматах</span></li>
+  </ol>
+  <p class="note">Работаю в Runway, VEO, Kling, Midjourney, Stable Diffusion, Nano Banana и HeyGen.</p>
+ </div>
+</div></section>
+
+<section class="band" id="faq" aria-labelledby="h-faq" style="padding-top:0"><div class="wrap split" style="grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+ <div><h2 id="h-faq">Частые вопросы</h2>
+  <div class="faq">
+{faq}
+  </div>
+ </div>
+ <div><h2>Статьи в блоге</h2>
+  <ul class="side-list">
+{side}
+  </ul>
+ </div>
+</div></section>
+
+<section class="final" aria-labelledby="h-final"><div class="wrap">
+ <div class="slot" data-slot="final"></div>
+ <div class="hero__text"><h2 id="h-final">Расчёт ролика в&nbsp;течение дня</h2>
+  <p class="lead">Напишите в Telegram, что за продукт и для какой площадки нужен ролик. Пришлю цену, сроки и идеи.</p>
+  <a class="btn btn--primary" href="{TG}" target="_blank" rel="noopener">{CTA}</a></div>
+</div></section>
+'''
+    write("index.html", h + g["FOOTER"].replace("</body>", SCENE + "</body>"))
