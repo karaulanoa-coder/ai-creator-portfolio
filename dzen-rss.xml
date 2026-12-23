@@ -5,6 +5,32 @@
   <link>https://wald-ai.ru/news.html</link>
   <language>ru</language>
   <item>
+   <title>На платформе OpenArt заработала проверка ИИ-видео на риски авторских прав и сходства</title>
+   <link>https://wald-ai.ru/news/openart-dobavila-proverku-prav-dlya-ii-video.html</link>
+   <guid>https://wald-ai.ru/news/openart-dobavila-proverku-prav-dlya-ii-video.html</guid>
+   <pubDate>Wed, 23 Dec 2026 10:00:00 +0300</pubDate>
+   <media:rating scheme="urn:simple">nonadult</media:rating>
+   <category>format-article</category>
+   <category>index</category>
+   <category>comment-all</category>
+   <description>Платформа OpenArt AI вместе с CopySight AI внедрила инструмент IP Safety Check для сгенерированных видео. Он ищет совпадения с защищёнными объектами и внешностью людей до выхода ролика.</description>
+   <enclosure url="https://wald-ai.ru/assets/img/news/openart-dobavila-proverku-prav-dlya-ii-video.jpg" type="image/jpeg"/>
+   <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/openart-dobavila-proverku-prav-dlya-ii-video.jpg"><figcaption>Инструмент анализирует кадры сгенерированного ролика и отмечает потенциальные совпадения до публикации</figcaption></figure><p>22 декабря 2026 года платформа OpenArt AI из Сан-Франциско представила инструмент IP Safety Check для проверки сгенерированных видео на риски нарушения авторских прав и сходства с реальными людьми или товарами. Решение создано совместно с компанией CopySight AI на базе технологии CopyScore и расширяет аналогичную проверку, которую OpenArt ранее добавила для статичных изображений.</p><h2>Как работает проверка и правка роликов</h2><p>Инструмент использует несколько моделей распознавания и анализирует выбранные кадры видео. По итогам проверки пользователь получает статус Detected или Undetected, а также сведения о возможных совпадениях, степени сходства и конкретных моментах в ролике, если такие данные доступны.</p><p>Если система находит спорный фрагмент, его можно исправить прямо в интерфейсе OpenArt Director, описав нужные изменения обычным текстом, не переделывая остальные элементы сцены. Сооснователь и глава OpenArt Коко Мао привела пример проекта, где обычный на вид сгенерированный персонаж оказался поразительно похож на известного актёра, хотя сами авторы этого не заметили. Сооснователь CopySight AI Артём Петров отметил: «Авторам не должна требоваться команда юристов, чтобы понять, не напоминает ли их работа чужую интеллектуальную собственность».</p><p>В OpenArt отдельно предупреждают, что сигналы IP Safety Check носят информационный характер, не заменяют юридическую консультацию и не дают официальной гарантии отсутствия рисков даже при статусе Undetected.</p><figure><img src="https://wald-ai.ru/assets/img/news/openart-dobavila-proverku-prav-dlya-ii-video-2.jpg"><figcaption>Технология CopyScore помогает авторам вовремя заметить риски сходства с брендами или людьми без привлечения юристов</figcaption></figure><h2>Что это значит на практике</h2><p>При запуске <a href="https://wald-ai.ru/ii-reklama.html">ИИ-рекламы</a> и массового производства <a href="https://wald-ai.ru/ugc-video.html">UGC-видео</a> случайное сходство с известным брендом или лицом актёра может сорвать размещение. Встроенная проверка прямо в редакторе позволяет отловить такие совпадения до отправки ролика в промо и быстро пересобрать проблемный кадр.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/openart-dobavila-proverku-prav-dlya-ii-video.html">wald-ai.ru</a></p>]]></content:encoded>
+  </item>
+  <item>
+   <title>Вышла быстрая мультимодальная модель Kimi K3.2 Flash с поддержкой видео и контекстом 1 млн токенов</title>
+   <link>https://wald-ai.ru/news/moonshot-ai-vypustila-kimi-k3-2-flash.html</link>
+   <guid>https://wald-ai.ru/news/moonshot-ai-vypustila-kimi-k3-2-flash.html</guid>
+   <pubDate>Wed, 23 Dec 2026 10:00:00 +0300</pubDate>
+   <media:rating scheme="urn:simple">nonadult</media:rating>
+   <category>format-article</category>
+   <category>index</category>
+   <category>comment-all</category>
+   <description>Компания Moonshot AI запустила свою первую модель линейки Flash для повседневных задач бизнеса и разработки. Kimi K3.2 Flash понимает фото и видео, а в ближайшие недели откроет API и веса.</description>
+   <enclosure url="https://wald-ai.ru/assets/img/news/moonshot-ai-vypustila-kimi-k3-2-flash.jpg" type="image/jpeg"/>
+   <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/moonshot-ai-vypustila-kimi-k3-2-flash.jpg"><figcaption>Kimi K3.2 Flash обрабатывает до 1 млн токенов контекста и нативно принимает изображения и видео</figcaption></figure><p>22 декабря 2026 года компания Moonshot AI представила Kimi K3.2 Flash — свою первую компактную модель линейки Flash, рассчитанную на высокую скорость и низкую стоимость работы. Новинка получила контекстное окно в 1 млн токенов и нативную поддержку изображений и видео.</p><p>Модель уже разворачивается в Kimi.ai, мобильных приложениях Kimi для iOS, Android и HarmonyOS, десктопном приложении Kimi Work (Windows и macOS) и среде Kimi Code — на полный запуск для всех пользователей отводится до 12 часов. В ближайшие недели компания обещает открыть доступ через Kimi API и опубликовать открытые веса модели.</p><h2>Тарифы API и сценарии для бизнеса</h2><ul><li><strong>Стоимость в API:</strong> 0,30 доллара за миллион входных токенов, 1,20 доллара за миллион выходных и 0,006 доллара за миллион кэшированных входных токенов (на 98% дешевле обычного ввода).</li><li><strong>Агенты и браузер:</strong> модель рассчитана на потоковую обработку документов, извлечение данных, автоматизацию повторяющихся действий в браузере для финансов, юристов и продаж, а также работу параллельным исполнителем в связке со старшей Kimi K3.1 Pro.</li><li><strong>Работа с видео:</strong> благодаря пониманию видеопотока K3.2 Flash подходит для разбора исходников, раскадровки и задач моушн-графики — маркетинговая команда Moonshot уже тестирует её для частичной автоматизации обучающих роликов.</li></ul><p>Разработчики открыто указали и ограничения: модель склонна давать слишком подробные ответы, в режиме Max может тратить лишние шаги на рассуждения (для рутины рекомендуют Low или High), а при работе с файлами иногда выходит за рамки задачи, поэтому важно задавать чёткие границы.</p><figure><img src="https://wald-ai.ru/assets/img/news/moonshot-ai-vypustila-kimi-k3-2-flash-2.jpg"><figcaption>Модель рассчитана на массовый запуск параллельных субагентов и автоматизацию рутинных действий в браузере</figcaption></figure><h2>Что это значит на практике</h2><p>Дешёвая модель с окном в миллион токенов и пониманием видео упрощает <a href="https://wald-ai.ru/vnedrenie-ii-v-biznes.html">внедрение ИИ в бизнес</a> в сценариях, где важна низкая цена каждого запроса — от разбора клиентских документов до браузерных агентов. А в связке с более мощной моделью-координатором она подходит для массовой обработки исходников и ускорения <a href="https://wald-ai.ru/kontent-zavod.html">контент-завода</a>.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/moonshot-ai-vypustila-kimi-k3-2-flash.html">wald-ai.ru</a></p>]]></content:encoded>
+  </item>
+  <item>
    <title>Видеомодель TBC mischief 2 ускорила рендер в 14 раз и снизила цену клипа до 10 центов</title>
    <link>https://wald-ai.ru/news/tbc-mischief-2-uskoryaet-ii-video-v-14-raz.html</link>
    <guid>https://wald-ai.ru/news/tbc-mischief-2-uskoryaet-ii-video-v-14-raz.html</guid>
@@ -107,72 +133,6 @@
    <description>Mistral AI совместно с NVIDIA открыла доступ к предварительным версиям Mistral 5 Nano и Flash. Модели рассчитаны на агентские задачи, код и документы при цене API от $0,105 за миллион входных токенов.</description>
    <enclosure url="https://wald-ai.ru/assets/img/news/mistral-5-nano-i-flash-otkrytye-modeli.jpg" type="image/jpeg"/>
    <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/mistral-5-nano-i-flash-otkrytye-modeli.jpg"><figcaption>Mistral 5 Nano на 95 млрд параметров запускается на одном графическом ускорителе NVIDIA Hopper.</figcaption></figure><p>17 декабря Mistral AI открыла предварительный доступ к семейству моделей с открытыми весами Mistral 5 — компактной <strong>Mistral 5 Nano</strong> и более мощной <strong>Mistral 5 Flash</strong>. Обе модели прошли предобучение совместно с NVIDIA в рамках Nemotron Coalition на платформе DSX AI Factory, а дообучением занималась команда Mistral.</p><h2>Скорость, размеры и цены</h2><p>Mistral 5 Nano насчитывает 95 млрд параметров (7 млрд активных) и запускается на одном графическом ускорителе NVIDIA Hopper. В API миллион входных токенов стоит $0,105 ($0,0125 при кэшировании), а миллион выходных — $0,30. Старшая Mistral 5 Flash имеет 422 млрд параметров (24 млрд активных), набрала 40,4 балла в индексе Artificial Analysis Intelligence Index и стоит $0,21 за миллион входных токенов и $0,60 за миллион выходных.</p><p>Веса обеих моделей выложены на Hugging Face по лицензии Mistral Ecosystem Open-Weight 5 (модифицированная MIT — бесплатна для большинства компаний, кроме крупных корпораций и коммерческих хостеров моделей). Также модели доступны в API Mistral, на OpenRouter и в Mistral Vibe.</p><figure><img src="https://wald-ai.ru/assets/img/news/mistral-5-nano-i-flash-otkrytye-modeli-2.jpg"><figcaption>Открытые веса по лицензии Mistral Ecosystem Open-Weight 5 позволяют компаниям разворачивать модели в собственном контуре без отправки данных во внешние облака.</figcaption></figure><h2>Где модели показали лучший результат</h2><ul><li><strong>Код и агенты:</strong> на внутреннем тесте из 200 реальных задач разработки Flash решила 77% против 60% у Mistral Large 4, а Nano обошла Large 4 при скорости работы более чем в 15 раз выше.</li><li><strong>Офисные документы и таблицы:</strong> обе модели уверенно собирают и правят сложные финансовые таблицы и анализируют длинные PDF.</li><li><strong>Фронтенд и инженерия:</strong> модели собирают веб-интерфейсы и 3D-сцены, а также работают с CAD-моделями и задачами проектирования чипов.</li></ul><h2>Что это значит на практике</h2><p>Если клиентские базы и финансовые документы нельзя отправлять во внешние облака, сильную и быструю модель теперь можно поставить на свой сервер. Низкая цена токенов и работа на одном ускорителе удешевляют <a href="https://wald-ai.ru/vnedrenie-ii-v-biznes.html">внедрение ИИ в бизнес</a> для автоматизации отчётов, внутренних ассистентов и обработки заявок.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/mistral-5-nano-i-flash-otkrytye-modeli.html">wald-ai.ru</a></p>]]></content:encoded>
-  </item>
-  <item>
-   <title>Salesforce обновила Marketing Cloud агентами для кампаний, продаж и ИИ-поиска</title>
-   <link>https://wald-ai.ru/news/salesforce-ii-agenty-v-marketing-cloud.html</link>
-   <guid>https://wald-ai.ru/news/salesforce-ii-agenty-v-marketing-cloud.html</guid>
-   <pubDate>Fri, 18 Dec 2026 10:00:00 +0300</pubDate>
-   <media:rating scheme="urn:simple">nonadult</media:rating>
-   <category>format-article</category>
-   <category>index</category>
-   <category>comment-all</category>
-   <description>Salesforce представила обновлённый Marketing Cloud с готовыми ИИ-агентами для ведения кампаний и квалификации лидов, а также инструментами мониторинга бренда в ответах нейросетей и проведения ИИ-интервью.</description>
-   <enclosure url="https://wald-ai.ru/assets/img/news/salesforce-ii-agenty-v-marketing-cloud.jpg" type="image/jpeg"/>
-   <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/salesforce-ii-agenty-v-marketing-cloud.jpg"><figcaption>По данным Salesforce, в Кибернеделю 2026 каждый пятый покупатель начинал выбор товара с помощью ИИ.</figcaption></figure><p>16 декабря Salesforce представила обновлённый портфель Marketing Cloud с готовыми маркетинговыми ИИ-агентами и инструментами для работы с ИИ-поиском. По данным компании, в Кибернеделю 2026 каждый пятый покупатель начинал выбор товара с ИИ, реферальный ИИ-трафик на сайты брендов вырос на 93%, а его конверсия оказалась в 2,2 раза выше, чем у органического поиска.</p>
-
-<h2>Видимость в ИИ-ответах и быстрые исследования</h2>
-
-<p>В платформу вошёл сервис Palmata, который показывает, как нейросети описывают и рекомендуют бренд. Команда маркетинга самой Salesforce проанализировала с его помощью более 23 000 покупательских запросов и за 30 дней улучшила позитивное упоминание бренда в ИИ-ответах на 17%.</p>
-
-<p>Для изучения аудитории добавлен инструмент Listen Labs: ИИ-агенты проводят глубинные интервью с клиентами. Сеть Sweetgreen с его помощью проводит в пять раз больше исследований, а тратит на них втрое меньше, а функция Listen Twins позволяет тестировать идеи на цифровых двойниках аудитории.</p>
-
-<figure><img src="https://wald-ai.ru/assets/img/news/salesforce-ii-agenty-v-marketing-cloud-2.jpg"><figcaption>Реферальный трафик из ИИ-сервисов конвертировался в 2,2 раза лучше органического поиска, а сервис Palmata помогает отслеживать упоминания бренда в ответах нейросетей.</figcaption></figure><h2>Агенты для лидов, ритейла и кампаний</h2>
-
-<ul>
-<li><strong>Piper for Marketing:</strong> общается с посетителями сайта в чате, голосом и по видео и бронирует встречи с продавцами; в NextGen Healthcare агент принёс $18,9 млн роста воронки.</li>
-<li><strong>Campaign Agent:</strong> собирает и адаптирует кампании под заданную цель и бюджет в Marketing Cloud Next.</li>
-<li><strong>Carter и Agentic Commerce Search:</strong> у ритейлера Hibbett агент закрывает 90% пути покупателя, а у SharkNinja ИИ-поиск поднял релевантность выдачи на 33%.</li>
-</ul>
-
-<p>Платформа также получила поддержку Model Context Protocol (MCP) и 15 маркетинговых навыков в бета-версии плагина Salesforce для ChatGPT.</p>
-
-<h2>Что это значит на практике</h2>
-
-<p>Покупатели всё чаще выбирают товар прямо в разговоре с нейросетью. Значит, бизнесу мало хорошего SEO: важно и то, что ИИ рассказывает о бренде. А <a href="https://wald-ai.ru/vnedrenie-ii-v-biznes.html">внедрение ИИ в бизнес</a> уже не сводится к генерации текстов: агенты сами опрашивают клиентов, разбирают заявки и подправляют кампании.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/salesforce-ii-agenty-v-marketing-cloud.html">wald-ai.ru</a></p>]]></content:encoded>
-  </item>
-  <item>
-   <title>Physical Intelligence выпустила π1: роботы научились доводить до конца долгие дела</title>
-   <link>https://wald-ai.ru/news/physical-intelligence-pi1-robot-7-minut.html</link>
-   <guid>https://wald-ai.ru/news/physical-intelligence-pi1-robot-7-minut.html</guid>
-   <pubDate>Fri, 18 Dec 2026 10:00:00 +0300</pubDate>
-   <media:rating scheme="urn:simple">nonadult</media:rating>
-   <category>format-article</category>
-   <category>index</category>
-   <category>comment-all</category>
-   <description>Новая модель π1 от Physical Intelligence справляется с задачами, которые занимают почти 7 минут, — примерно в десять раз длиннее, чем у прошлой версии.</description>
-   <enclosure url="https://wald-ai.ru/assets/img/news/physical-intelligence-pi1-robot-7-minut.jpg" type="image/jpeg"/>
-   <content:encoded><![CDATA[<figure><img src="https://wald-ai.ru/assets/img/news/physical-intelligence-pi1-robot-7-minut.jpg"><figcaption>π1 удерживает задачу почти 7 минут — в десять раз дольше прошлой версии.</figcaption></figure><p>16 декабря стартап Physical Intelligence представил π1 — модель общего назначения для управления роботами. Главная цифра: робот с π1 удерживает задачу длиной почти 7 минут. У прошлой версии π0.7, вышедшей восемь месяцев назад, было 39 секунд.</p>
-
-<p>Компания считает так: берётся время, за которое задачу выполняет оператор, управляющий роботом вручную, и ищется длина задачи, на которой модель доходит в среднем до половины работы. По этой мерке π1 справляется с делами, требующими примерно в десять раз больше человеческого труда, чем π0.7.</p>
-
-<h2>Что изменилось внутри</h2>
-
-<p>Серия π0 строилась на готовой модели «зрение + язык», которую дообучали управлять роботом. В π1 движения робота стали полноправной частью обучения с самого начала — наравне с картинками, видео и текстом.</p>
-
-<p>Модель состоит из трёх частей. Основа на 8 млрд параметров понимает, что происходит вокруг. Второй блок генерирует действия и кадры видео. Третий оценивает, как идёт работа, и помогает модели учиться на опыте.</p>
-
-<figure><img src="https://wald-ai.ru/assets/img/news/physical-intelligence-pi1-robot-7-minut-2.jpg"><figcaption>Основа понимает сцену, второй блок генерирует действия, третий оценивает ход работы.</figcaption></figure><h2>Что умеет робот</h2>
-
-<p>В демонстрациях роботы собирают жгут проводов, разбирают пакеты с продуктами, готовят блюдо, раскладывают бельё, упаковывают посылки, наводят порядок на школьной парте и настраивают помол для эспрессо. Домашние задачи длятся до 30 минут.</p>
-
-<p>Испытания заняли 600 часов и больше 10 000 попыток в незнакомой обстановке. На роботах Dexmate и FANUC, которых не было в обучении, π1 выполнила больше 90% работы. На общих тестах для моделей «зрение + язык» π1 пока уступает Gemini 4 Carbon — 71,2 балла против 82,1.</p>
-
-<p>Сами разработчики называют π1 ранней демонстрацией. Доступ есть у партнёров через API, остальные могут записаться в лист ожидания бета-версии.</p>
-
-<h2>Что это значит на практике</h2>
-
-<p>Роботы постепенно уходят от коротких трюков к работе, которую можно поручить целиком: собрать заказ, разобрать поставку, навести порядок. Для бизнеса это следующий шаг после программных помощников: те же принципы, что у <a href="https://wald-ai.ru/ii-agenty-dlya-biznesa.html">ИИ-агентов для бизнеса</a>, переходят в физический мир. С чего начать автоматизацию, рассказываем в разделе о <a href="https://wald-ai.ru/vnedrenie-ii-v-biznes.html">внедрении ИИ в бизнес</a>.</p><p>Оригинал новости: <a href="https://wald-ai.ru/news/physical-intelligence-pi1-robot-7-minut.html">wald-ai.ru</a></p>]]></content:encoded>
   </item>
 </channel>
 </rss>
