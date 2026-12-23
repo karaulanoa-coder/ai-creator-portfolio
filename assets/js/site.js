@@ -16,6 +16,15 @@
   };
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-video]'); if(b) window.openVideo(b.dataset.video,b.dataset.title);});
 })();
+// Клавиши шапки и кнопки наклоняются к курсору
+(function(){
+  if(!window.matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) return;
+  document.querySelectorAll('.nav a,.btn').forEach(function(k){
+    k.addEventListener('pointermove',function(e){var r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,s=k.style;
+      s.setProperty('--ry',((x-.5)*16).toFixed(1)+'deg');s.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');s.setProperty('--gx',(x*100).toFixed(0)+'%');s.setProperty('--gy',(y*100).toFixed(0)+'%');});
+    k.addEventListener('pointerleave',function(){k.style.setProperty('--rx','0deg');k.style.setProperty('--ry','0deg');});
+  });
+})();
 // Цели Яндекс Метрики: клики по контактам и соцсетям
 (function(){
   var goals = [['t.me/olegwald','tg_order'],['t.me/wald_video','tg_channel'],['instagram.com','instagram'],['tiktok.com','tiktok']];

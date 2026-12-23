@@ -67,7 +67,7 @@ def head(title, desc, path, og_type="website", image="/assets/img/og-cover.jpg",
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f1ef">
 <link rel="preload" href="/assets/fonts/alumni-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=5">{ld}
+<link rel="stylesheet" href="/assets/css/site.css?v=6">{ld}
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){{
@@ -89,7 +89,7 @@ def head(title, desc, path, og_type="website", image="/assets/img/og-cover.jpg",
 
 PAUSE = '<button class="pause" id="pause" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i1" d="M6 4v12M14 4v12"/><path class="i2" d="M6 4l10 6-10 6z"/></svg></button>'
 STAGE = '<canvas id="stage" aria-hidden="true"></canvas>\n'
-SCENE = '<script type="module" src="/assets/js/scene.js?v=1"></script>\n'
+SCENE = '<script type="module" src="/assets/js/scene.js?v=2"></script>\n'
 
 
 def header(active="", scene=False):
@@ -156,7 +156,7 @@ def footer_inner():
 </footer>'''
 
 
-PAGE_END = '''<script src="/assets/js/site.js?v=6" defer></script>
+PAGE_END = '''<script src="/assets/js/site.js?v=7" defer></script>
 </body>
 </html>
 '''
@@ -222,6 +222,15 @@ SCRIPT_JS = '''// Окно с полной версией ролика: openVide
     if(typeof ym==='function') ym(114471578,'reachGoal','video_open');
   };
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-video]'); if(b) window.openVideo(b.dataset.video,b.dataset.title);});
+})();
+// Клавиши шапки и кнопки наклоняются к курсору
+(function(){
+  if(!window.matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) return;
+  document.querySelectorAll('.nav a,.btn').forEach(function(k){
+    k.addEventListener('pointermove',function(e){var r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,s=k.style;
+      s.setProperty('--ry',((x-.5)*16).toFixed(1)+'deg');s.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');s.setProperty('--gx',(x*100).toFixed(0)+'%');s.setProperty('--gy',(y*100).toFixed(0)+'%');});
+    k.addEventListener('pointerleave',function(){k.style.setProperty('--rx','0deg');k.style.setProperty('--ry','0deg');});
+  });
 })();
 // Цели Яндекс Метрики: клики по контактам и соцсетям
 (function(){
