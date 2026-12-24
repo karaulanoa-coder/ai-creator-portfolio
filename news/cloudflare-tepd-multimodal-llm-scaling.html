@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare ускорила мультимодальные LLM вдвое через TEPD</title>
+<meta name="description" content="Cloudflare разделила токенизацию и кодирование изображений в архитектуре TEPD: задержка мультимодальных LLM упала на 51,9%, а пропускная способность выросла.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://wald-ai.ru/news/cloudflare-tepd-multimodal-llm-scaling.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Олег Вальд — AI-креатор">
+<meta property="og:title" content="Cloudflare ускорила мультимодальные LLM вдвое через TEPD">
+<meta property="og:description" content="Cloudflare разделила токенизацию и кодирование изображений в архитектуре TEPD: задержка мультимодальных LLM упала на 51,9%, а пропускная способность выросла.">
+<meta property="og:url" content="https://wald-ai.ru/news/cloudflare-tepd-multimodal-llm-scaling.html">
+<meta property="og:image" content="https://wald-ai.ru/assets/img/news/cloudflare-tepd-multimodal-llm-scaling.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wald-ai.ru/assets/img/news/cloudflare-tepd-multimodal-llm-scaling.webp">
+<link rel="alternate" type="application/rss+xml" title="Новости ИИ — wald-ai.ru" href="https://wald-ai.ru/news-rss.xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Четыре модульные камеры из дымчатого стекла, соединённые бирюзовыми оптическими каналами в горизонтальный конвейер">
+<meta property="article:published_time" content="2026-12-24T10:00:00+03:00">
+<meta property="article:section" content="Новости ИИ">
+<meta property="article:author" content="Олег Вальд">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f3f1ef">
+<link rel="preload" href="/assets/fonts/alumni-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=6">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://wald-ai.ru/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Новости",
+     "item": "https://wald-ai.ru/news.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cloudflare представила архитектуру TEPD, вдвое ускорившую мультимодальные ИИ-модели",
+     "item": "https://wald-ai.ru/news/cloudflare-tepd-multimodal-llm-scaling.html"
+    }
+   ]
+  },
+  {
+   "@type": "NewsArticle",
+   "headline": "Cloudflare представила архитектуру TEPD, вдвое ускорившую мультимодальные ИИ-модели",
+   "description": "Cloudflare разделила токенизацию и кодирование изображений в архитектуре TEPD: задержка мультимодальных LLM упала на 51,9%, а пропускная способность выросла.",
+   "image": [
+    {
+     "@type": "ImageObject",
+     "url": "https://wald-ai.ru/assets/img/news/cloudflare-tepd-multimodal-llm-scaling.webp",
+     "width": 1200,
+     "height": 675,
+     "caption": "Разделение токенизации, кодирования изображений, prefill и decode позволяет масштабировать каждый этап независимо"
+    },
+    {
+     "@type": "ImageObject",
+     "url": "https://wald-ai.ru/assets/img/news/cloudflare-tepd-multimodal-llm-scaling-2.webp",
+     "width": 1200,
+     "height": 675,
+     "caption": "Проверка KV-кэша до запуска энкодера позволила пропустить 92,36% повторных кодирований изображений в продакшене"
+    }
+   ],
+   "datePublished": "2026-12-24T10:00:00+03:00",
+   "dateModified": "2026-12-24T10:00:00+03:00",
+   "inLanguage": "ru-RU",
+   "articleSection": "Новости ИИ",
+   "author": {
+    "@id": "https://wald-ai.ru/#person"
+   },
+   "publisher": {
+    "@id": "https://wald-ai.ru/#person"
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://wald-ai.ru/news/cloudflare-tepd-multimodal-llm-scaling.html"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://wald-ai.ru/#person",
+   "name": "Олег Вальд",
+   "jobTitle": "AI-креатор",
+   "url": "https://wald-ai.ru/",
+   "image": "https://wald-ai.ru/assets/img/oleg-wald.jpg",
+   "sameAs": [
+    "https://t.me/wald_video",
+    "https://t.me/olegwald",
+    "https://www.tiktok.com/@olegwald",
+    "https://www.instagram.com/oleg.wald/",
+    "https://www.youtube.com/@%D0%92%D0%9A%D0%A0%D0%90%D0%A2%D0%A6%D0%95-%D1%875%D1%8A/shorts"
+   ]
+  }
+ ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114471578', 'ym');
+
+    ym(114471578, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114471578" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-header">
+ <div class="wrap site-header__in">
+  <a class="brand" href="/" aria-label="Олег Вальд — на главную">
+   <img src="/assets/img/logo-256.webp" width="34" height="34" alt="">Олег Вальд
+  </a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+  <label for="nav-toggle" class="burger" aria-label="Открыть меню"><span></span></label>
+  <nav class="nav" aria-label="Главное меню">
+<a href="/portfolio.html">Работы</a>
+<a href="/#uslugi">Услуги и цены</a>
+<a href="/kontent-zavod.html">Контент-завод</a>
+<a href="/vnedrenie-ii-v-biznes.html">Внедрение ИИ</a>
+<a href="/blog.html">Блог</a>
+<a href="/news.html" aria-current="page">Новости</a>
+<a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a>
+  </nav>
+  <a class="btn btn--s head-cta" href="https://t.me/olegwald" target="_blank" rel="noopener">Обсудить ролик</a>
+ </div>
+</header>
+<main id="main">
+<article class="article">
+ <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/news.html">Новости</a><span>/</span><span style="margin:0">Cloudflare представила архитектуру TEPD, вдвое ускорившую мультимодальные ИИ-модели</span></nav>
+ <h1>Cloudflare представила архитектуру TEPD, вдвое ускорившую мультимодальные <span class="nb">ИИ-модели</span></h1>
+ <p class="meta"><span>Олег Вальд, AI-креатор</span><span><time datetime="2026-12-24">24 декабря 2026</time></span><span>чтение ~2 мин</span></p>
+ <figure class="figure figure--cover"><img class="cover" src="/assets/img/news/cloudflare-tepd-multimodal-llm-scaling.webp" alt="Четыре модульные камеры из дымчатого стекла, соединённые бирюзовыми оптическими каналами в горизонтальный конвейер" title="Архитектура TEPD от Cloudflare для мультимодальных LLM" width="1200" height="675" fetchpriority="high"><figcaption>Разделение токенизации, кодирования изображений, prefill и decode позволяет масштабировать каждый этап независимо</figcaption></figure>
+<p>23 декабря 2026 года инженеры Cloudflare Каушик Чаттерджи и Кевин Флансбург описали архитектуру <strong>TEPD</strong> (tokenize-encode-prefill-decode) для запуска открытых мультимодальных языковых моделей в Workers AI. Схему уже внедрили на рабочем трафике DeepSeek-V4.1-Flash-1214, а в ближайшие недели переведут на неё остальные модели каталога, включая Gemma 4, GLM 5.4 и Inkling 2 Small.</p><h2>Как работает раздельный конвейер TEPD</h2><p>Раньше Cloudflare разносила по узлам только фазы prefill и decode. Когда модели начали принимать изображения, токенизация на CPU и визуальный энкодер на GPU стали тормозить очереди и отнимать видеопамять у KV-кэша. В TEPD токенизацию вынесли на отдельные CPU-серверы, а кодирование картинок — на выделенные GPU: весь рабочий поток DeepSeek-V4.1-Flash-1214 держат всего четыре одиночных GPU-энкодера.</p><ul><li><strong>Задержка в продакшене:</strong> время до первого токена (p95 TTFT) упало на 51,9% — с 10,31 до 4,96 секунды, медиана (p50) опустилась ниже 1 секунды.</li><li><strong>Скорость и очереди:</strong> платформа обрабатывает на 24,2% больше входных токенов в секунду, а ожидание в очереди prefill (p99) сократилось вдвое — с 4,43 до 2,20 секунды.</li><li><strong>Кэш изображений:</strong> балансировщик на Rust и сервис KV Lookup заранее проверяют кэш и в продакшене пропустили 92,36% повторных кодирований картинок.</li></ul><p>В тесте на 512 задачах MP-DocVQA при 32 одновременных запросах TEPD дала в 4,2 раза более высокую пропускную способность и снизила p90 TTFT на 84% — с 3,16 до 0,49 секунды, закодировав 278 изображений вместо 1 485. Cloudflare передаёт эти патчи в открытые движки vLLM и SGLang.</p>
+<figure class="figure"><img src="/assets/img/news/cloudflare-tepd-multimodal-llm-scaling-2.webp" alt="Макросъёмка металлической оптической диафрагмы с тёплым лучом света на тёмно-синем калибровочном блоке" title="Выделенный визуальный энкодер в схеме Cloudflare TEPD" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Проверка KV-кэша до запуска энкодера позволила пропустить 92,36% повторных кодирований изображений в продакшене</figcaption></figure>
+<h2>Что это значит на практике</h2><p>Разбор сканов документов, карточек товаров и рекламных макетов с помощью ИИ до сих пор упирался в задержку и расход GPU. Опыт Cloudflare показывает, что повторную обработку изображений в диалоге можно удешевить на уровне инфраструктуры. Когда доработки войдут в vLLM и SGLang, ускорение станет доступно командам, развивающим <a href="/kontent-zavod.html">контент-заводы</a> и <a href="/vnedrenie-ii-v-biznes.html">внедрение ИИ в бизнес</a> на открытых моделях.</p>
+<div class="author"><img src="/assets/img/oleg-wald.webp" width="72" height="72" alt="Олег Вальд" loading="lazy"><p><b>Олег Вальд</b> — AI-креатор. С 2023 года делает рекламные ролики, ИИ-аватары и видео на нейросетях для бизнеса, более 100 проектов. <a href="/portfolio.html">Портфолио</a> · <a href="https://t.me/olegwald" target="_blank" rel="noopener">Telegram</a></p></div>
+ <div class="cta" style="margin-bottom:0"><div><h2>Нужен <span class="nb">ИИ-ролик</span>, аватар или бот?</h2><p>Напишите в Telegram — пришлю расчёт в течение дня.</p></div><a class="btn btn--primary" href="https://t.me/olegwald" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Обсудить ролик</a></div>
+</article>
+</main>
+<div class="site-footer--page"><div class="wrap"><footer class="site-footer" id="kontakty">
+  <div class="footer-grid">
+   <div>
+    <p><b>Олег Вальд</b>, AI-креатор. Москва, работаю онлайн с клиентами из России и других стран.</p>
+   </div>
+   <div>
+    <h3>Связаться</h3>
+    <ul>
+     <li><a href="https://t.me/olegwald" target="_blank" rel="noopener">Telegram @olegwald</a></li>
+     <li><a href="https://t.me/wald_video" target="_blank" rel="noopener">Канал с кейсами</a></li>
+     <li><a href="https://www.tiktok.com/@olegwald" target="_blank" rel="noopener">TikTok</a></li>
+     <li><a href="https://www.instagram.com/oleg.wald/" target="_blank" rel="noopener">Instagram*</a></li>
+     <li><a href="https://www.youtube.com/@%D0%92%D0%9A%D0%A0%D0%90%D0%A2%D0%A6%D0%95-%D1%875%D1%8A/shorts" target="_blank" rel="noopener">YouTube Shorts</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Услуги</h3>
+    <ul>
+     <li><a href="/ii-reklama.html">ИИ-реклама</a></li>
+     <li><a href="/ii-avatar.html">ИИ-аватар</a></li>
+     <li><a href="/kontent-zavod.html">Контент-завод</a></li>
+     <li><a href="/video-dlya-marketplejsov.html">Для маркетплейсов</a></li>
+     <li><a href="/ugc-video.html">ИИ UGC-видео</a></li>
+     <li><a href="/vnedrenie-ii-v-biznes.html">Внедрение ИИ и боты</a></li>
+     <li><a href="/lokalizaciya-video.html">Локализация</a></li>
+     <li><a href="/dipfejk.html">Дипфейк</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Сайт</h3>
+    <ul>
+     <li><a href="/portfolio.html">Портфолио</a></li>
+     <li><a href="/#uslugi">Цены</a></li>
+     <li><a href="/blog.html">Блог</a></li>
+     <li><a href="/news.html">Новости ИИ</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="footer-bottom">© 2023–2026 Олег Вальд. * Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в России.</div>
+</footer></div></div>
+<script src="/assets/js/site.js?v=7" defer></script>
+</body>
+</html>
