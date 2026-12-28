@@ -11,6 +11,7 @@
 {slug, date, title, description, h1, excerpt, body_html, faq: [[q, a], ...], read,
  crumb, cover, cover_alt, images: [{src, alt, caption, after}], sources: [url], written_by, reviewed_by}
 """
+import html
 import json
 from pathlib import Path
 
@@ -56,10 +57,21 @@ def register_figures():
         figures.FIGS[f"/{d['slug']}.html"] = figs
 
 
+def page_body(d):
+    """Оформляет таблицы как в остальных статьях и выводит вопросы на страницу (в разметке FAQPage
+    могут быть только вопросы, которые видит читатель)."""
+    body = d["body_html"].replace("<table>", '<div class="table-wrap"><table class="compare">')
+    body = body.replace("</table>", "</table></div>")
+    if d.get("faq") and "Частые вопросы" not in body:
+        body += "\n<h2>Частые вопросы</h2>\n" + "\n".join(
+            f"<h3>{html.escape(q, quote=False)}</h3>\n<p>{html.escape(x, quote=False)}</p>" for q, x in d["faq"])
+    return body
+
+
 def build(g):
     a = g["article"]
     for d in ITEMS:
         faq = [tuple(x) for x in d.get("faq", [])] or None
         a(f"/{d['slug']}.html", d["title"], d["description"], d["h1"], d["date"], date_ru(d["date"]),
-          d.get("modified", d["date"]), d["cover"], d["cover_alt"], d["body_html"], faq=faq,
+          d.get("modified", d["date"]), d["cover"], d["cover_alt"], page_body(d), faq=faq,
           read=d.get("read", ""), crumb=d.get("crumb", ""))
